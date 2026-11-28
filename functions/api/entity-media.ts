@@ -12,6 +12,7 @@ interface MediaEnv {
   SMITHSONIAN_API_KEY?: string;
   OPENVERSE_API_KEY?:   string;
   VIAGGIATORE_KV?:      any;
+  RL_ENTITY_MEDIA?:     string;  // Rate limit soglia (default: 30 req/min)
 }
 
 interface MediaItem {
@@ -306,7 +307,7 @@ export async function onRequest({ request, env }: PagesContext) {
   if (request.method === 'OPTIONS') return cors();
   if (request.method !== 'GET') return jsonRes({ error: 'Method not allowed' }, 405);
 
-  const rl = await checkRateLimit(request, 'entity-media', env, 30, 60);
+  const rl = await checkRateLimit(request, 'entity-media', env, parseInt(env.RL_ENTITY_MEDIA ?? '30'), 60);
   if (rl) return rl;
 
   const { searchParams } = new URL(request.url);

@@ -144,6 +144,10 @@ Configurare separatamente per **Production** e **Preview**.
 | `OPENVERSE_API_KEY` | Secret | OpenVerse CC (opzionale) | api.openverse.org -> registrazione opzionale |
 | `JWT_SECRET` | Secret | Firma JWT per autenticazione admin API | Genera con: `openssl rand -base64 32` |
 | `AI_MODEL` | Variabile | Seleziona backend AI | Vedi sezione 5.3 - lascia vuoto per default |
+| `RL_ENTITY_CHAT` | Variabile | Soglia rate limit `/api/entity-chat` (req/min per IP) | Default: `20`. Alzare a `60` dopo upgrade Groq paid |
+| `RL_SUMMARIZE` | Variabile | Soglia rate limit `/api/summarize` (req/min per IP) | Default: `10`. Alzare se si aumenta il tier AI |
+| `RL_ENTITY_MEDIA` | Variabile | Soglia rate limit `/api/entity-media` (req/min per IP) | Default: `30` |
+| `RL_EVENTS` | Variabile | Soglia rate limit `/api/events` (req/min per IP) | Default: `60` |
 
 #### Binding KV (non e' una variabile stringa)
 
@@ -161,10 +165,10 @@ Configurare separatamente per **Production** e **Preview**.
 
 | Metodo | Path | Auth | Rate limit (per IP) | Descrizione | Env vars usate |
 |--------|------|------|---------------------|-------------|---------------|
-| `POST` | `/api/entity-chat` | No | 20 req/min | Chat AI su entita' storica | `GROQ_API_KEY`, `AI_MODEL`, `AI` (binding), `VIAGGIATORE_KV` |
-| `POST` | `/api/summarize` | No | 10 req/min | Briefing AI per Macchina del Tempo | `AI` (binding), `ANTHROPIC_API_KEY`, `AI_MODEL`, `VIAGGIATORE_KV` |
-| `GET` | `/api/entity-media` | No | 30 req/min | Media aggregati da 8 sorgenti | `YOUTUBE_API_KEY`, `EUROPEANA_API_KEY`, `DPLA_API_KEY`, `SMITHSONIAN_API_KEY`, `OPENVERSE_API_KEY`, `VIAGGIATORE_KV` |
-| `GET` | `/api/events` | No | 60 req/min | Eventi da KV cache | `VIAGGIATORE_KV` (binding) |
+| `POST` | `/api/entity-chat` | No | `RL_ENTITY_CHAT` req/min (def. 20) | Chat AI su entita' storica | `GROQ_API_KEY`, `AI_MODEL`, `AI` (binding), `VIAGGIATORE_KV`, `RL_ENTITY_CHAT` |
+| `POST` | `/api/summarize` | No | `RL_SUMMARIZE` req/min (def. 10) | Briefing AI per Macchina del Tempo | `AI` (binding), `ANTHROPIC_API_KEY`, `AI_MODEL`, `VIAGGIATORE_KV`, `RL_SUMMARIZE` |
+| `GET` | `/api/entity-media` | No | `RL_ENTITY_MEDIA` req/min (def. 30) | Media aggregati da 8 sorgenti | `YOUTUBE_API_KEY`, `EUROPEANA_API_KEY`, `DPLA_API_KEY`, `SMITHSONIAN_API_KEY`, `OPENVERSE_API_KEY`, `VIAGGIATORE_KV`, `RL_ENTITY_MEDIA` |
+| `GET` | `/api/events` | No | `RL_EVENTS` req/min (def. 60) | Eventi da KV cache | `VIAGGIATORE_KV` (binding), `RL_EVENTS` |
 | `POST` | `/api/refresh` | JWT admin | - | Aggiorna eventi da Wikidata in KV | `VIAGGIATORE_KV` (binding), `JWT_SECRET` |
 | `GET` | `/tiles/[[path]]` | No | - | Proxy tile DARE (mappe storiche medievali) | - |
 | `GET` | `/awmc/[[path]]` | No | - | Proxy tile AWMC (antichita') | - |

@@ -2,7 +2,7 @@
 import { json, checkRateLimit, type Env } from './_shared';
 
 export const onRequestGet: (ctx: { request: Request; env: Env }) => Promise<Response> = async ({ request, env }) => {
-  const rl = await checkRateLimit(request, 'events', env, 60, 60);
+  const rl = await checkRateLimit(request, 'events', env, parseInt(env.RL_EVENTS ?? '60'), 60);
   if (rl) return rl;
 
   if (!env.VIAGGIATORE_KV) {

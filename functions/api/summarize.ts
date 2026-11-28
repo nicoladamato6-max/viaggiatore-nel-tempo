@@ -12,6 +12,7 @@ interface SummarizeEnv {
   OPENAI_API_KEY?: string;
   AI_MODEL?: string;
   VIAGGIATORE_KV?: any;
+  RL_SUMMARIZE?: string;  // Rate limit soglia (default: 10 req/min)
 }
 
 interface EventSummary {
@@ -163,7 +164,7 @@ function extractJSON(raw: string): Record<string, unknown> {
 export const onRequestOptions = async (): Promise<Response> => cors();
 
 export const onRequestPost = async (context: PagesContext): Promise<Response> => {
-  const rl = await checkRateLimit(context.request, 'summarize', context.env, 10, 60);
+  const rl = await checkRateLimit(context.request, 'summarize', context.env, parseInt(context.env.RL_SUMMARIZE ?? '10'), 60);
   if (rl) return rl;
 
   let body: { year?: number; events?: EventSummary[]; locale?: string; place?: string };

@@ -9,6 +9,7 @@ interface ChatEnv {
   GROQ_API_KEY?: string;
   AI_MODEL?: string;
   VIAGGIATORE_KV?: any;
+  RL_ENTITY_CHAT?: string;  // Rate limit soglia (default: 20 req/min)
 }
 
 interface EntityContext {
@@ -225,7 +226,7 @@ async function callClaudeHaiku(
 export const onRequestOptions = async (): Promise<Response> => cors();
 
 export const onRequestPost = async (context: { request: Request; env: ChatEnv }): Promise<Response> => {
-  const rl = await checkRateLimit(context.request, 'entity-chat', context.env, 20, 60);
+  const rl = await checkRateLimit(context.request, 'entity-chat', context.env, parseInt(context.env.RL_ENTITY_CHAT ?? '20'), 60);
   if (rl) return rl;
 
   let body: RequestBody;

@@ -4,6 +4,7 @@
 export interface Env {
   VIAGGIATORE_KV: any;   // KVNamespace — injected by Cloudflare binding
   JWT_SECRET: string;
+  RL_EVENTS?: string;    // Rate limit soglia /api/events (default: 60 req/min)
 }
 
 // ── Base64-url helpers (UTF-8 safe) ──────────────────────────────────────────
