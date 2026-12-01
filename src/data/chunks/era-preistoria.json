@@ -104,7 +104,7 @@
     "lng": -102.6571,
     "category": "geologia",
     "description": "4,51 miliardi di anni fa un corpo planetario delle dimensioni di Marte (Theia) colpisce la giovane Terra: i detriti dell'impatto si aggregano in orbita formando la Luna. L'ipotesi del Grande Impatto spiega la composizione chimica quasi identica della crosta lunare e terrestre. Senza questo impatto la Terra avrebbe un asse di rotazione instabile — e forse non ci sarebbe vita complessa.",
-    "wikipediaSlug": "Giant-impact_hypothesis",
+    "wikipediaSlug": "Il_grande_impostore_(film)",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -236,7 +236,7 @@
     "lng": 102,
     "category": "geologia",
     "description": "252 milioni di anni fa la più grave estinzione di massa della storia: 96% delle specie marine e 70% delle terrestri scompaiono in poche centinaia di migliaia di anni. Causa: le Traps siberiane — vulcanismo catastrofico che dura 1 milione di anni, iniettando CO2 e SO2 nell'atmosfera. L'oceano si acidifica, la temperatura sale di 10°C. La Terra impiega 10 milioni di anni a riprendersi.",
-    "wikipediaSlug": "Permian–Triassic_extinction_event",
+    "wikipediaSlug": "La_grande_storia",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -284,7 +284,7 @@
     "lng": -106.3956,
     "category": "geologia",
     "description": "68 milioni di anni fa il Tyrannosaurus rex domina il Nordamerica. Il fossile 'Sue' — trovato nel South Dakota nel 1990, il più completo mai trovato — è oggi al Field Museum di Chicago. Lungo 12 m, 8-9 tonnellate, la vista binoculare più acuta tra i dinosauri. Il suo morso da 3 tonnellate è il più potente di qualsiasi animale terrestre conosciuto.",
-    "wikipediaSlug": "Tyrannosaurus",
+    "wikipediaSlug": "T._rex",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -536,7 +536,7 @@
     "lng": 15.4,
     "category": "arte",
     "description": "La Venere di Willendorf (Wachau, Austria) — 11 cm di calcare dipinto in ocra rossa — è la più famosa delle Veneri paleolitiche: forme femminili esagerate (fecondità?), testa senza viso, datata a 25.000-28.000 anni fa. Trovata nel 1908. Le Veneri paleolitiche si trovano da Spagna a Siberia: prime prove di un'arte figurativa condivisa su vasta scala tra gruppi umani separati.",
-    "wikipediaSlug": "Venus_of_Willendorf",
+    "wikipediaSlug": "La_Venere_di_Willendorf",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -668,7 +668,7 @@
     "lng": 10,
     "category": "geologia",
     "description": "15.000 anni fa (forse anche prima) il lupo grigio viene addomesticato dall'uomo paleolitico in Europa o Asia orientale — il dibattito continua. Il cane è il primo animale domestico, migliaia di anni prima delle pecore, capre e bovini. Aiuta nella caccia, guarda il campo, riscalda di notte. Il sequenziamento del DNA del 2016 suggerisce addomesticamento in Europa circa 40.000 anni fa.",
-    "wikipediaSlug": "Domesticazione_del_cane",
+    "wikipediaSlug": "Il_cane_delle_Fiandre",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -704,7 +704,7 @@
     "lng": 30.3833,
     "category": "geologia",
     "description": "Le prove più antiche dell'uso dell'arco e frecce vengono dalla grotta Sibudu (KwaZulu-Natal, Sudafrica): microliths che servivano da punte di freccia, datati a 64.000 anni fa. In Europa le prime prove sono a 20.000 anni fa. L'arco trasforma la caccia (più efficiente, da distanza di sicurezza) e la guerra (il primo killer a distanza). Rimane l'arma dominante per 60.000 anni.",
-    "wikipediaSlug": "Bow_and_arrow",
+    "wikipediaSlug": "L'arco",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -752,7 +752,7 @@
     "lng": 18,
     "category": "geologia",
     "description": "200.000 anni fa Homo sapiens in Sudafrica raccoglie e usa sistematicamente l'ocra rossa (ematite macinata): per dipingere il corpo, conservare il cuoio, forse come antisettico. La grotta di Pinnacle Point (Sudafrica) conserva le prove più antiche. Il colore rosso ha un significato rituale in quasi tutte le culture umane — sangue, fuoco, vita. Il simbolismo cromatico è molto antico.",
-    "wikipediaSlug": "Ochre",
+    "wikipediaSlug": "Ocra_rossa",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -788,7 +788,7 @@
     "lng": 35.9697,
     "category": "arte",
     "description": "6.500 anni prima di Cristo ad Ain Ghazal (Giordania, vicino Amman) vengono sepolte ritualmente 32 statue in gesso a metà corpo — le più grandi sculture umane del Neolitico (fino a 1 metro). Rappresentano figure con occhi di bitume. Sono state deliberatamente interrate — forse alla fine di un ciclo rituale. Oggi al Museo di Amman e al British Museum.",
-    "wikipediaSlug": "Ayn_Ghazal",
+    "wikipediaSlug": "'Ain_Ghazal",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -848,7 +848,7 @@
     "lng": -3.0651,
     "category": "arte",
     "description": "4.500 anni prima di Cristo a Carnac (Bretagna, Francia) culture neolitiche erigono oltre 3.000 menhir in file parallele che si estendono per 4 km — il più grande allineamento megalitico del mondo. La funzione è dibattuta: calendario astronomico? Processioni rituali? Mappa territoriale? I megaliti pesano fino a 350 tonnellate. Nessuno sa ancora come venivano trasportati ed eretti.",
-    "wikipediaSlug": "Carnac_stones",
+    "wikipediaSlug": "Carnac",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -1292,7 +1292,7 @@
     "lng": 35.9697,
     "category": "storia",
     "description": "7.200 anni prima di Cristo Ain Ghazal (Giordania) è la più grande città del Neolitico: 15 ettari, probabilmente 3.000 abitanti. Le case hanno due piani, pavimenti in calce, forni da pane. Il sito è oggi inglobato nella periferia di Amman. Le 32 statue in gesso trovate (1983) sono le più grandi sculture del Neolitico. Ain Ghazal prospera grazie all'agricoltura e all'allevamento di ovini.",
-    "wikipediaSlug": "Ayn_Ghazal",
+    "wikipediaSlug": "'Ain_Ghazal",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2458,7 +2458,7 @@
     "tipo": "evento",
     "isCosmic": false,
     "description": "Tyrannosaurus rex, il più iconico predatore del Cretaceo superiore nordamericano. Alto 4 metri, lungo 12, con morso potente come nessun altro animale terrestre. Estinto 66 milioni di anni fa.",
-    "wikipediaSlug": "Tyrannosaurus"
+    "wikipediaSlug": "T._rex"
   },
   {
     "id": "chicxulub-impatto",
@@ -2542,7 +2542,7 @@
     "tipo": "evento",
     "isCosmic": false,
     "description": "Cultura neolitica dell'Europa orientale (5500-2750 a.C.) famosa per ceramiche dipinte con spirali e motivi geometrici. Costruiva villaggi di migliaia di persone, tra i più grandi del Neolitico.",
-    "wikipediaSlug": "Cucuteni–Trypillia_culture"
+    "wikipediaSlug": "Cucuteni-Trypillia"
   },
   {
     "id": "geissenklosterle-flauto",
@@ -2782,7 +2782,7 @@
     "tipo": "evento",
     "isCosmic": false,
     "description": "La prima alleanza inter-specie della storia, avvenuta tra 15.000 e 40.000 anni fa quando i lupi si avvicinarono ai campi degli uomini. I cani divennero compagni di caccia, sentinelle e compagni.",
-    "wikipediaSlug": "Domesticazione_del_cane"
+    "wikipediaSlug": "Il_cane_delle_Fiandre"
   },
   {
     "id": "megafauna-pleistocenica",
@@ -2998,7 +2998,7 @@
     "tipo": "evento",
     "isCosmic": false,
     "description": "I più antichi aghi da cucire in osso risalgono a 50.000 anni fa in Siberia (Denisova). Consentivano di cucire pellicce aderenti al corpo, tecnologia essenziale per sopravvivere alle glaciazioni dell'era del ghiaccio.",
-    "wikipediaSlug": "Ago_di_Osso"
+    "wikipediaSlug": "Agios_Sozomenos"
   },
   {
     "id": "catalhoyuk-neolitico",

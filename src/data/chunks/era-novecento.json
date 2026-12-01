@@ -152,7 +152,7 @@
     "lng": 37.6173,
     "category": "storia",
     "description": "Dal 1928 Stalin lancia i Piani Quinquennali: l'industrializzazione forzata dell'URSS trasforma in 20 anni un paese agricolo in potenza industriale. Il prezzo: la collettivizzazione forzata dell'agricoltura, l'Holodomor (carestia ucraina, 3-7 milioni di morti), le purghe del Grande Terrore (750.000 fucilati). L'URSS diventa la seconda potenza mondiale.",
-    "wikipediaSlug": "Stalin",
+    "wikipediaSlug": "Iosif_Stalin",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -932,7 +932,7 @@
     "lng": 36.5,
     "category": "storia",
     "description": "Dal 1916 al 1918 il colonnello T.E. Lawrence organizza la rivolta araba contro l'Impero Ottomano: guerriglia, sabotaggi alle ferrovie, conquista di Aqaba (1917) e Damasco (1918). Ma le promesse britanniche agli arabi si scontrano con la Dichiarazione Balfour e gli accordi Sykes-Picot: i confini tracciati dai coloniali dividono ancora oggi il Medio Oriente.",
-    "wikipediaSlug": "T._E._Lawrence",
+    "wikipediaSlug": "Lawrence_d'Arabia",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2072,7 +2072,7 @@
     "lng": 37.6173,
     "category": "storia",
     "description": "Dal 1936 al 1938 Stalin organizza i Processi di Mosca: Zinoviev, Kamenev, Bukharin — i vecchi compagni di Lenin — vengono processati pubblicamente, confessano crimini impossibili dopo mesi di tortura psicologica, e vengono fucilati. Trotsky è condannato in contumacia. I processi mostrano al mondo come uno stato totalitario può costringere le persone a confessare crimini che non hanno commesso.",
-    "wikipediaSlug": "Moscow_trials",
+    "wikipediaSlug": "I_processi_di_Oscar_Wilde",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -4725,7 +4725,7 @@
     "category": "filosofia",
     "tipo": "opera",
     "description": "Il Tractatus Logico-Philosophicus di Ludwig Wittgenstein viene pubblicato nel 1921 in tedesco (Logisch-Philosophische Abhandlung) e nel 1922 in inglese con prefazione di Russell. L'opera, scritta in forma aforistica e numerata, sostiene la teoria raffigurativa del linguaggio: le proposizioni significative raffigurano fatti del mondo; ciò che non può essere detto può solo essere mostrato. La metafisica, l'etica e l'estetica ricadono nel dominio dell'indicibile. Il libro è considerato il manifesto del positivismo logico e uno dei testi filosofici più influenti del XX secolo.",
-    "wikipediaSlug": "Tractatus_logico-philosophicus",
+    "wikipediaSlug": "Tractatus_Logico-Philosophicus",
     "isCosmic": false
   },
   {
@@ -6954,7 +6954,7 @@
     "lng": 139.7744,
     "category": "musica",
     "tipo": "persona",
-    "wikipediaSlug": "Yōko_Ono",
+    "wikipediaSlug": "Yoko_Ono",
     "isCosmic": false
   },
   {
@@ -13062,7 +13062,7 @@
     "lng": -111.6586,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Paul_D._Boyer",
+    "wikipediaSlug": "Paul_Delos_Boyer",
     "isCosmic": false
   },
   {
@@ -15390,7 +15390,7 @@
     "lng": 87.09,
     "category": "geologia",
     "tipo": "evento",
-    "wikipediaSlug": "1934_Nepal–India_earthquake",
+    "wikipediaSlug": "1934_Bihar_earthquake",
     "isCosmic": false
   },
   {
@@ -15426,7 +15426,7 @@
     "lng": 35.4,
     "category": "geologia",
     "tipo": "evento",
-    "wikipediaSlug": "1927_Jericho_earthquake",
+    "wikipediaSlug": "1927_earthquake_in_Palestine",
     "isCosmic": false
   },
   {
@@ -15438,7 +15438,7 @@
     "lng": 120.75,
     "category": "geologia",
     "tipo": "evento",
-    "wikipediaSlug": "1935_Shinchiku-Taichū_earthquake",
+    "wikipediaSlug": "1935_Hsinchu-Taichung_earthquake",
     "isCosmic": false
   },
   {
@@ -15462,7 +15462,7 @@
     "category": "storia",
     "tipo": "evento",
     "description": "I Processi di Mosca del 1936-1938 furono le purghe di Stalin: centinaia di vecchi bolscevichi confessarono crimini impossibili sotto tortura e furono fucilati, eliminando ogni potenziale oppositore al regime.",
-    "wikipediaSlug": "Moscow_trials",
+    "wikipediaSlug": "I_processi_di_Oscar_Wilde",
     "isCosmic": false
   },
   {
@@ -15619,7 +15619,7 @@
     "tipo": "evento",
     "isCosmic": false,
     "description": "Reggimento afroamericano dell'esercito americano che portò il jazz in Francia durante la Prima Guerra Mondiale. La loro band guidata da James Reese Europe rivoluzionò il gusto musicale europeo a partire dal 1918.",
-    "wikipediaSlug": "369th_Infantry_Regiment_(United_States)"
+    "wikipediaSlug": "Gli_Harlem_Hellfighters"
   },
   {
     "id": "armistizio-1918",

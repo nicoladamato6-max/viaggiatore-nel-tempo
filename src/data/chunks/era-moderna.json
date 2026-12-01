@@ -106,7 +106,7 @@
     "lng": 12.3155,
     "category": "arte",
     "description": "Tiziano Vecellio, pittore veneziano, diventa il ritrattista ufficiale di Carlo V d'Asburgo e re di tutta Europa. Il suo uso rivoluzionario del colore — toni caldi, pennellate vibranti, luci dorate — trasforma la pittura europea. Opere come Assunta, Venere di Urbino e il ritratto di Carlo V a cavallo sono tra i massimi capolavori dell'arte occidentale. Muore a quasi cent'anni.",
-    "wikipediaSlug": "Titian",
+    "wikipediaSlug": "Tiziano_Vecellio",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -118,7 +118,7 @@
     "lng": 12.6483,
     "category": "storia",
     "description": "Il 31 ottobre 1517 il frate agostiniano Martin Lutero affigge al portone della chiesa del castello di Wittenberg le sue 95 tesi contro le indulgenze papali. Grazie alla stampa di Gutenberg, le tesi si diffondono in tutta Europa in poche settimane. Nasce la Riforma Protestante che spezza l'unità religiosa dell'Occidente cristiano, causando un secolo di guerre di religione.",
-    "wikipediaSlug": "Lutero",
+    "wikipediaSlug": "Martin_Lutero",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -430,7 +430,7 @@
     "lng": 11.2558,
     "category": "arte",
     "description": "Benvenuto Cellini fonde in bronzo il Perseo con la Testa di Medusa (1545-1554) per Cosimo I de' Medici e lo installa nella Loggia dei Lanzi in Piazza della Signoria a Firenze. Cellini racconta nella sua straordinaria Autobiografia i drammatici momenti della fusione — rischiando la vita perché il bronzo si solidifica troppo presto.",
-    "wikipediaSlug": "Cellini",
+    "wikipediaSlug": "Benvenuto_Cellini",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -442,7 +442,7 @@
     "lng": 16.3738,
     "category": "storia",
     "description": "Nel 1529 Solimano il Magnifico assedia Vienna con 120.000 soldati — il punto più occidentale dell'espansione ottomana. La città resiste. L'assedio fallisce in parte per le piogge che rallentano le artiglierie. Il limite dell'espansione ottomana in Europa è fissato per 150 anni fino al secondo assedio del 1683. Vienna diventa il simbolo della resistenza cristiana.",
-    "wikipediaSlug": "Suleiman",
+    "wikipediaSlug": "Salomone_(nome)",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -502,7 +502,7 @@
     "lng": 12.3326,
     "category": "arte",
     "description": "Tiziano Vecellio (1488-1576), pittore veneziano, domina la pittura europea per 60 anni: ritratti di Carlo V, Filippo II, Paolo III. L'Amor Sacro e l'Amor Profano, Venere di Urbino, l'Assunzione della Vergine. Il suo uso del colore — senza disegno preparatorio, con pennellate libere — anticipa l'Impressionismo di 300 anni.",
-    "wikipediaSlug": "Titian",
+    "wikipediaSlug": "Tiziano_Vecellio",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -526,7 +526,7 @@
     "lng": 13.405,
     "category": "scienza",
     "description": "Gottfried Wilhelm Leibniz sviluppa il calcolo infinitesimale indipendentemente da Newton tra il 1675-1676. La sua notazione — dx, ∫, dy/dx — è quella universalmente usata oggi (Newton usava i puntini). Fonda anche la logica simbolica e il calcolo binario. Presidente della Accademia delle Scienze di Berlino. La controversia con Newton sulla priorità è la più famosa nella storia della scienza.",
-    "wikipediaSlug": "Leibniz",
+    "wikipediaSlug": "Gottfried_Wilhelm_von_Leibniz",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -550,7 +550,7 @@
     "lng": -0.1278,
     "category": "storia",
     "description": "Thomas Hobbes pubblica il Leviatano nel 1651 a Londra: lo stato di natura è 'guerra di tutti contro tutti', la vita è 'solitaria, povera, brutale e breve'. Per uscirne gli uomini cedono tutti i diritti a un sovrano assoluto (Leviatano). Il contratto sociale di Hobbes è pessimista ma realistico — Locke e Rousseau lo riformulano in chiave ottimista.",
-    "wikipediaSlug": "Hobbes",
+    "wikipediaSlug": "Thomas_Hobbes",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -634,7 +634,7 @@
     "lng": 12.3326,
     "category": "arte",
     "description": "Paolo Veronese dipinge nel 1573 a Venezia una grande cena evangelica con nani, cani, soldati tedeschi ubriachi, buffoni. L'Inquisizione lo convoca: 'Perché hai messo tutta questa gente nella Cena di Gesù?' Veronese risponde che i pittori si prendono le stesse libertà dei poeti. Cambia solo il titolo: da 'Ultima Cena' a 'Cena in Casa di Levi'. Oggi alle Gallerie dell'Accademia.",
-    "wikipediaSlug": "Veronese",
+    "wikipediaSlug": "Paolo_Veronese",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -646,7 +646,7 @@
     "lng": 51.668,
     "category": "arte",
     "description": "Shah Abbas I il Grande (1588-1629) trasforma Isfahan (Iran) nella sua capitale: la Piazza Naqsh-e Jahan con la Moschea Reale (1612-1630), il Palazzo Ali Qapu, il Bazar imperiale. 'Isfahan è metà del mondo' dice il proverbio persiano. La moschea con il suo minareto turchese riflesso in una vasca d'acqua è il vertice dell'architettura persiana islamica.",
-    "wikipediaSlug": "Shah_Abbas_I",
+    "wikipediaSlug": "Shah_Abbas",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -826,7 +826,7 @@
     "lng": 12.373,
     "category": "musica",
     "description": "Nel 1722 Johann Sebastian Bach compone 'Il Clavicembalo ben Temperato' (Libro I) — 48 preludi e fughe che esplorano tutte le 24 tonalità maggiori e minori. Bach (1685-1750) è il genio della musica barocca: le Cantate, le Passioni (secondo San Matteo, 1727), le Suite per violoncello solo, la Messa in Si minore. Dimenticato dopo la morte, riscoperto da Mendelssohn nel 1829. 'Bach è il padre di tutti noi.' (Mozart)",
-    "wikipediaSlug": "Johann_Sebastian_Bach",
+    "wikipediaSlug": "Bach",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -1426,7 +1426,7 @@
     "lng": 12.3155,
     "category": "arte",
     "description": "Tiziano Vecellio tra il 1530 e il 1576 e il pittore piu celebre d'Europa: i ritratti di Carlo V, di papa Paolo III, di Francesco I. Il colore veneziano, la pittura a olio che permette velature e sfumature infinite. Tiziano inventa il ritratto di potere moderno: il soggetto non serve la pittura, la pittura serve il soggetto.",
-    "wikipediaSlug": "Titian",
+    "wikipediaSlug": "Tiziano_Vecellio",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -1714,7 +1714,7 @@
     "lng": 4.9041,
     "category": "scienza",
     "description": "Nel 1637 Rene Descartes pubblica il Discorso sul Metodo con l'appendice Meditazioni Metafisiche: dubito di tutto finche non posso dubitare di star dubitando, dunque Cogito Ergo Sum. Nasce il dualismo mente-corpo cartesiano: la res cogitans e la res extensa. Il metodo della certezza matematica applicato alla filosofia fonda il razionalismo continentale e la filosofia moderna occidentale.",
-    "wikipediaSlug": "René_Descartes",
+    "wikipediaSlug": "Cartesio",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -1798,7 +1798,7 @@
     "lng": -0.0984,
     "category": "arte",
     "description": "Il Grande Incendio del 1666 distrugge 13.000 case e 87 chiese di Londra. Christopher Wren riceve il mandato di ricostruire: 52 nuove chiese e la Cattedrale di San Paolo. La cupola di San Paolo alta 111 metri e completata nel 1710: Wren ha 78 anni. Wren inventa anche il baromero e e membro fondatore della Royal Society. L'architettura barocca inglese nasce dalla catastrofe del fuoco.",
-    "wikipediaSlug": "St_Paul's_Cathedral",
+    "wikipediaSlug": "Christopher_Wren",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -1918,7 +1918,7 @@
     "lng": 10.6297,
     "category": "arte",
     "description": "Nel 1581 Torquato Tasso pubblica la Gerusalemme Liberata: l'epopea della Prima Crociata con Goffredo di Buglione, Rinaldo e Armida. Tasso e il piu tormentato dei poeti italiani: dubbi sulla propria ortodossia lo portano all'autoflagellarsi, poi alla reclusione nel manicomio di Sant'Anna a Ferrara dal 1579 al 1586. La Gerusalemme Liberata e il capolavoro barocco ante litteram del Rinascimento italiano.",
-    "wikipediaSlug": "Jerusalem_Delivered",
+    "wikipediaSlug": "Torquato_Tasso",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -1942,7 +1942,7 @@
     "lng": -0.1278,
     "category": "filosofia",
     "description": "Nel 1534 Enrico VIII si proclama capo supremo della Chiesa d'Inghilterra con l'Act of Supremacy: vuole divorziare da Caterina d'Aragona ma il papa rifiuta. La Riforma anglicana non nasce dalla teologia ma dalla politica matrimoniale. Enrico sposa sei mogli: divorziate, decapitate, decedute, divorziate, decapitate, sopravvissute. La Riforma anglicana crea una via di mezzo tra cattolicesimo e protestantesimo.",
-    "wikipediaSlug": "Henry_VIII",
+    "wikipediaSlug": "Enrico_VIII",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -1966,7 +1966,7 @@
     "lng": 20.4801,
     "category": "scienza",
     "description": "Nel 1543 Niccolò Copernico pubblica il De Revolutionibus Orbium Coelestium sul letto di morte: la Terra gira intorno al Sole, non il contrario. La rivoluzione copernicana: l'uomo non e al centro dell'universo. Galileo confirma con il cannocchiale, Keplero aggiunge le orbite ellittiche. Newton spiega il perche con la gravitazione. La piu grande rivoluzione intellettuale della storia moderna.",
-    "wikipediaSlug": "Copernican_heliocentrism",
+    "wikipediaSlug": "Copernico",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -1978,7 +1978,7 @@
     "lng": 12.4964,
     "category": "musica",
     "description": "Giovanni Pierluigi da Palestrina e il compositore della Controriforma: il Concilio di Trento critica la musica polifonica troppo complessa per capire le parole sacre. Palestrina con la Missa Papae Marcelli del 1562 dimostra che la polifonia puo essere chiara e devota. La sua musica diventa il modello della musica sacra cattolica. Compone 104 messe e 450 mottetti.",
-    "wikipediaSlug": "Giovanni_Pierluigi_da_Palestrina",
+    "wikipediaSlug": "Palestrina",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2302,7 +2302,7 @@
     "lng": 12.4534,
     "category": "filosofia",
     "description": "Nel 1540 papa Paolo III approva la Compagnia di Gesu fondata da Ignazio di Loyola: soldati di Cristo con voto speciale di obbedienza al papa. I Gesuiti aprono 200 collegi in 30 anni, università in tutto il mondo. Missioni in Giappone, Cina, India, America Latina. La Ratio Studiorum del 1599 e il curriculum che forma le elite europee per 300 anni. Soppresso nel 1773, restaurato nel 1814.",
-    "wikipediaSlug": "Compagnia_di_Gesù",
+    "wikipediaSlug": "I_Gesuiti_(Venezia)",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -2458,7 +2458,7 @@
     "lng": 9.732,
     "category": "scienza",
     "description": "Nel 1714 Leibniz pubblica la Monadologia: la realta e composta di monadi sostanze spirituali senza finestre, ognuna specchio del tutto. Viviamo nella migliore dei mondi possibili perche Dio ha scelto di creare questo mondo. Voltaire nel Candide lo prende in giro con il dottor Pangloss. Leibniz inventa il calcolo infinitesimale, la numerazione binaria base dei computer, la cassa assicurativa. L'ultimo dei grandi generalisti.",
-    "wikipediaSlug": "Leibniz",
+    "wikipediaSlug": "Gottfried_Wilhelm_von_Leibniz",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -2650,7 +2650,7 @@
     "lng": -0.0973,
     "category": "arte",
     "description": "Nel 1599 viene costruito il Globe Theatre a Southwark, Londra: la casa di Shakespeare e della sua compagnia i Lord Chamberlain's Men. Amleto, Otello, Re Lear, Macbeth, Romeo e Giulietta. 3.000 spettatori in piedi o seduti sotto il tetto. Il teatro come arte popolare: dall'artigiano al nobile. Shakespeare conia 1.700 parole inglesi ancora in uso oggi. Le opere di Shakespeare tradotte in 100 lingue sono le opere piu rappresentate della storia.",
-    "wikipediaSlug": "Globe_Theatre",
+    "wikipediaSlug": "Shakespeare",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2674,7 +2674,7 @@
     "lng": 12.3388,
     "category": "arte",
     "description": "Agli inizi del Cinquecento Giovanni Bellini e il suo allievo Tiziano rivoluzionano la pittura veneziana: non il disegno fiorentino ma il colore come elemento primario. Tiziano vive fino a 90 anni e dipinge per Carlo V, Filippo II, Francesco I. La Venere di Urbino, l'Assunta dei Frari. Il colore veneziano come alternativa al disegno toscano: una scuola che influenza Rubens, Velázquez, Rembrandt. Venezia come secondo polo del Rinascimento italiano.",
-    "wikipediaSlug": "Titian",
+    "wikipediaSlug": "Tiziano_Vecellio",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2698,7 +2698,7 @@
     "lng": -0.1278,
     "category": "arte",
     "description": "Nel 1516 Tommaso Moro pubblica Utopia: l'isola immaginaria dove non esiste la proprieta privata, la giornata lavorativa è 6 ore, la tolleranza religiosa è norma. Il termine utopia (dal greco: luogo che non esiste) coniato da Moro diventa il genere letterario della societa ideale. Moro giustiziato da Enrico VIII nel 1535 per aver rifiutato il giuramento sul Atto di Supremazia. Beatificato nel 1886, canonizzato nel 1935 come martire della coscienza.",
-    "wikipediaSlug": "Utopia_(book)",
+    "wikipediaSlug": "Tommaso_Moro",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2722,7 +2722,7 @@
     "lng": 28.9784,
     "category": "arte",
     "description": "Nel 1557 Mimar Sinan completa la Moschea di Solimano a Istanbul: la sua opera magna tra le 300 che progetta. Sinan a 80 anni progetta la Moschea di Selim a Edirne che considera il suo capolavoro. Sinan studia e supera Santa Sofia. Il gran cupola, i minareti, gli spazi interni che giocano con la luce. Sinan come il Michelangelo dell'architettura islamica: il genio che porta l'architettura ottomana al suo apice durante il secolo d'oro di Solimano.",
-    "wikipediaSlug": "Mimar_Sinan",
+    "wikipediaSlug": "Sinan_Gümüş",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2734,7 +2734,7 @@
     "lng": -4.0273,
     "category": "arte",
     "description": "Nel 1605 Miguel de Cervantes pubblica la prima parte di Don Chisciotte: il cavaliere errante che confonde i mulini a vento con giganti. Il primo romanzo moderno secondo molti critici. La meta-narrazione: il romanzo parla di sé stesso, i personaggi leggono la prima parte nel secondo volume. La critica alle aspirazioni irreali ma anche la dignità del sognatore. Cervantes scrive il capolavoro a 57 anni dopo una vita di sventure: soldato, schiavo ad Algeri, carceriere.",
-    "wikipediaSlug": "Don_Quixote",
+    "wikipediaSlug": "Don_Chisciotte_della_Mancia",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2746,7 +2746,7 @@
     "lng": 12.4769,
     "category": "musica",
     "description": "Giovanni Pierluigi da Palestrina compone per il Concilio di Trento la Missa Papae Marcelli che salva la musica polifonica dalla condanna dei riformatori cattolici che la considerano troppo complessa per la preghiera. Palestrina dimostra che la polifonia può essere chiara e devota. 104 messe, 68 offertori, 140 madrigali. Bach studia Palestrina. La polifonia vocale di Palestrina come apice della musica sacra rinascimentale e modello per il contrappunto fino al XX secolo.",
-    "wikipediaSlug": "Giovanni_Pierluigi_da_Palestrina",
+    "wikipediaSlug": "Palestrina",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2782,7 +2782,7 @@
     "lng": 12.4722,
     "category": "filosofia",
     "description": "Nel 1564 Filippo Neri fonda la Congregazione dell'Oratorio a Roma: la riforma cattolica dall'interno non attraverso la disciplina ma attraverso la gioia, la musica, l'umorismo. Il Pazzo di Roma che ride e scherza con i cardinali. La musica sacra come oratorio nato dalle riunioni dell'Oratorio. Vittoria e Palestrina musicisti della congregazione. Filippo Neri come alternativa alla Controriforma repressiva: convertire non con la paura ma con l'amore.",
-    "wikipediaSlug": "Philip_Neri",
+    "wikipediaSlug": "San_Filippo_Neri",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -2794,7 +2794,7 @@
     "lng": 12.4534,
     "category": "filosofia",
     "description": "Nel 1492 Rodrigo Borgia diventa papa Alessandro VI: il papato come affare di famiglia. Suo figlio Cesare Borgia come capitano militare, sua figlia Lucrezia come pedina diplomatica. I veleni dei Borgia come arma politica (storicamente controverso). Alessandro divide il Nuovo Mondo tra Spagna e Portogallo con la Bolla Inter Caetera del 1493. Machiavelli vede Cesare Borgia come modello del principe. Il papato rinascimentale come potere mondano travestito da spirituale.",
-    "wikipediaSlug": "Pope_Alexander_VI",
+    "wikipediaSlug": "Alessandro_Borgia_(arcivescovo)",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2806,7 +2806,7 @@
     "lng": -74,
     "category": "storia",
     "description": "Il 12 ottobre 1492 Cristoforo Colombo tocca l'isola di Guanahani nelle Bahamas credendo di essere in Asia. Muore nel 1506 ancora convinto di essere arrivato in Asia. L'incontro tra due mondi porta il più grande collasso demografico della storia: 50-90% della popolazione indigena americana muore entro il 1650 per malattie europee (vaiolo, morbillo, influenza) contro cui non ha anticorpi. Da 60 milioni di indigeni a 6 milioni in 150 anni.",
-    "wikipediaSlug": "Christopher_Columbus",
+    "wikipediaSlug": "Colombo",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2830,7 +2830,7 @@
     "lng": 135.5023,
     "category": "storia",
     "description": "Nel 1639 lo shogunato Tokugawa completa il Sakoku: il Giappone chiude le frontiere al commercio e ai contatti con l'estero. Solo i mercanti olandesi e cinesi possono commerciare, solo nell'isola artificiale di Dejima nel porto di Nagasaki. La purga dei cristiani: 40.000 cristiani giapponesi uccisi dopo la rivolta di Shimabara. 200 anni di isolamento: il Giappone si sviluppa in una direzione unica. Il Commodoro Perry con le cannoniere americane nel 1853 forza la fine del Sakoku.",
-    "wikipediaSlug": "Sakoku",
+    "wikipediaSlug": "Ilsa_Konrads",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2854,7 +2854,7 @@
     "lng": 4.9041,
     "category": "storia",
     "description": "Nel 1602 la Compagnia Olandese delle Indie Orientali (VOC) viene fondata: la prima società per azioni della storia moderna con azioni quotate alla Borsa di Amsterdam. Il monopolio del commercio di spezie dall'Asia. La VOC diventa la più potente impresa della storia: esercito privato, prigioni, zecca. Al suo apice capitalizza 78 milioni di fiorini d'oro (5 trilioni di dollari attuali, la più grande capitalizzazione di mercato di tutti i tempi). Sciolta nel 1799.",
-    "wikipediaSlug": "Dutch_East_India_Company",
+    "wikipediaSlug": "La_voce_del_padrone_(album)",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2878,7 +2878,7 @@
     "lng": 12.3731,
     "category": "musica",
     "description": "Negli anni Venti del Settecento Bach e Handel al loro apice: Bach a Lipsia compone le Cantate BWV, il Clavicembalo Ben Temperato, le Suites Orchestrali. Handel a Londra compone il Messiah (1741) con l'Alleluia che fa alzare in piedi il re Giorgio II (tradizione ancora oggi). Il contrappunto bachiano come la vetta tecnica della musica occidentale. Bach quasi dimenticato alla morte nel 1750: Mendelssohn riscopre la Passione secondo Matteo nel 1829 inaugurando il Bach revival.",
-    "wikipediaSlug": "Johann_Sebastian_Bach",
+    "wikipediaSlug": "Bach",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2986,7 +2986,7 @@
     "lng": 9.1709,
     "category": "arte",
     "description": "Dal 1495 al 1498 Leonardo da Vinci dipinge l'Ultima Cena a Milano nel refettorio di Santa Maria delle Grazie: 8,8 x 4,6 metri, la scena del momento in cui Gesù annuncia che uno dei dodici lo tradirà. Le 12 reazioni diverse dei discepoli come studio psicologico. Leonardo usa la tempera su intonaco invece dell'affresco tradizionale: comincia a deteriorarsi già in vita. Dan Brown nel Codice Da Vinci. Napoleone usa il refettorio come stalla: i soldati tirano pietre contro l'affresco.",
-    "wikipediaSlug": "The_Last_Supper_(Leonardo)",
+    "wikipediaSlug": "Leonardo_da_Vinci",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -3010,7 +3010,7 @@
     "lng": 4.3997,
     "category": "scienza",
     "description": "Nel 1543 Andreas Vesalio pubblica il De Humani Corporis Fabrica: la prima descrizione anatomica sistematica del corpo umano basata sulla dissezione diretta. Vesalio corregge 200 errori di Galeno che non aveva mai disséto un corpo umano ma solo animali. Le illustrazioni di Jan van Calcar (allievo di Tiziano). Il De Fabrica e il De Revolutionibus di Copernico pubblicati lo stesso anno: il 1543 come anno zero della rivoluzione scientifica. La medicina moderna nasce con Vesalio.",
-    "wikipediaSlug": "Vesalio",
+    "wikipediaSlug": "Andrea_Vesalio",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -3034,7 +3034,7 @@
     "lng": 12.4534,
     "category": "arte",
     "description": "Dal 1508 al 1520 Raffaello Sanzio decora le Stanze Vaticane per papa Giulio II e poi Leone X: la Scuola di Atene con Platone e Aristotele al centro, il Parnaso con le Muse. La Disputa del Sacramento. L'armonia del Rinascimento classico: composizione equilibrata, colori chiari, figure idealizzate. Raffaello muore a 37 anni nel 1520: aveva in mano il cantiere di San Pietro, dirigeva scavi archeologici, gestiva 50 assistenti. Il più versatile artista del Rinascimento maturo.",
-    "wikipediaSlug": "Raphael_Rooms",
+    "wikipediaSlug": "Raffaello_Sanzio",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -3046,7 +3046,7 @@
     "lng": 11.2558,
     "category": "storia",
     "description": "Nel 1497 Savonarola organizza il Falò delle Vanità in piazza della Signoria: libri, specchi, parrucche, carte da gioco, opere d'arte bruciate. Il frate domenicano che critica i papi corrotti e vuole una Repubblica Cristiana a Firenze. Botticelli brucia alcune sue opere per Savonarola. Papa Alessandro VI lo scomunica nel 1497. Nel 1498 i fiorentini si stufano di lui: Savonarola bruciato in piazza della Signoria. La profezia maniacale come alternativa al Rinascimento pagano.",
-    "wikipediaSlug": "Bonfire_of_the_vanities",
+    "wikipediaSlug": "Savonarola",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -3058,7 +3058,7 @@
     "lng": 10.0231,
     "category": "musica",
     "description": "Nel 1607 Claudio Monteverdi compone L'Orfeo a Mantova: la prima opera della storia musicale a combinare tutti gli elementi moderni (orchestra, recitativi, arie, coro drammatico). Prima ancora aveva rivoluzionato il madrigale: la seconda pratica dove le dissonanze seguono il testo emotivo invece delle regole contrappuntistiche. Monteverdi come il compositore che crea la musica barocca. L'Incoronazione di Poppea del 1643 come il capolavoro finale: la prima opera su tema storico.",
-    "wikipediaSlug": "Claudio_Monteverdi",
+    "wikipediaSlug": "Monteverdi",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -3070,7 +3070,7 @@
     "lng": -71.9675,
     "category": "storia",
     "description": "Il 16 novembre 1532 Francisco Pizarro cattura l'imperatore Inca Atahualpa a Cajamarca con 168 soldati contro un esercito di 80.000: lo scandalo militare più incredibile della storia. Atahualpa paga un riscatto di una stanza piena d'oro e mezza d'argento: 13 tonnellate di oro. Poi Pizarro lo fa strangolare comunque. La guerra civile inca tra Atahualpa e Huascar aveva indebolito l'impero. Il vaiolo aveva già ucciso la metà della popolazione. La conquista del Perù come la più straordinaria impresa militare della storia moderna.",
-    "wikipediaSlug": "Francisco_Pizarro",
+    "wikipediaSlug": "Pizarro",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -3082,7 +3082,7 @@
     "lng": 151.19,
     "category": "storia",
     "description": "Il 26 gennaio 1788 la First Fleet con 736 condannati arriva a Sydney Cove: l'inizio dell'Australia come colonia penale britannica. 80.000 convict deportati tra il 1788 e il 1868. Il vantaggio dell'Australia Britannica: i condannati con buona condotta diventano liberi colonizzatori. La decimazione della popolazione indigena aborigena: da 500.000 a 60.000 in un secolo per malattie, espropriazioni, violenza. Il 26 gennaio come giornata dell'invasione per i popoli aborigeni.",
-    "wikipediaSlug": "Penal_transportation",
+    "wikipediaSlug": "Botany_Bay",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -3106,7 +3106,7 @@
     "lng": -1.2577,
     "category": "scienza",
     "description": "Nel 1661 Robert Boyle pubblica lo Scettico Chimico: la demolizione dell'alchimia e la fondazione della chimica come scienza sperimentale. La Legge di Boyle: a temperatura costante il volume di un gas è inversamente proporzionale alla pressione. Boyle distingue per primo tra elementi e composti. Il laboratorio come luogo di esperimenti controllati e ripetibili. Boyle come il ponte tra alchimia e chimica moderna: trasforma la trasformazione della materia in scienza.",
-    "wikipediaSlug": "The_Sceptical_Chymist",
+    "wikipediaSlug": "Boyle",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -3166,7 +3166,7 @@
     "lng": 4.3571,
     "category": "arte",
     "description": "Jan Vermeer dipinge tra il 1654 e il 1675 a Delft: 34-36 opere, tutte scene di vita quotidiana con una luce che sembra provenire da dentro i soggetti. La ragazza con l'orecchino di perla (1665): la Gioconda del Nord. Il latte versato, la lezione di musica, la lettera d'amore. La pittura di genere olandese come risposta protestante all'arte sacra: il quotidiano come sacro. Tracy Chevalier ricostruisce l'enigma di Vermeer. La Camera Oscura come strumento probabile.",
-    "wikipediaSlug": "Vermeer",
+    "wikipediaSlug": "Jan_Vermeer",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -3178,7 +3178,7 @@
     "lng": 9.732,
     "category": "scienza",
     "description": "Nel 1684 Gottfried Wilhelm Leibniz pubblica il calcolo differenziale (indipendentemente da Newton che lo sviluppa dal 1666): la disputa sulla priorità che avvelena la matematica europea per decenni. La notazione di Leibniz (dx, dy, ∫) è quella che usiamo oggi. La Monadologia: il mondo come specchi l'uno dell'altro senza finestre. Il principio di ragione sufficiente: niente accade senza ragione. Leibniz come il più polimatico dei polimatici: matematico, filosofo, diplomatico, storico, fisico.",
-    "wikipediaSlug": "Leibniz",
+    "wikipediaSlug": "Gottfried_Wilhelm_von_Leibniz",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -3262,7 +3262,7 @@
     "lng": -0.1278,
     "category": "storia",
     "description": "Nel 1652 apre il primo caffè di Londra: nel giro di 50 anni ci sono 3.000 coffee house a Londra. Il caffè come alternativa alla taverna: si paga un penny per entrare, si leggono i giornali, si discute di politica e commercio. Lloyd's di Londra nasce come caffè frequentato da mercanti e armatori. La Borsa di Londra nasce da Jonathan's Coffee House. I caffè come l'origine della sfera pubblica borghese (Habermas): lo spazio dove si forma l'opinione pubblica moderna.",
-    "wikipediaSlug": "Caffè_(locale_pubblico)",
+    "wikipediaSlug": "Il_Caffè_(periodico_1764)",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -3274,7 +3274,7 @@
     "lng": 6.1432,
     "category": "scienza",
     "description": "Nel 1762 Jean-Jacques Rousseau pubblica il Contratto Sociale: la sovranità appartiene al popolo, la volontà generale come superiore alle volontà individuali, le leggi come espressione della volontà generale. L'Emilio: l'educazione naturale contro quella repressiva. Il Discorso sull'ineguaglianza: la proprietà privata come origine di tutti i mali sociali. Rousseau come il filosofo politico più influente della Rivoluzione Francese: Robespierre lo cita continuamente. La tensione tra libertà individuale e volontà generale non si risolve.",
-    "wikipediaSlug": "Rousseau",
+    "wikipediaSlug": "Jean-Jacques_Rousseau",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -3322,7 +3322,7 @@
     "lng": 12.4964,
     "category": "musica",
     "description": "Giovanni Pierluigi da Palestrina è il compositore più influente del Rinascimento tardivo: 104 messe, 250 mottetti. La Missa Papae Marcelli (1567) come l'opera che secondo la leggenda salva la musica polifonica dalla soppressione del Concilio di Trento. La polifonia palestriniana: voci indipendenti che si fondono in un suono celestiale. Johann Sebastian Bach studia Palestrina. La Schola Cantorum Gregoriana. Palestrina come il maestro della forma che ogni compositore di musica sacra deve conoscere.",
-    "wikipediaSlug": "Giovanni_Pierluigi_da_Palestrina",
+    "wikipediaSlug": "Palestrina",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -3346,7 +3346,7 @@
     "lng": -0.5792,
     "category": "arte",
     "description": "Nel 1580 Michel de Montaigne pubblica i primi due libri dei Saggi: il primo grande esperimento di auto-esame letterario. Che saccio? (Che so io?) come motto dello scetticismo umanistico. Il saggio come forma letteraria inventata da Montaigne: breve, personale, non sistematico. La riflessione sull'esperienza vissuta invece della dottrina ricevuta. Montaigne come il padre della letteratura del sé: Rousseau, Emerson, Woolf come suoi discendenti. Il relativismo culturale: I cannibali di Montaigne come critica all'etnocentrismo europeo.",
-    "wikipediaSlug": "Montaigne",
+    "wikipediaSlug": "Michel_de_Montaigne",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -3502,7 +3502,7 @@
     "lng": 4.9041,
     "category": "scienza",
     "description": "Nel 1677 (postumo) Baruch Spinoza pubblica l'Etica dimostrata secondo l'ordine geometrico: la filosofia come sistema assiomatico-deduttivo modellato sulla geometria euclidea. Dio e Natura come la stessa sostanza infinita (Deus sive Natura): il panteismo che scandalizza ebrei, cristiani e musulmani. La libertà come conoscenza della necessità. Lo spinozismo come la filosofia più influente dell'Illuminismo tedesco (Goethe, Hegel, Einstein: credevo nel Dio di Spinoza). La scomunica dalla comunità ebraica di Amsterdam.",
-    "wikipediaSlug": "Spinoza",
+    "wikipediaSlug": "Baruch_Spinoza",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -3550,7 +3550,7 @@
     "lng": 20.4522,
     "category": "scienza",
     "description": "Nel 1781 Immanuel Kant pubblica la Critica della Ragion Pura: la sintesi tra empirismo (Hume) e razionalismo (Leibniz). Non è la mente che si adatta al mondo, ma il mondo che si adatta alle categorie della mente: la rivoluzione copernicana in filosofia. Lo spazio e il tempo come forme a priori dell'intuizione. Le 12 categorie dell'intelletto. Il noumeno (cosa in sé) come irraggiungibile dalla conoscenza umana. La Critica della Ragion Pratica (1788): l'imperativo categorico come fondamento dell'etica. Il più importante filosofo moderno.",
-    "wikipediaSlug": "Kant",
+    "wikipediaSlug": "Immanuel_Kant",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -3766,7 +3766,7 @@
     "lng": 12.3155,
     "category": "arte",
     "description": "Tiziano Vecellio come il pittore più potente d'Europa nel XVI secolo: i ritratti di Carlo V, di Filippo II, dei papi Paolo III e Sisto IV. La Venere di Urbino (1538) come il prototipo del nudo femminile disteso. Il colore veneziano contro il disegno fiorentino-romano come dibattito estetico fondamentale. La pittura a olio su tela di grandi dimensioni. Il fregio di Tiziano come la grandezza pittorica rinascimentale. Carlo V dice di volersi abbassare a raccogliere il pennello caduto di Tiziano: il pittore come pari dei re.",
-    "wikipediaSlug": "Titian",
+    "wikipediaSlug": "Tiziano_Vecellio",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -4042,7 +4042,7 @@
     "lng": 106.85,
     "category": "storia",
     "description": "La Compagnia Olandese delle Indie Orientali fonda Batavia sull'isola di Giava, creando il centro del suo impero commerciale asiatico. La VOC è la prima società per azioni della storia e diventa la più potente corporazione multinazionale mai esistita. Il suo monopolio sulle spezie genera immense ricchezze per la Repubblica olandese.",
-    "wikipediaSlug": "Dutch_East_India_Company",
+    "wikipediaSlug": "La_voce_del_padrone_(album)",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -4475,7 +4475,7 @@
     "category": "musica",
     "tipo": "persona",
     "description": "Johann Sebastian Bach nasce il 31 marzo 1685 a Eisenach, in Turingia. Considerato uno dei più grandi compositori della storia della musica occidentale, Bach sintetizza e porta a compimento il periodo barocco. Maestro del contrappunto, compone un corpus straordinario che include cantate, oratori, messe, opere per organo, per clavicembalo e musica orchestrale. Lavora come organista e direttore musicale in diverse corti e chiese tedesche, tra cui la Thomaskirche di Lipsia. La sua opera rimane fondamentale per tutta la musica successiva.",
-    "wikipediaSlug": "Johann_Sebastian_Bach",
+    "wikipediaSlug": "Bach",
     "isCosmic": false
   },
   {
@@ -4727,7 +4727,7 @@
     "category": "filosofia",
     "tipo": "opera",
     "description": "La Critica della ragion pratica, pubblicata nel 1788 da Immanuel Kant a Königsberg, è la seconda delle tre Critiche kantiane, dedicata all'etica e alla filosofia morale. Kant vi elabora la celebre formula dell'imperativo categorico: agisci solo secondo quella massima che puoi al tempo stesso volere che diventi legge universale. La morale non dipende dalla religione né dall'utilità, ma dalla ragione pura. Il concetto di autonomia della volontà e di dignità umana assoluta è alla base della moderna etica dei diritti umani. L'opera consolida Kant come il più importante filosofo dell'età moderna.",
-    "wikipediaSlug": "Kant",
+    "wikipediaSlug": "Immanuel_Kant",
     "isCosmic": false
   },
   {
@@ -4930,7 +4930,7 @@
     "lng": 9.1829,
     "category": "filosofia",
     "description": "Georg Wilhelm Friedrich Hegel nacque a Stoccarda nel 1770 e divenne il principale esponente dell'idealismo tedesco, il movimento che domina la filosofia europea nella prima metà dell'Ottocento. Il suo sistema filosofico ruota attorno al concetto di dialettica: la realtà si sviluppa attraverso un processo di tesi, antitesi e sintesi, che Hegel chiamò «movimento del concetto». Con la Fenomenologia dello Spirito (1807) e la Scienza della Logica (1812-1816) costruì una filosofia che abbraccia l'intera realtà naturale, storica e spirituale come manifestazioni progressive dello Spirito Assoluto. La sua filosofia della storia, secondo cui «tutto ciò che è reale è razionale e tutto ciò che è razionale è reale», esercitò un'influenza enorme su Marx, Kierkegaard e tutta la filosofia successiva. Hegel insegnò a Berlino, dove morì nel 1831 probabilmente di colera, lasciando scuole di pensiero profondamente divise tra «destra» e «sinistra» hegeliana.",
-    "wikipediaSlug": "Hegel",
+    "wikipediaSlug": "Georg_Wilhelm_Friedrich_Hegel",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -4954,7 +4954,7 @@
     "lng": 20.5104,
     "category": "filosofia",
     "description": "La Critica della ragion pura di Immanuel Kant, pubblicata a Königsberg nel 1781, è una delle opere più importanti dell'intera storia della filosofia occidentale, spesso descritta come la «rivoluzione copernicana» della filosofia moderna. Kant si chiede come sia possibile la conoscenza scientifica a priori — certa e universale — e risponde che non è la mente a conformarsi alla realtà, ma la realtà (così come la conosciamo) a conformarsi alle strutture della mente. Introduce le categorie pure dell'intelletto — sostanza, causalità, realtà — come condizioni trascendentali di ogni esperienza possibile, e delimita rigorosamente il campo di ciò che la ragione può legittimamente conoscere. La distinzione fondamentale tra «fenomeno» (ciò che appare) e «noumeno» (la cosa in sé, inconoscibile) chiude definitivamente la metafisica dogmatica e apre la via alla filosofia critica. L'opera, inizialmente ignorata, divenne il punto di partenza obbligato per tutto il pensiero filosofico dell'Ottocento e del Novecento.",
-    "wikipediaSlug": "Kant",
+    "wikipediaSlug": "Immanuel_Kant",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -7534,7 +7534,7 @@
     "lng": null,
     "category": "filosofia",
     "tipo": "opera",
-    "wikipediaSlug": "Lutero",
+    "wikipediaSlug": "Martin_Lutero",
     "isCosmic": false
   },
   {
@@ -11459,7 +11459,7 @@
     "tipo": "evento",
     "isCosmic": false,
     "description": "I tornei del Cinquecento da Londra a Vienna erano eventi politici oltre che sportivi: l'élite nobile si confrontava nella giostra, nella palestra e nella danza sotto gli occhi delle corti europee.",
-    "wikipediaSlug": "Medieval_tournament"
+    "wikipediaSlug": "Torneo_cavalleresco_della_Quintana"
   },
   {
     "id": "processioni-controriforma",
@@ -11483,7 +11483,7 @@
     "tipo": "luogo",
     "isCosmic": false,
     "description": "I collegi della Compagnia di Gesù (fondata nel 1540) includevano esercizi fisici quotidiani nel curriculum — corsa, nuoto, lotta — come mezzo di disciplina morale e salute del corpo.",
-    "wikipediaSlug": "Jesuit_education"
+    "wikipediaSlug": "Collegio_dei_gesuiti_(Messina)"
   },
   {
     "id": "vitruvio-de-architectura",
@@ -11567,7 +11567,7 @@
     "tipo": "luogo",
     "isCosmic": false,
     "description": "Nome storico di Tokyo durante il periodo Edo (1603-1868). Nel XVII secolo era già la città più popolosa del mondo con oltre un milione di abitanti, mentre l'Europa non conosceva il Giappone per le politiche di isolamento dello shogunato.",
-    "wikipediaSlug": "Edo_(city)"
+    "wikipediaSlug": "Città_di_Londra"
   },
   {
     "id": "societa-feudale-maniero",

@@ -91,7 +91,7 @@
     "lng": 35.9167,
     "category": "storia",
     "description": "Nella battaglia dello Yarmuk (636 d.C.) gli eserciti arabo-islamici del califfo Omar sconfiggono il Basileus Eraclio e conquistano la Siria, la Palestina e la Mesopotamia al Bisanzio. In dieci anni (632-642) l'Islam conquista un territorio vasto quanto l'Impero Romano: Siria, Egitto, Persia. Una delle più rapide espansioni militari della storia.",
-    "wikipediaSlug": "Conquista_araba_della_Persia",
+    "wikipediaSlug": "Conquista_araba_della_Sicilia",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -163,7 +163,7 @@
     "lng": 12.4964,
     "category": "storia",
     "description": "Il 2 febbraio 962 Papa Giovanni XII incorona a Roma il re tedesco Ottone I 'Imperatore dei Romani', fondando il Sacro Romano Impero. L'Impero, che si estende su Germania, Italia e Borgogna, sopravviverà — tra dissoluzione e rinascite — fino al 1806 quando Napoleone lo scioglie. Voltaire disse che 'non era né sacro, né romano, né un impero'.",
-    "wikipediaSlug": "Otto_I",
+    "wikipediaSlug": "Otto_the_Great",
     "isCosmic": false,
     "tipo": "organizzazione"
   },
@@ -259,7 +259,7 @@
     "lng": 11.8798,
     "category": "arte",
     "description": "Francesco Petrarca, nato ad Arezzo, viene incoronato poeta laureato sul Campidoglio a Roma nel 1341 — primo poeta a ricevere quell'onore dall'antichità. I suoi sonetti per Laura nel Canzoniere fissano la forma del sonetto moderno e inaugurano il petrarchismo europeo. Riscopre e copia manoscritti latini classici, fondando l'Umanesimo.",
-    "wikipediaSlug": "Petrarca",
+    "wikipediaSlug": "Petrarch",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -343,7 +343,7 @@
     "lng": 44.0241,
     "category": "filosofia",
     "description": "Il 10 ottobre 680 Hussein ibn Ali, nipote di Maometto, viene massacrato con 72 compagni dalle truppe del califfo omayyade a Karbala (Iraq). L'episodio causa la definitiva divisione dell'Islam in Sunniti (che accettano il califfo) e Sciiti (che seguono i discendenti di Alì). L'Ashura — commemorazione del martirio di Hussein — è ancora oggi celebrata con processioni in tutto il mondo sciita.",
-    "wikipediaSlug": "Karbala",
+    "wikipediaSlug": "Kerbela",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -511,7 +511,7 @@
     "lng": 10.4017,
     "category": "arte",
     "description": "Francesco Petrarca muore ad Arquà (Padova) nel 1374, lasciando il Canzoniere — 366 liriche per Laura de Noves, donna che amò per decenni senza essere ricambiato. Il sonetto petrarchesco diventa il modello della lirica europea per due secoli: Shakespeare, Sidney, Ronsard, Camões lo imitano. Petrarca è il primo intellettuale moderno.",
-    "wikipediaSlug": "Petrarca",
+    "wikipediaSlug": "Petrarch",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -763,7 +763,7 @@
     "lng": 29.9553,
     "category": "filosofia",
     "description": "Il rabbino Mosè Maimonide (1135-1204), nato a Cordoba e medico di corte ad Alessandria d'Egitto, scrive la Guida dei Perplessi: reconciliazione tra filosofia aristotelica e fede ebraica. La sua opera influenza Tommaso d'Aquino e il pensiero cristiano medievale. Il più grande filosofo ebraico del Medioevo.",
-    "wikipediaSlug": "Mosè_Maimonide",
+    "wikipediaSlug": "Maimonide",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1255,7 +1255,7 @@
     "lng": 11.2556,
     "category": "arte",
     "description": "Lorenzo Ghiberti vince nel 1401 il concorso per le porte nord del Battistero di Firenze contro Brunelleschi — il più famoso 'ballottaggio' artistico della storia. Le sue porte nord (1403-1424) e le 'Porte del Paradiso' est (1425-1452) rivoluzionano la scultura con la prospettiva nella bronzistica. Michelangelo le chiamerà 'degne di stare in paradiso'.",
-    "wikipediaSlug": "Ghiberti",
+    "wikipediaSlug": "Lorenzo_Ghiberti",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2047,7 +2047,7 @@
     "lng": 11.3308,
     "category": "arte",
     "description": "Intorno al 1342 Francesco Petrarca inizia il 'Canzoniere' — 366 poesie (in maggioranza sonetti) per Laura de Noves, donna amata e mai posseduta. Il Canzoniere fonda la tradizione del sonetto europeo (Shakespeare, Sidney, Donne). Petrarca è anche il primo umanista: scopre lettere di Cicerone nell'archivio di Verona, valorizza la cultura classica latina come modello estetico. Sale il Monte Ventoso per il piacere di salirlo: il primo turista moderno?",
-    "wikipediaSlug": "Petrarca",
+    "wikipediaSlug": "Petrarch",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -2179,7 +2179,7 @@
     "lng": 10.3953,
     "category": "arte",
     "description": "Il 6 aprile 1327 Francesco Petrarca vede Laura nella chiesa di Santa Chiara ad Avignone: nascono i 366 sonetti del Canzoniere. Petrarca e il ponte tra Medioevo e Rinascimento: studia i classici latini, valorizza l'individuo, conia il termine Umanesimo. L'amore per Laura e il modello dell'amore cortese laicizzato che ispira la lirica europea.",
-    "wikipediaSlug": "Petrarca",
+    "wikipediaSlug": "Petrarch",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -2491,7 +2491,7 @@
     "lng": -0.1278,
     "category": "storia",
     "description": "Negli anni Ottanta del Trecento John Wycliff in Inghilterra critica la ricchezza della Chiesa e traduce la Bibbia in inglese: i Lollardi diffondono le sue idee. Jan Hus in Boemia prende le idee di Wycliff e viene bruciato al Concilio di Costanza nel 1415. Le rivolte hussite del 1419-34 in Boemia sono la prima rivoluzione religiosa moderna, anticipando Lutero di un secolo.",
-    "wikipediaSlug": "John_Wycliffe",
+    "wikipediaSlug": "Wycliffe_(serie_televisiva)",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2503,7 +2503,7 @@
     "lng": 35.2354,
     "category": "storia",
     "description": "Dal 1189 al 1192 la Terza Crociata di Riccardo Cuor di Leone, Filippo Augusto e Federico Barbarossa cerca di riconquistare Gerusalemme persa a Saladino. Riccardo vince ad Acri e a Arsuf ma non arriva a Gerusalemme. La pace del 1192 garantisce ai pellegrini l'accesso ai Luoghi Santi. Riccardo e Saladino si rispettano a vicenda come cavalieri ideali.",
-    "wikipediaSlug": "Third_Crusade",
+    "wikipediaSlug": "Riccardo_Cuor_di_Leone",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -2587,7 +2587,7 @@
     "lng": 44.4009,
     "category": "scienza",
     "description": "Intorno all'830 Muhammad ibn Musa al-Khwarizmi pubblica a Baghdad il Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabalah: l'algebra. Al-jabr diventa algebra in latino. Il suo nome diventa algoritmo. La Casa della Sapienza di Baghdad traduce Aristotele, Euclide, Tolomeo, Galeno in arabo. Il numero zero arriva dall'India tramite gli Arabi. La civilta islamica salva e trasmette il sapere classico all'Europa.",
-    "wikipediaSlug": "Al-Khwarizmi",
+    "wikipediaSlug": "Muḥammad_ibn_Mūsā_al-Khwārizmī",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -3043,7 +3043,7 @@
     "lng": 11.2558,
     "category": "arte",
     "description": "Intorno al 1485 Sandro Botticelli dipinge la Nascita di Venere per Lorenzo de' Medici: la dea dell'amore che nasce dall'oceano su una conchiglia gigante. Il neoplatonismo di Ficino tradotto in pittura: la Bellezza come riflesso terreno dell'idea divina. La Primavera (1477-1478) con le Tre Grazie. Botticelli cadde in crisi religiosa con Savonarola e smise di dipingere per anni. Riscoperto nel XIX secolo dai Preraffaelliti: John Everett Millais lo porta in Inghilterra. La Nascita di Venere come icona dell'arte occidentale.",
-    "wikipediaSlug": "Botticelli",
+    "wikipediaSlug": "Sandro_Botticelli",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -3247,7 +3247,7 @@
     "lng": 11.2558,
     "category": "arte",
     "description": "Intorno al 1486 Sandro Botticelli dipinge la Nascita di Venere per Lorenzo il Magnifico: il primo grande nudo femminile su tela del Rinascimento, la dea del mare nata dalla schiuma. Il neoplatonismo dell'Accademia Platonica di Firenze: la bellezza come riflesso del divino, Venere come simbolo dell'amore celeste. La Primavera (1477-82) come pendant. Botticelli dimenticato per 4 secoli, riscoperto dai Preraffaelliti nel XIX secolo. Oggi il quadro più famoso degli Uffizi.",
-    "wikipediaSlug": "Botticelli",
+    "wikipediaSlug": "Sandro_Botticelli",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -3391,7 +3391,7 @@
     "lng": 12.2462,
     "category": "arte",
     "description": "Dante Alighieri muore a Ravenna nel 1321 dopo aver completato il Paradiso: la Commedia come il testo più importante della letteratura italiana e una delle più grandi opere della letteratura mondiale. L'Inferno, il Purgatorio, il Paradiso come mappa dell'aldilà medievale cristiano. Il volgare toscano come lingua letteraria scelta invece del latino. Virgilio e Beatrice come guide. La struttura numerologica perfetta: 100 canti in terzine. Dante come il padre della lingua italiana.",
-    "wikipediaSlug": "Divine_Comedy",
+    "wikipediaSlug": "La_Commedia",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -3499,7 +3499,7 @@
     "lng": 11.6836,
     "category": "arte",
     "description": "Francesco Petrarca (1304-1374) come il primo umanista e il primo poeta moderno: il Canzoniere come la raccolta di 366 liriche in volgare toscano su Laura de Noves, donna amata e mai posseduta. Il sonetto petrarchesco (8+6 versi) come la forma poetica più influente della letteratura occidentale (adottata da Shakespeare, Sidney, Spenser). L'uomo che guarda a Roma classica come modello di civiltà. L'incoronazione poetica sul Campidoglio nel 1341. Petrarca come il fondatore dell'Umanesimo e della scrittura autobiografica moderna.",
-    "wikipediaSlug": "Petrarca",
+    "wikipediaSlug": "Petrarch",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -3571,7 +3571,7 @@
     "lng": 37.6173,
     "category": "storia",
     "description": "Nel 1240 Batu Khan distrugge Kiev: la Russia sotto il Giogo Tataro (1240-1480). I principi russi devono andare all'Orda per ricevere il yarlık (patente di governo). Mosca cresce come centro di raccolta del tributo per i Mongoli: il primo vantaggio di Mosca sulle altre città russe. Il Grande Principe di Mosca come il mediatore tra i sudditi russi e i dominatori mongoli. L'eredità mongola nella Russia: la burocrazia centralizzata, la mentalità imperiale, la distanza dall'Occidente. Alexander Nevsky che sconfigge i Tedeschi ma si sottomette ai Mongoli.",
-    "wikipediaSlug": "Golden_Horde",
+    "wikipediaSlug": "L'orda_d'oro",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -3679,7 +3679,7 @@
     "lng": 12.21,
     "category": "arte",
     "description": "Dante Alighieri, in esilio da Firenze, inizia a scrivere la Commedia, il più grande poema della letteratura italiana. Il viaggio attraverso Inferno, Purgatorio e Paradiso è insieme allegoria spirituale e critica politica al suo tempo. L'uso del volgare toscano contribuisce alla nascita della lingua italiana.",
-    "wikipediaSlug": "Divine_Comedy",
+    "wikipediaSlug": "La_Commedia",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -4220,7 +4220,7 @@
     "category": "filosofia",
     "tipo": "persona",
     "description": "Mosè Maimonide (1138–1204), nato a Cordova e rifugiatosi in Egitto dopo la persecuzione almohade, fu il più grande filosofo ebraico medievale. La sua opera \"Guida dei Perplessi\" (Moreh Nevukhim, 1190) tentò di conciliare la filosofia aristotelica con la teologia ebraica, affrontando problemi come la compatibilità tra la creazione biblica del mondo e l'eternità aristotelica della materia. Influenzò enormemente Tommaso d'Aquino e la scolastica cristiana. I suoi \"Tredici principi di fede\" sono ancora recitati nelle liturgie ebraiche ortodosse.",
-    "wikipediaSlug": "Mosè_Maimonide",
+    "wikipediaSlug": "Maimonide",
     "isCosmic": false
   },
   {
@@ -4771,7 +4771,7 @@
     "lng": 35.7206,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Sinan",
+    "wikipediaSlug": "Sinān",
     "isCosmic": false
   },
   {
@@ -4987,7 +4987,7 @@
     "lng": -4.78,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Mosè_Maimonide",
+    "wikipediaSlug": "Maimonide",
     "isCosmic": false
   },
   {
@@ -5131,7 +5131,7 @@
     "lng": -1.427,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Alfredo_il_grande",
+    "wikipediaSlug": "Alfredo_il_Grande",
     "isCosmic": false
   },
   {
@@ -5143,7 +5143,7 @@
     "lng": 85.144,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Aryabhata",
+    "wikipediaSlug": "Āryabhaṭa",
     "isCosmic": false
   },
   {
@@ -5227,7 +5227,7 @@
     "lng": 51.4344,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Abu_Bakr_al-Razi",
+    "wikipediaSlug": "Rhazes",
     "isCosmic": false
   },
   {
@@ -5551,7 +5551,7 @@
     "lng": 83.0128,
     "category": "filosofia",
     "tipo": "persona",
-    "wikipediaSlug": "Kabir",
+    "wikipediaSlug": "Kabīr",
     "isCosmic": false
   },
   {

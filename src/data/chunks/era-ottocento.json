@@ -44,7 +44,7 @@
     "lng": 105.423,
     "category": "geologia",
     "description": "Il 27 agosto 1883 il vulcano Krakatoa, in Indonesia, esplode con una delle eruzioni più potenti nella storia moderna. L'esplosione si sente fino a 4.800 km di distanza. Lo tsunami che segue uccide 36.000 persone. Le ceneri in atmosfera abbassano la temperatura globale per due anni.",
-    "wikipediaSlug": "1883_eruption_of_Krakatoa",
+    "wikipediaSlug": "Eruzione_del_Krakatoa_del_1883",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -56,7 +56,7 @@
     "lng": 13.405,
     "category": "scienza",
     "description": "Il meteorologo Alfred Wegener presenta la teoria della deriva dei continenti a Berlino nel 1912: i continenti si sono spostati nel corso di milioni di anni. Deriso per decenni dalla comunità scientifica, viene confermato solo negli anni '60 con la scoperta della tettonica delle placche.",
-    "wikipediaSlug": "Continental_drift",
+    "wikipediaSlug": "Wegener",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -68,7 +68,7 @@
     "lng": -3.7038,
     "category": "arte",
     "description": "Dipinta direttamente sulle pareti della Quinta del Sordo, la casa di campagna di Goya vicino a Madrid, tra il 1820 e il 1823. È una delle 14 'Pinturas Negras': visioni oscure dell'umanità create da un artista sordo e amareggiato. Saturno divora ferocemente il proprio figlio per evitare di essere spodestato.",
-    "wikipediaSlug": "Saturn_Devouring_His_Son",
+    "wikipediaSlug": "Goya",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -80,7 +80,7 @@
     "lng": 16.3738,
     "category": "arte",
     "description": "Dipinto tra il 1907 e il 1908 durante il periodo aureo di Klimt, è l'icona dell'Art Nouveau. Una coppia avvolta in abiti dorati si abbraccia in ginocchio su un prato fiorito. L'oro, la spirale e la decorazione piatta richiamano i mosaici bizantini. Conservato al Belvedere di Vienna, è il dipinto più famoso d'Austria.",
-    "wikipediaSlug": "The_Kiss_(Klimt)",
+    "wikipediaSlug": "Klimt",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -92,7 +92,7 @@
     "lng": 2.3522,
     "category": "musica",
     "description": "Frédéric Chopin compose i suoi Notturni tra il 1827 e il 1846. I primi tre (Op.9) del 1832 stabiliscono il genere: melodie cantabili che imitano le voci umane, armonie cromatiche che anticipano il Romanticismo. Chopin, esiliato dalla Polonia a Parigi, trasforma il pianoforte in un medium di interiorità poetica assoluta.",
-    "wikipediaSlug": "Nocturnes_(Chopin)",
+    "wikipediaSlug": "Chopin",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -104,7 +104,7 @@
     "lng": 117.9925,
     "category": "geologia",
     "description": "Il 10 aprile 1815 il Monte Tambora sull'isola di Sumbawa, Indonesia, esplode con una potenza 80.000 volte superiore alla bomba di Hiroshima. 71.000 persone muoiono direttamente. Le ceneri nell'atmosfera causano il 'Anno senza estate' del 1816: siccità, carestie e epidemie in tutto il mondo. Mary Shelley scrive Frankenstein bloccata in casa.",
-    "wikipediaSlug": "1815_eruption_of_Mount_Tambora",
+    "wikipediaSlug": "Eruzione_del_Tambora_del_1815",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -116,7 +116,7 @@
     "lng": -122.4194,
     "category": "geologia",
     "description": "Il 18 aprile 1906, alle 5:12 del mattino, un terremoto di magnitudo 7.9 lungo la faglia di San Andreas devasta San Francisco. Gli incendi che seguono bruciano per 3 giorni. Muoiono tra 3.000 e 6.000 persone e 225.000 rimangono senzatetto. La ricostruzione in soli 3 anni è considerata un miracolo dell'ingegneria moderna.",
-    "wikipediaSlug": "1906_San_Francisco_earthquake",
+    "wikipediaSlug": "Terremoto_di_San_Francisco_del_1906",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -140,7 +140,7 @@
     "lng": -6.0139,
     "category": "storia",
     "description": "Il 21 ottobre 1805 l'ammiraglio Horatio Nelson distrugge la flotta franco-spagnola di Napoleone a Capo Trafalgar (Spagna atlantica) con 27 navi contro 33. Nelson muore colpito da un tiratore sul Victory ma la vittoria assicura alla Gran Bretagna il dominio dei mari per un secolo. L'Inghilterra è salva dall'invasione napoleonica.",
-    "wikipediaSlug": "Battle_of_Trafalgar",
+    "wikipediaSlug": "Trafalgar",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -224,7 +224,7 @@
     "lng": 8.466,
     "category": "scienza",
     "description": "Il 29 gennaio 1886 Karl Benz brevetta la Motorwagen — il primo veicolo con motore a benzina progettato appositamente per la propulsione autonoma: tre ruote, 0,75 cavalli, 16 km/h. La moglie Bertha Benz compie il primo lungo viaggio (106 km) senza dirlo al marito. Nasce l'industria automobilistica che trasforma il mondo nel XX secolo.",
-    "wikipediaSlug": "Benz_Patent-Motorwagen",
+    "wikipediaSlug": "Karl_Benz",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -272,7 +272,7 @@
     "lng": -77.2314,
     "category": "storia",
     "description": "Il 19 novembre 1863, dopo la battaglia più sanguinosa della Guerra Civile, Lincoln inaugura il cimitero di Gettysburg con 272 parole — il discorso più famoso della storia americana: 'che questa nazione, sotto Dio, avrà una nuova nascita di libertà — e che il governo del popolo, dal popolo, per il popolo, non perirà dalla terra.' Assassinato nel 1865.",
-    "wikipediaSlug": "Gettysburg_Address",
+    "wikipediaSlug": "Abraham_Lincoln",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -320,7 +320,7 @@
     "lng": -77.0428,
     "category": "scienza",
     "description": "Dal 1831 al 1836 il naturalista Charles Darwin circumnaviga il mondo sulla nave HMS Beagle, raccogliendo dati in Sud America, alle Galapagos, in Australia. Le osservazioni sulle finche delle Galapagos lo portano alla teoria dell'evoluzione per selezione naturale, pubblicata nel 1859 nell'Origine delle Specie — la rivoluzione intellettuale più grande della biologia.",
-    "wikipediaSlug": "Second_voyage_of_HMS_Beagle",
+    "wikipediaSlug": "Darwin",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -332,7 +332,7 @@
     "lng": 7.6869,
     "category": "storia",
     "description": "Il 17 marzo 1861 il Parlamento di Torino proclama il Regno d'Italia con Vittorio Emanuele II primo re. L'unificazione è il risultato del lavoro politico di Cavour, delle spedizioni di Garibaldi e della diplomazia europea. Roma diventa capitale nel 1871. L'Italia unita è il risultato di 60 anni di insurrezioni, guerre e speranze.",
-    "wikipediaSlug": "Kingdom_of_Italy",
+    "wikipediaSlug": "Proclamazione_del_Regno_d'Italia",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -344,7 +344,7 @@
     "lng": 8.9463,
     "category": "storia",
     "description": "Nel 1796 il generale Napoleone Bonaparte, 26 anni, comanda l'esercito francese in Italia contro gli Austriaci. In 18 mesi batte gli Austriaci in 40 battaglie, occupa Milano e Venezia, firma il trattato di Campoformio. La campagna d'Italia rivela il genio militare di Napoleone e lo lancia nella conquista dell'Europa.",
-    "wikipediaSlug": "Italian_campaigns_of_the_French_Revolutionary_Wars",
+    "wikipediaSlug": "Napoleone_Bonaparte",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -380,7 +380,7 @@
     "lng": 9.9299,
     "category": "scienza",
     "description": "Il 8 novembre 1895 Wilhelm Röntgen scopre i raggi X nel suo laboratorio di Würzburg (Germania) osservando la fluorescenza di uno schermo vicino a un tubo catodico. La prima radiografia è della mano di sua moglie — l'osso del dito con l'anello. La scoperta, Nobel 1901, apre la diagnostica per immagini e rivoluziona la medicina.",
-    "wikipediaSlug": "Wilhelm_Röntgen",
+    "wikipediaSlug": "Röntgen",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -392,7 +392,7 @@
     "lng": 2.3522,
     "category": "scienza",
     "description": "Antoine Lavoisier pubblica il Traité Élémentaire de Chimie nel 1789 a Parigi: la prima trattazione sistematica della chimica moderna. Dimostra la conservazione della massa, scopre l'ossigeno e l'idrogeno, spiega la combustione. Fonda la chimica come scienza quantitativa. Ghigliottinato nel 1794 durante il Terrore — 'La Repubblica non ha bisogno di scienziati.'",
-    "wikipediaSlug": "Antoine_Lavoisier",
+    "wikipediaSlug": "Lavoisier",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -440,7 +440,7 @@
     "lng": -3.7038,
     "category": "arte",
     "description": "Francisco Goya incide I Disastri della Guerra (1810-1815) durante l'occupazione napoleonica della Spagna: 82 incisioni che documentano massacri, violenze, fame. 'Non c'è rimedio' — la didascalia più disperata. Mai pubblicati in vita, appaiono nel 1863. I Disastri sono il primo grande reportage di guerra dell'arte moderna — antecessori della fotografia di guerra.",
-    "wikipediaSlug": "The_Disasters_of_War",
+    "wikipediaSlug": "Francisco_Goya",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -512,7 +512,7 @@
     "lng": 2.3522,
     "category": "scienza",
     "description": "Il 6 luglio 1885 Louis Pasteur salva la vita al bambino Joseph Meister (9 anni), morso da un cane rabbioso, con il primo vaccino anti-rabbico: 13 iniezioni in 10 giorni. Rischiando la propria reputazione (il vaccino non era ancora testato sull'uomo), Pasteur inaugura l'era della vaccinazione moderna. L'Istituto Pasteur viene fondato nel 1888.",
-    "wikipediaSlug": "Pasteur",
+    "wikipediaSlug": "Louis_Pasteur",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -560,7 +560,7 @@
     "lng": 2.3499,
     "category": "storia",
     "description": "Il 2 dicembre 1804 Napoleone Bonaparte si incorona imperatore dei Francesi a Notre-Dame di Parigi. Prende la corona di mano al papa Pio VII e se la pone sul capo da solo — gesto di suprema autorità. Poi incorona Giuseppina. David dipinge la scena monumentale. L'imperatore che si è fatto da sé — figlio della Rivoluzione, padrone dell'Europa — porta i codici napoleonici, il prefetto, l'esercito di leva in tutta Europa.",
-    "wikipediaSlug": "Coronation_of_Napoleon",
+    "wikipediaSlug": "Napoleone_I,_imperatore",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -620,7 +620,7 @@
     "lng": 2.3522,
     "category": "storia",
     "description": "Dal 18 marzo al 28 maggio 1871 la Comune di Parigi — governo rivoluzionario popolare nato dopo la sconfitta di Napoleone III nella guerra franco-prussiana — governa la capitale. Scuola gratuita, separazione chiesa-stato, autogestione operaia delle fabbriche abbandonate. La Settimana di Sangue (21-28 maggio): i Versagliesi entrano a Parigi e massacrano 10.000-20.000 comunardi. Marx la chiama la prima esperienza di 'dittatura del proletariato'.",
-    "wikipediaSlug": "Paris_Commune",
+    "wikipediaSlug": "La_Comune_di_Parigi",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -704,7 +704,7 @@
     "lng": 2.3082,
     "category": "scienza",
     "description": "Louis Pasteur dimostra la teoria dei germi e sviluppa i vaccini contro il colera dei polli (1880), il carbonchio (1881) e la rabbia (1885). Il vaccino anti-rabbia è il primo usato sull'uomo: il giovane Joseph Meister, morso da un cane rabbioso, viene salvato nel 1885. Pasteur fonda la microbiologia moderna e la pastorizzazione (1864). L'aspettativa di vita aumenta drammaticamente nel tardo XIX-XX secolo grazie ai vaccini.",
-    "wikipediaSlug": "Pasteur",
+    "wikipediaSlug": "Louis_Pasteur",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -728,7 +728,7 @@
     "lng": 2.3522,
     "category": "storia",
     "description": "Nel 1894 il capitano Alfred Dreyfus, ufficiale ebreo dell'esercito francese, viene falsamente condannato per spionaggio e deportato all'Isola del Diavolo. Il 13 gennaio 1898 Émile Zola pubblica 'J'Accuse' sul quotidiano L'Aurore — lettera aperta al Presidente della Repubblica che denuncia il complotto antisemita. L'affaire Dreyfus spacca la Francia tra dreyfusards (Zola, Clemenceau) e anti-dreyfusards (esercito, chiesa, nazionalisti). Dreyfus è riabilitato nel 1906.",
-    "wikipediaSlug": "Dreyfus_affair",
+    "wikipediaSlug": "L'Affaire_Dreyfus",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1100,7 +1100,7 @@
     "lng": 2.3522,
     "category": "musica",
     "description": "Dal 1838 al 1847 Chopin vive a Parigi con George Sand: i notturni, i polacchi, gli studi, la musica che distilla la nostalgia per la Polonia occupata dai russi. Frederic Chopin (1810-1849) è il compositore della malinconia romantica — tubercolosi, esilio, la patria perduta. Le sue mazurche e polacche portano la musica folk polacca al pianoforte da concerto. Muore a 39 anni a Parigi. Il cuore — per suo volere — viene sepolto a Varsavia.",
-    "wikipediaSlug": "Chopin",
+    "wikipediaSlug": "Fryderyk_Chopin",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -1124,7 +1124,7 @@
     "lng": 2.3522,
     "category": "scienza",
     "description": "Nel 1864 Louis Pasteur inventa la pastorizzazione: riscaldare il vino (poi il latte) a 55-60°C per qualche minuto per uccidere i microrganismi senza alterare il sapore. La scoperta emerge dalla ricerca sulle fermentazioni e dalla teoria dei germi. La pastorizzazione del latte (adottata commercialmente dagli anni 1880) riduce drasticamente mortalità infantile da malattie trasmesse dal latte (tubercolosi bovina, salmonella). Un gesto semplice che salva milioni di bambini.",
-    "wikipediaSlug": "Pasteur",
+    "wikipediaSlug": "Louis_Pasteur",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -1280,7 +1280,7 @@
     "lng": 2.3522,
     "category": "storia",
     "description": "Dal 1853 al 1870 il barone Haussmann per ordine di Napoleone III demolisce la Parigi medievale e la ricostruisce: 71 nuovi boulevard (tra cui i Grands Boulevards e gli Champs-Elysées allargati), piazze con fontane (Place de l'Étoile), fognature, parchi (Bois de Boulogne e Vincennes). 350.000 parigini poveri vengono spostati fuori dal centro. La Parigi di Haussmann è la città moderna per eccellenza — e il modello copiato da ogni capitale che si 'modernizza'.",
-    "wikipediaSlug": "Haussmann",
+    "wikipediaSlug": "Hausmann",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1304,7 +1304,7 @@
     "lng": 37.8667,
     "category": "storia",
     "description": "Intorno al 1880 Lev Tolstoj vive una crisi spirituale profonda: il grande scrittore, conte, proprietario di 335 servi liberati, rifiuta la sua aristocratica vita precedente. Diventa cristiano radicale: vangelo come norma di vita, nonviolenza (che ispira Gandhi), rifiuto dello stato, rifiuto della proprietà (vuole cedere le sue terre). La moglie Sonya si oppone — conflitto drammatico. A 82 anni fugge di casa e muore alla stazione di Astapovo (1910).",
-    "wikipediaSlug": "Tolstoj",
+    "wikipediaSlug": "Lev_Tolstoj",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1328,7 +1328,7 @@
     "lng": -0.1278,
     "category": "scienza",
     "description": "Nel 1798 Thomas Robert Malthus pubblica il Saggio sul Principio della Popolazione: la popolazione cresce geometricamente mentre il cibo cresce aritmeticamente. Darwin usa il malthusianesimo per elaborare la selezione naturale. Il principio rimane nella discussione sulle risorse ambientali.",
-    "wikipediaSlug": "Malthus",
+    "wikipediaSlug": "Thomas_Robert_Malthus",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -1412,7 +1412,7 @@
     "lng": 13.405,
     "category": "musica",
     "description": "Nel 1885 Johannes Brahms completa la Quarta Sinfonia, la sua ultima: il romanticismo tedesco al suo apice. Quattro sinfonie, concerti per pianoforte e violino, il Requiem tedesco. Brahms era il leader del campo classicista contro Wagner e Liszt. La polemica Brahms-Wagner divide la musica tedesca del XIX secolo tra assoluto e programmatico.",
-    "wikipediaSlug": "Brahms",
+    "wikipediaSlug": "Johannes_Brahms",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -1448,7 +1448,7 @@
     "lng": 49.1221,
     "category": "scienza",
     "description": "Nel 1830 Nikolai Lobachevskij pubblica la geometria iperbolica: lo spazio in cui due parallele a una retta divergono invece di non incontrarsi mai. Contemporaneamente Janos Bolyai sviluppa la stessa idea. Riemann completa nel 1854 con la geometria sferica. Le geometrie non-euclidee demoliscono l'assolutismo kantiano dello spazio e preparano la Relativita Generale di Einstein.",
-    "wikipediaSlug": "Lobachevskij",
+    "wikipediaSlug": "1858_Lobachevskij",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -1484,7 +1484,7 @@
     "lng": 8.6821,
     "category": "arte",
     "description": "Nel 1818 Arthur Schopenhauer pubblica Il Mondo come Volonta e Rappresentazione: la Volonta come forza cieca e irrazionale che muove tutto, la vita come sofferenza senza scopo. L'influenza del buddhismo indiano. L'arte e la musica come momentanea liberazione dalla Volonta. Nietzsche, Freud, Wagner vengono influenzati direttamente da Schopenhauer.",
-    "wikipediaSlug": "Schopenhauer",
+    "wikipediaSlug": "Arthur_Schopenhauer",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -1496,7 +1496,7 @@
     "lng": 5.5279,
     "category": "arte",
     "description": "Negli anni Ottanta e Novanta Paul Cezanne dipinge la montagna Sainte-Victoire decine di volte: la costruzione geometrica dello spazio pittorico, il colore modulato per creare volume. Cezanne e il padre del Cubismo: Picasso e Braque lo studiano. La sua solitudine ad Aix-en-Provence, la perseveranza. Paul Cezanne il padre della pittura moderna secondo Matisse e Picasso.",
-    "wikipediaSlug": "Cezanne",
+    "wikipediaSlug": "Paul_Cézanne",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -1508,7 +1508,7 @@
     "lng": 2.3522,
     "category": "arte",
     "description": "Nel 1880 Auguste Rodin inizia la Porta dell'Inferno, il grande portale per il futuro museo delle arti decorative: il Pensatore, il Bacio, l'Ugolino. Rodin rivoluziona la scultura con superfici irregolari che captano la luce, figure incompiute emergenti dal marmo. Il Balzac del 1898 scandalizza: non e un ritratto, e un'idea scultorea della creazione.",
-    "wikipediaSlug": "Rodin",
+    "wikipediaSlug": "Auguste_Rodin",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -1532,7 +1532,7 @@
     "lng": 1.5344,
     "category": "arte",
     "description": "Dal 1895 in poi Claude Monet si ritira nel suo giardino di Giverny: le serie delle Cattedrali di Rouen a diverse ore del giorno, le Ninfee nel laghetto artificiale. 250 quadri di ninfee tra il 1896 e il 1926, sempre lo stesso soggetto con la luce che cambia. Monet muore cieco nel 1926 lasciando il grande pannello delle Ninfee al Musee de l'Orangerie.",
-    "wikipediaSlug": "Monet",
+    "wikipediaSlug": "Claude_Monet",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -1592,7 +1592,7 @@
     "lng": 9.19,
     "category": "arte",
     "description": "Nel 1827 Alessandro Manzoni pubblica la prima edizione dei Promessi Sposi: la storia di Renzo e Lucia nell'Italia spagnola del Seicento con don Abbondio, don Rodrigo, fra Cristoforo, la Monaca di Monza. Manzoni riscrive il romanzo nella lingua viva toscana dopo un soggiorno a Firenze. I Promessi Sposi formano l'italiano unitario e la coscienza nazionale risorgimentale.",
-    "wikipediaSlug": "Manzoni",
+    "wikipediaSlug": "Alessandro_Manzoni",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -1676,7 +1676,7 @@
     "lng": 2.3522,
     "category": "storia",
     "description": "Dal 1853 al 1870 il barone Haussmann per incarico di Napoleone III demolisce il labirinto medievale di Parigi e costruisce i grandi boulevards: 165 km di nuove strade larghe, acquedotti, parchi, quartieri borghesi. 350.000 poveri vengono spostati alla periferia. La Parigi di Haussmann e il modello dell'urbanistica capitalista moderna.",
-    "wikipediaSlug": "Haussmann",
+    "wikipediaSlug": "Hausmann",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1688,7 +1688,7 @@
     "lng": 2.3522,
     "category": "arte",
     "description": "Nel 1850 Gustave Courbet espone i Frantumatori di pietre e l'Entierrement a Ornans al Salon: scene di vita rurale povera senza idealizzazione, figure di contadini a grandezza naturale. Il Realismo in pittura contro la pittura accademica storica e mitologica. Manet con il Dejeuner sur l'Herbe del 1863 porta il realismo alla contemporaneita provocando scandalo.",
-    "wikipediaSlug": "Courbet",
+    "wikipediaSlug": "Gustave_Courbet",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -1724,7 +1724,7 @@
     "lng": 37.6173,
     "category": "arte",
     "description": "Nel 1904 Anton Cechov fa rappresentare al Teatro d'Arte di Mosca il Giardino dei Ciliegi, il suo ultimo dramma: la famiglia aristocratica che perde il giardino alla modernita del commercio. Il Gabbiano 1896, Tre Sorelle 1901. Il teatro di Cechov senza trama convenzionale, i personaggi che parlano senza capirsi, il tempo che passa senza che nulla accada: il teatro moderno.",
-    "wikipediaSlug": "Cechov",
+    "wikipediaSlug": "Anton_Čechov",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -1748,7 +1748,7 @@
     "lng": -120.8039,
     "category": "storia",
     "description": "Nel gennaio 1848 James Marshall trova pepite d'oro a Sutter's Mill: in un anno 300.000 cercatori d'oro arrivano in California dai quattro angoli del mondo. San Francisco cresce da 800 a 25.000 abitanti in due anni. Levi Strauss inventa i jeans per i minatori nel 1853. La California entra negli USA nel 1850. La Gold Rush forgia il mito americano del self-made man.",
-    "wikipediaSlug": "California_Gold_Rush",
+    "wikipediaSlug": "California_gold_rush",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1808,7 +1808,7 @@
     "lng": 2.3522,
     "category": "scienza",
     "description": "Dal 1857 Louis Pasteur dimostra che la fermentazione e causata da microorganismi, non dalla generazione spontanea. La pastorizzazione del vino nel 1863 salva l'industria vinicola francese. Nel 1865 scopre il trattamento del baco da seta. Nel 1881 vaccina le pecore contro il carbonchio in pubblico a Pouilly-le-Fort. Nel 1885 vaccina il bambino morso da un cane rabbioso Joseph Meister.",
-    "wikipediaSlug": "Pasteur",
+    "wikipediaSlug": "Louis_Pasteur",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -1856,7 +1856,7 @@
     "lng": 7.6869,
     "category": "storia",
     "description": "Camillo Benso Conte di Cavour, primo ministro del Piemonte dal 1852, orchestra l'unificazione italiana attraverso la diplomazia. Al Congresso di Parigi del 1856 presenta la questione italiana alle potenze europee. L'alleanza con Napoleone III e la guerra austro-piemontese del 1859 liberano la Lombardia. Cavour muore nel giugno 1861 senza vedere il compimento dell'Italia ma ne e il vero artefice politico.",
-    "wikipediaSlug": "Cavour",
+    "wikipediaSlug": "Camillo_Benso,_conte_di_Cavour",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1868,7 +1868,7 @@
     "lng": 30.3351,
     "category": "scienza",
     "description": "Nel marzo 1869 Dmitri Mendeleev presenta alla Societa Chimica Russa la Tavola Periodica degli Elementi: ordina 63 elementi per peso atomico e lascia spazi vuoti per elementi ancora da scoprire. Predice le proprieta del gallio e del germanio prima della loro scoperta. La Tavola Periodica e uno degli atti creativi piu audaci della scienza: ordinare l'intera materia.",
-    "wikipediaSlug": "Mendeleev",
+    "wikipediaSlug": "Dmitri_Mendeleev",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -1904,7 +1904,7 @@
     "lng": 13.405,
     "category": "scienza",
     "description": "Nel 1807 Georg Wilhelm Friedrich Hegel pubblica la Fenomenologia dello Spirito: la dialettica tesi-antitesi-sintesi come logica della storia, lo Spirito Assoluto che si realizza nella storia umana. Hegel vede Napoleone a cavallo e lo chiama lo Spirito del Mondo a cavallo. Marx capovolgera la dialettica di Hegel: non lo Spirito ma la materia e la base, non le idee ma le classi sociali.",
-    "wikipediaSlug": "Hegel",
+    "wikipediaSlug": "Georg_Wilhelm_Friedrich_Hegel",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -2240,7 +2240,7 @@
     "lng": 24.9384,
     "category": "musica",
     "description": "Nel 1899 Jean Sibelius compone Finlandia: il poema sinfonico che diventa l'inno del nazionalismo finlandese sotto l'occupazione russa. La Russia lo vieta per il suo potere politico. I sette sinfonie di Sibelius sono il contributo piu importante della Scandinavia alla musica classica. Dvorak per la Boemia, Smetana per la Boemia, Grieg per la Norvegia, Sibelius per la Finlandia: il Romanticismo come nazionalismo.",
-    "wikipediaSlug": "Sibelius",
+    "wikipediaSlug": "Jean_Sibelius",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -2300,7 +2300,7 @@
     "lng": 8.4037,
     "category": "scienza",
     "description": "Il 29 gennaio 1886 Karl Benz brevetta il Motorwagen: il primo veicolo azionato da motore a scoppio della storia. 3 ruote, 0,75 cv, 16 km/h. La moglie Bertha Benz compie il primo viaggio in automobile della storia nel 1888: 106 km da Mannheim a Pforzheim. Henry Ford introduce la catena di montaggio nel 1913. In 30 anni l'automobile trasforma le citta, le campagne, l'architettura, la vita quotidiana.",
-    "wikipediaSlug": "Benz_Patent-Motorwagen",
+    "wikipediaSlug": "Karl_Benz",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -2372,7 +2372,7 @@
     "lng": 1.535,
     "category": "arte",
     "description": "Dal 1896 fino alla morte nel 1926 Claude Monet dipinge le Ninfee nel suo giardino di Giverny: 250 tele. Le grandi decorazioni al Musée de l'Orangerie. La cataratta che quasi lo acceca a 80 anni: i colori si sfumano, l'astrazione avanza. L'Impressionismo nasce con Impressione, levar del sole del 1872 e i critici che deridono il titolo. Le Ninfee anticipano l'Espressionismo Astratto americano degli anni Cinquanta. Rothko si ispira a Monet.",
-    "wikipediaSlug": "Monet",
+    "wikipediaSlug": "Claude_Monet",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2588,7 +2588,7 @@
     "lng": 8.6821,
     "category": "arte",
     "description": "Nel 1819 Arthur Schopenhauer pubblica Il Mondo come Volontà e Rappresentazione: il mondo non è razionale come dice Hegel ma è Volontà cieca e irrazionale che genera dolore. Il pessimismo filosofico. L'arte e la musica come fugaci vie di fuga dalla Volontà. L'ascesi buddhista come soluzione. Schopenhauer ignorato per 30 anni, riscoperto dopo il 1848. Nietzsche, Wagner, Freud, Wittgenstein lo leggono. Il pessimismo come alternativa all'ottimismo progressista della modernità.",
-    "wikipediaSlug": "Schopenhauer",
+    "wikipediaSlug": "Arthur_Schopenhauer",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2804,7 +2804,7 @@
     "lng": 2.3522,
     "category": "storia",
     "description": "Dal 1853 al 1870 il prefetto Haussmann su ordine di Napoleone III trasforma Parigi: 60 km di boulevard retti, demolizione di 20.000 edifici medievali, costruzione di 40.000 edifici nuovi. 350.000 persone espropriate. I boulevard larghi rendono le barricate impossibili: la modernizzazione come risposta alle rivoluzioni. Le fognature moderne, l'acquedotto, i lampioni a gas. La Parigi haussmanniana come modello per città di tutto il mondo: Madrid, Barcellona, Buenos Aires, Chicago.",
-    "wikipediaSlug": "Haussmann",
+    "wikipediaSlug": "Hausmann",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2852,7 +2852,7 @@
     "lng": 2.3522,
     "category": "scienza",
     "description": "Negli anni Sessanta Louis Pasteur dimostra che le malattie infettive sono causate da microrganismi specifici: non i miasmi (aria cattiva) come si credeva da secoli. La pastorizzazione del vino e della birra. Il vaccino contro il colera dei polli (1880), contro l'antrace (1881), contro la rabbia (1885 (il bambino Joseph Meister, primo vaccino su un essere umano). La teoria dei germi come fondamento della medicina moderna. L'Institut Pasteur fondato nel 1888.",
-    "wikipediaSlug": "Pasteur",
+    "wikipediaSlug": "Louis_Pasteur",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -3044,7 +3044,7 @@
     "lng": -90.9656,
     "category": "scienza",
     "description": "Dal 27 dicembre 1831 al 2 ottobre 1836 Charles Darwin viaggia sul Beagle: geologo di bordo volontario per un viaggio di circumnavigazione. Le Galapagos nel settembre 1835: fringuelli con becchi diversi in ogni isola. Le tartarughe giganti. I fossili sudamericani. Darwin non capisce subito: la teoria della selezione naturale gli viene in mente nel 1838 leggendo Malthus. 20 anni di ricerca prima di pubblicare nel 1859. Il viaggio del Beagle come la fonte materiale della più rivoluzionaria idea scientifica.",
-    "wikipediaSlug": "Second_voyage_of_HMS_Beagle",
+    "wikipediaSlug": "Darwin",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -3140,7 +3140,7 @@
     "lng": 30.3609,
     "category": "arte",
     "description": "Nel 1880 Dostoevskij pubblica I Fratelli Karamazov: il testamento spirituale dell'ultimo anno di vita. Ivan il nichilista razionale, Alëša il mistico, Dmitrij il passionale. Il Grande Inquisitore come il testo più potente sulla libertà religiosa del XIX secolo. La domanda: se Dio non esiste, tutto è permesso? Dostoevskij come il romanziere che anticipa l'esistenzialismo, la psicanalisi, il nichilismo novecentesco. Freud dice che i Fratelli Karamazov è il più grande romanzo mai scritto.",
-    "wikipediaSlug": "Dostoevskij",
+    "wikipediaSlug": "Fëdor_Dostoevskij",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -3200,7 +3200,7 @@
     "lng": 30.3609,
     "category": "scienza",
     "description": "Nel 1869 Dmitri Mendeleev presenta la tavola periodica degli elementi alla Società Chimica Russa: 63 elementi ordinati per peso atomico con proprietà periodiche che si ripetono. Mendeleev lascia spazi vuoti per elementi non ancora scoperti e ne predice le proprietà. Il gallio scoperto nel 1875, il germanio nel 1886, lo scandio nel 1879: tutti corrispondono alle previsioni. La tavola periodica come la più bella struttura di organizzazione della conoscenza scientifica mai creata.",
-    "wikipediaSlug": "Mendeleev",
+    "wikipediaSlug": "Dmitri_Mendeleev",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -3236,7 +3236,7 @@
     "lng": 2.3522,
     "category": "arte",
     "description": "Nel 1857 Charles Baudelaire pubblica I Fiori del Male: processo per oscenità, 6 poesie condannate (restaurate nel 1949). La bellezza che nasce dalla perversione, il vizio, la morte. Le Corrispondenze: la sinestesia come metodo poetico. Il Simbolismo come movimento derivato da Baudelaire: Verlaine, Rimbaud, Mallarmé. Rimbaud che con 17 anni scrive Una stagione all'inferno e poi abbandona la poesia per il commercio africano. La poesia moderna come rottura con il verso classico.",
-    "wikipediaSlug": "Baudelaire",
+    "wikipediaSlug": "Charles_Baudelaire",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -3248,7 +3248,7 @@
     "lng": 2.3522,
     "category": "scienza",
     "description": "Nel 1897 Émile Durkheim pubblica Il Suicidio: il primo grande studio sociologico quantitativo. Il suicidio come fenomeno sociale, non solo individuale: le variazioni per religione, professione, stato civile. Il suicidio anomico (perdita di norme), egoista (troppo poco legame sociale), altruistico (troppo legame). Durkheim dimostra che la statistica può rivelare leggi sociali. La divisione del lavoro sociale (1893). Le Forme elementari della vita religiosa (1912). Durkheim come il fondatore della sociologia come disciplina accademica.",
-    "wikipediaSlug": "Durkheim",
+    "wikipediaSlug": "Émile_Durkheim",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -3296,7 +3296,7 @@
     "lng": 16.3738,
     "category": "scienza",
     "description": "Nel 1895 Sigmund Freud e Josef Breuer pubblicano Studi sull'Isteria: Anna O., Dora, le pazienti isteriche curate con la talking cure. L'inconscio come la parte sommersa della mente. Il meccanismo della rimozione. L'interpretazione dei sogni (1899): la via regia all'inconscio. Il complesso di Edipo. La Psicopatologia della vita quotidiana (1901). Freud come il pensatore più influente del XX secolo dopo Marx: il linguaggio della psicanalisi penetra in letteratura, arte, cinema, cultura popolare.",
-    "wikipediaSlug": "Freud",
+    "wikipediaSlug": "Sigmund_Freud",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -3428,7 +3428,7 @@
     "lng": 2.3522,
     "category": "scienza",
     "description": "Nel 1862 Louis Pasteur confuta la teoria della generazione spontanea con il pallone a collo di cigno: i microbi vengono dall'aria, non nascono spontaneamente. La pastorizzazione (1864) per prevenire la fermentazione del vino. La teoria dei germi come causa delle malattie: il medico Joseph Lister applica l'antisepsi chirurgica dal 1867. Il vaccino contro il colera dei polli (1880), il carbonchio (1881), la rabbia (1885). Pasteur come il fondatore della microbiologia e dell'immunologia moderne.",
-    "wikipediaSlug": "Pasteur",
+    "wikipediaSlug": "Louis_Pasteur",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -3584,7 +3584,7 @@
     "lng": 8.4037,
     "category": "scienza",
     "description": "Nel 1807 Georg Wilhelm Friedrich Hegel pubblica la Fenomenologia dello Spirito: la coscienza che si sviluppa attraverso la storia come lo Spirito (Geist) che si conosce. La dialettica tesi-antitesi-sintesi come il motore dello sviluppo storico. Lo Stato come la realizzazione della libertà razionale. La filosofia della storia: ogni epoca ha la sua forma di libertà, la storia va verso la libertà crescente. Marx rovescia Hegel: la dialettica è materiale (economia), non ideale (Spirito). Hegel come la cerniera tra Kant e Marx.",
-    "wikipediaSlug": "Hegel",
+    "wikipediaSlug": "Georg_Wilhelm_Friedrich_Hegel",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -3632,7 +3632,7 @@
     "lng": -121.4944,
     "category": "storia",
     "description": "Il 24 gennaio 1848 James Marshall trova pepite d'oro al Sutter's Mill nel Sacramento: la California Gold Rush. 300.000 cercatori d'oro arrivano dal 1849 (i 49ers). La California da territorio messicano a 31° stato USA in 2 anni. San Francisco da 1.000 a 25.000 abitanti in un anno. La migrazione di cinesi (scavi della ferrovia transcontinentale), messicani, chileni, europei. La violenza contro i nativi californiani: da 150.000 a 30.000 in 10 anni. La California come la quarta economia mondiale è il prodotto diretto di questa migrazione.",
-    "wikipediaSlug": "California_Gold_Rush",
+    "wikipediaSlug": "California_gold_rush",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -3848,7 +3848,7 @@
     "lng": 2.35,
     "category": "storia",
     "description": "Il capitano Alfred Dreyfus, ufficiale ebreo dell'esercito francese, viene ingiustamente condannato per spionaggio. Lo scandalo divide la Francia tra dreyfusardi e antidreyfusardi, rivelando il profondo antisemitismo della società francese. L'accusa di J'accuse di Zola e l'infine riabilitazione di Dreyfus segnano un momento cruciale per i diritti civili.",
-    "wikipediaSlug": "Dreyfus_affair",
+    "wikipediaSlug": "L'Affaire_Dreyfus",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -4461,7 +4461,7 @@
     "category": "musica",
     "tipo": "persona",
     "description": "Fryderyk Franciszek Chopin nasce il 1° marzo 1810 a Żelazowa Wola, in Polonia. Massimo esponente del pianoforte romantico, compose quasi esclusivamente per questo strumento, elevandolo a una capacità espressiva fino ad allora sconosciuta. I suoi notturni, polacche, mazurche, preludi, studi e ballate definiscono un linguaggio armonico originalissimo che anticipa il modernismo. Costretto a lasciare la Polonia durante la rivolta del 1830, trascorre gran parte della vita a Parigi, dove muore nel 1849 a soli 39 anni, lasciando un'eredità musicale di valore inestimabile.",
-    "wikipediaSlug": "Chopin",
+    "wikipediaSlug": "Fryderyk_Chopin",
     "isCosmic": false
   },
   {
@@ -4748,7 +4748,7 @@
     "lng": 11.5861,
     "category": "filosofia",
     "description": "La Fenomenologia dello Spirito di Georg Hegel, pubblicata a Jena nel 1807, è uno dei libri più difficili e più affascinanti della storia della filosofia, spesso definita «l'Odissea dello Spirito». L'opera descrive il percorso della coscienza umana attraverso successive figure — certezza sensibile, percezione, intelletto, autocoscienza, ragione, spirito, religione, sapere assoluto — in un movimento dialettico che è contemporaneamente storia individuale e storia universale. La celebre sezione sulla «dialettica signore-servo» (Herrschaft und Knechtschaft) ha influenzato profondamente Marx, il pensiero del riconoscimento (Anerkennung) di Kojève e Honneth, la psicanalisi e la teoria postcoloniale. Hegel scrisse l'opera di getto, consegnando le ultime pagine all'editore mentre Napoleone entrava a Jena con il suo esercito — «l'Anima del Mondo a cavallo», come egli scrisse in una lettera. Ancora oggi è considerata una delle opere filosofiche più ambiziose e influenti mai scritte.",
-    "wikipediaSlug": "Hegel",
+    "wikipediaSlug": "Georg_Wilhelm_Friedrich_Hegel",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -4760,7 +4760,7 @@
     "lng": 13.7373,
     "category": "filosofia",
     "description": "Il mondo come volontà e rappresentazione, pubblicato da Arthur Schopenhauer a Lipsia nel 1818, è la sua opera principale e uno dei capolavori della filosofia ottocentesca. Partendo dalla distinzione kantiana tra fenomeno e cosa in sé, Schopenhauer identifica la cosa in sé con la Volontà — una forza cieca, irrazionale e insaziabile che si manifesta nell'intera natura, dal più semplice impulso fisico al desiderio umano. Il libro è strutturato in quattro libri: epistemologia, ontologia, estetica ed etica, formando un sistema coerente dove la sofferenza è la condizione normale dell'esistenza consapevole. Schopenhauer indica nell'arte — in particolare nella musica, che descrive come la «copia diretta» della Volontà — e nell'ascesi buddhista le uniche vie di temporanea liberazione. Nonostante l'iniziale insuccesso commerciale, l'opera conobbe una straordinaria rivalutazione dopo il 1850 e influenzò profondamente Nietzsche, Wagner, Tolstoj, Proust e Freud.",
-    "wikipediaSlug": "Schopenhauer",
+    "wikipediaSlug": "Arthur_Schopenhauer",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -5387,7 +5387,7 @@
     "lng": 5.4897,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Pasteur",
+    "wikipediaSlug": "Louis_Pasteur",
     "isCosmic": false
   },
   {
@@ -8531,7 +8531,7 @@
     "lng": 30.3167,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Aleksandr_Aleksandrovič_Blok",
+    "wikipediaSlug": "Aleksandr_Aleksandrovich_Blok",
     "isCosmic": false
   },
   {
@@ -9755,7 +9755,7 @@
     "lng": -4.1447,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "T._E._Lawrence",
+    "wikipediaSlug": "Lawrence_d'Arabia",
     "isCosmic": false
   },
   {
@@ -9779,7 +9779,7 @@
     "lng": 138.6,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Lawrence_Bragg",
+    "wikipediaSlug": "William_Lawrence_Bragg",
     "isCosmic": false
   },
   {
@@ -9863,7 +9863,7 @@
     "lng": -3.2042,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "C._T._R._Wilson",
+    "wikipediaSlug": "Charles_Thomson_Rees_Wilson",
     "isCosmic": false
   },
   {
@@ -9875,7 +9875,7 @@
     "lng": 6.7873,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Emil_Fischer",
+    "wikipediaSlug": "Hermann_Emil_Fischer",
     "isCosmic": false
   },
   {
@@ -9923,7 +9923,7 @@
     "lng": 9.3397,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Johannes_V._Jensen",
+    "wikipediaSlug": "Johannes_Vilhelm_Jensen",
     "isCosmic": false
   },
   {
@@ -9935,7 +9935,7 @@
     "lng": -2.6333,
     "category": "filosofia",
     "tipo": "persona",
-    "wikipediaSlug": "Arthur_Balfour",
+    "wikipediaSlug": "Arthur_James_Balfour",
     "isCosmic": false
   },
   {
@@ -9983,7 +9983,7 @@
     "lng": 10,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Gustav_Ludwig_Hertz",
+    "wikipediaSlug": "Gustav_Hertz",
     "isCosmic": false
   },
   {
@@ -10031,7 +10031,7 @@
     "lng": 14.4214,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Gerty_Cori",
+    "wikipediaSlug": "Gerty_Theresa_Cori",
     "isCosmic": false
   },
   {
@@ -10055,7 +10055,7 @@
     "lng": -3.7033,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "José_Echegaray",
+    "wikipediaSlug": "José_Echegaray_y_Eizaguirre",
     "isCosmic": false
   },
   {
@@ -10067,7 +10067,7 @@
     "lng": -75.6039,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "B._F._Skinner",
+    "wikipediaSlug": "Burrhus_Skinner",
     "isCosmic": false
   },
   {
@@ -10271,7 +10271,7 @@
     "lng": -71.0667,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Buckminster_Fuller",
+    "wikipediaSlug": "Richard_Buckminster_Fuller",
     "isCosmic": false
   },
   {
@@ -21419,7 +21419,7 @@
     "lng": 5.4,
     "category": "geologia",
     "tipo": "evento",
-    "wikipediaSlug": "1909_Provence_earthquake",
+    "wikipediaSlug": "1909_Lambesc_earthquake",
     "isCosmic": false
   },
   {
