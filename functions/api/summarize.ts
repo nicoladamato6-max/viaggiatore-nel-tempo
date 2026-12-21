@@ -12,6 +12,7 @@ interface SummarizeEnv {
   OPENAI_API_KEY?: string;
   AI_MODEL?: string;
   VIAGGIATORE_KV?: any;
+  RATE_LIMITER?: import("./_shared").RateLimiterNamespace;
   RL_SUMMARIZE?: string;  // Rate limit soglia (default: 10 req/min)
 }
 

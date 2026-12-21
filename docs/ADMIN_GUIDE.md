@@ -159,7 +159,23 @@ Configurare separatamente per **Production** e **Preview**.
 1. Dashboard -> Workers & Pages -> KV -> Create namespace: `viaggiatore-nel-tempo-kv`
 2. Dashboard -> Progetto -> Settings -> Functions -> KV namespace bindings
 3. Variable name: `VIAGGIATORE_KV` -> KV namespace: selezionare il namespace creato
-4. Ripetere per staging con un namespace separato
+4. Ripetere per staging con un namespace separato (staging: `VIAGGIATORE_STAGING_KV`, binding nel progetto `test-viaggiatore-nel-tempo`, ambiente **Production** perche' il branch di produzione di quel progetto e' `staging`)
+
+#### Binding Durable Object (rate limiting)
+
+| Binding | Descrizione | Configurazione |
+|---------|-------------|---------------|
+| `RATE_LIMITER` | Contatori del rate limiting (1 DO per IP+endpoint) | Dashboard -> Progetto -> Settings -> Bindings -> Add -> Durable Object. Variable name: `RATE_LIMITER` |
+
+Il codice del Durable Object sta in `workers/rate-limiter/` e viene pubblicato dai workflow di deploy (step *Deploy rate-limiter Worker*):
+
+| Ambiente | Worker | Namespace DO da selezionare nel binding | Progetto Pages |
+|----------|--------|------------------------------------------|----------------|
+| staging | `viaggiatore-rate-limiter-staging` | `viaggiatore-rate-limiter-staging_RateLimiter` | `test-viaggiatore-nel-tempo` (ambiente Production) |
+| produzione | `viaggiatore-rate-limiter` | `viaggiatore-rate-limiter_RateLimiter` | `viaggiatore-nel-tempo` |
+
+**Procedura (una tantum per ambiente):** 1) lanciare il deploy (il Worker deve esistere prima del binding); 2) aggiungere il binding come sopra; 3) rilanciare il deploy delle Pages, perche' i binding si applicano solo ai deploy successivi.
+**Token API:** `CLOUDFLARE_API_TOKEN` (GitHub Secrets) deve avere il permesso *Workers Scripts: Edit* oltre a *Pages: Edit*.
 
 ### 2.3 Pages Functions - Endpoint completi
 
@@ -173,9 +189,12 @@ Configurare separatamente per **Production** e **Preview**.
 | `GET` | `/tiles/[[path]]` | No | - | Proxy tile DARE (mappe storiche medievali) | - |
 | `GET` | `/awmc/[[path]]` | No | - | Proxy tile AWMC (antichita') | - |
 
-**Rate limiting (C1):** Sliding window counter in `VIAGGIATORE_KV`. Chiave: `rl:{ip}:{endpoint}:{window}`.
-Gli eventi di abuso (ultimi 100) sono conservati in `rl:abuse_events` (TTL 24h) — visibili dalla CF KV dashboard.
-Se `VIAGGIATORE_KV` non e' configurato, il rate limiting e' silenziosamente disabilitato.
+**Rate limiting (C1/C1c):** finestra fissa da 60 secondi, contatore **atomico** in un Durable Object (`workers/rate-limiter`), una istanza per coppia IP+endpoint. All'esaurimento della soglia l'API risponde `429` con `Retry-After` pari ai secondi *reali* mancanti alla fine della finestra. Lo storage del DO si auto-cancella dopo ~2 finestre di inattivita'.
+
+- **Fail-open:** se il binding `RATE_LIMITER` manca o il DO non risponde, la richiesta passa e l'errore viene scritto nei log (`[rate-limit] binding RATE_LIMITER non configurato` / `errore Durable Object`). Un guasto del limiter non ferma mai il sito, ma in quel caso il rate limiting e' **spento**: controllare i log dopo ogni deploy.
+- **Eventi di abuso:** gli ultimi 100 restano in KV `rl:abuse_events` (TTL 24h, best-effort), visibili dalla CF KV dashboard.
+- **Perche' non KV:** il vecchio contatore su KV non era atomico (raffiche parallele superavano la soglia) sotto raffica veloce da browser il Worker lanciava eccezioni non gestite (errore 1101 / HTTP 500 osservato in staging; causa piu' probabile: limite KV di 1 scrittura/s per chiave, non verificata).
+- **Limiti piano Free Cloudflare:** i DO ricevono 1 richiesta per ogni chiamata API protetta; il piano Free ne include 100.000/giorno. Oltre, serve il piano Workers Paid (5 USD/mese): fino ad allora il limiter va in fail-open.
 
 ### 2.4 Build configuration
 
@@ -687,6 +706,9 @@ curl -s "https://viaggiatore-nel-tempo.pages.dev/api/entity-media?title=Colosseo
 | Chat AI usa CF AI invece di Groq | `GROQ_API_KEY` non impostata, CF AI binding attivo | Imposta `GROQ_API_KEY` in CF Pages dashboard |
 | Nessun media in InfoPanel | Tutte le API falliscono o `YOUTUBE_API_KEY` mancante | Controlla CF Functions logs in Cloudflare dashboard |
 | Errore 503 su /api/events | KV binding `VIAGGIATORE_KV` non configurato | Aggiungi binding KV in CF Pages -> Functions settings |
+| Il rate limit non scatta mai (nessun 429) | Binding `RATE_LIMITER` mancante o Worker non pubblicato | Log: cercare `RATE_LIMITER non configurato`; verificare step *Deploy rate-limiter Worker* e il binding (§2.2) |
+| Step *Deploy rate-limiter Worker* fallisce con errore di autorizzazione | Il token API non ha *Workers Scripts: Edit* | Dashboard -> My Profile -> API Tokens -> aggiungere il permesso; aggiornare il secret `CLOUDFLARE_API_TOKEN` |
+| Staging: il refresh Wikidata dall'admin richiede di nuovo Basic Auth | Su staging l'header `Authorization: Bearer` dell'admin sostituisce le credenziali Basic e il middleware risponde 401 | Limite noto di staging, non presente in produzione |
 | Login non funziona | URL Supabase o Anon key errate nel bundle | Rebuild con secrets corretti: `gh workflow run deploy.yml --ref main` |
 | Build GitHub fallisce con "VITE_SUPABASE_URL_STAGING non configurato" | Secret mancante | Aggiungilo in Repository -> Settings -> Secrets |
 | Staging non si aggiorna | Branch `staging` non allineato o wrangler non ha permessi | Verifica `CLOUDFLARE_API_TOKEN` scope -> deve includere Pages:Edit |
@@ -786,3 +808,4 @@ Eseguire questa checklist prima del lancio pubblico a pagamento:
 
 _Ultima modifica: Novembre 2026 - Nicola D'Amato con Claude Sonnet 4.6_
 _v1.1: Aggiunto rate limiting C1 (§2.3 — sliding window KV per tutti gli endpoint AI)_
+_v1.2: Rate limiting C1c — contatore spostato da KV a Durable Object atomico (§2.2 binding `RATE_LIMITER`, §2.3, troubleshooting)_

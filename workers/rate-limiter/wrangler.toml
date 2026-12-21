@@ -1,0 +1,14 @@
+# Worker che ospita il Durable Object del rate limiting (vedi src/index.ts).
+# Nessun secret qui. Il nome reale viene deciso al deploy con `--name`:
+#   staging    → viaggiatore-rate-limiter-staging
+#   produzione → viaggiatore-rate-limiter
+# così staging e produzione hanno namespace DO (e contatori) separati.
+name = "viaggiatore-rate-limiter"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+workers_dev = false
+
+# Piano Free: i Durable Object devono usare lo storage SQLite.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RateLimiter"]

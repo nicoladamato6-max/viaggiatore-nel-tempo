@@ -12,6 +12,7 @@ interface MediaEnv {
   SMITHSONIAN_API_KEY?: string;
   OPENVERSE_API_KEY?:   string;
   VIAGGIATORE_KV?:      any;
+  RATE_LIMITER?:        import("./_shared").RateLimiterNamespace;
   RL_ENTITY_MEDIA?:     string;  // Rate limit soglia (default: 30 req/min)
 }
 

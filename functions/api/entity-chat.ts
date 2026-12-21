@@ -9,6 +9,7 @@ interface ChatEnv {
   GROQ_API_KEY?: string;
   AI_MODEL?: string;
   VIAGGIATORE_KV?: any;
+  RATE_LIMITER?: import("./_shared").RateLimiterNamespace;
   RL_ENTITY_CHAT?: string;  // Rate limit soglia (default: 20 req/min)
 }
 

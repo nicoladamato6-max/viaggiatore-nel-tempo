@@ -51,6 +51,17 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name viaggiatore-nel-tempo --commit-dirty=true
 
+      # Worker con il Durable Object del rate limiting (workers/rate-limiter).
+      # Idempotente: ridistribuire lo stesso codice non cambia nulla. Richiede che il token
+      # CLOUDFLARE_API_TOKEN abbia il permesso "Workers Scripts: Edit".
+      - name: Deploy rate-limiter Worker (Durable Object)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: workers/rate-limiter
+          command: deploy --name viaggiatore-rate-limiter
+
       - name: Smoke test — AI entity-chat (Groq LLM)
         run: |
           echo "⏳ Attendo propagazione CF Pages (20s)..."
