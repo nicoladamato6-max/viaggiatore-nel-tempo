@@ -171,7 +171,8 @@ async function callCloudflareAI(
 
 // Groq — OpenAI-compatible, free tier, molto affidabile
 async function callGroq(
-  env: ChatEnv, systemPrompt: string, messages: ChatMessage[], question: string
+  env: ChatEnv, systemPrompt: string, messages: ChatMessage[], question: string,
+  jsonMode = false,
 ): Promise<string> {
   if (!env.GROQ_API_KEY) throw new Error('GROQ_API_KEY not set');
   const apiKey = env.GROQ_API_KEY.trim(); // rimuove eventuali \n dalla UI Cloudflare
@@ -190,6 +191,9 @@ async function callGroq(
       model:      'openai/gpt-oss-120b',
       max_tokens: 2000,
       messages:   groqMessages,
+      // JSON mode: riduce i casi in cui il modello risponde in prosa invece che in JSON (F1).
+      // Il prompt di follow-up contiene già la parola JSON, requisito di Groq per questa modalità.
+      ...(jsonMode ? { response_format: { type: 'json_object' } } : {}),
     }),
   });
   if (!res.ok) throw new Error(`Groq ${res.status}: ${await res.text()}`);
@@ -256,7 +260,7 @@ export const onRequestPost = async (context: { request: Request; env: ChatEnv })
       raw = await callCloudflareAI(context.env, systemPrompt, history, question);
     } else {
       try {
-        raw = await callGroq(context.env, systemPrompt, history, question);
+        raw = await callGroq(context.env, systemPrompt, history, question, !isAnalysis);
       } catch (groqErr) {
         if (!context.env.AI) throw groqErr;
         raw = await callCloudflareAI(context.env, systemPrompt, history, question);
@@ -276,6 +280,13 @@ export const onRequestPost = async (context: { request: Request; env: ChatEnv })
     const parsed = extractChatJSON(raw);
     return jsonRes({ ok: true, model: usedModel, data: parsed });
   } catch {
-    return jsonRes({ error: 'AI returned invalid JSON', raw: raw.slice(0, 600), model: usedModel }, 502);
+    // F1: il modello ha risposto in prosa invece che in JSON. Il testo è comunque una risposta
+    // valida: lo restituiamo così com'è (senza suggerimenti) invece di far fallire la chat con un 502.
+    const text = raw.trim();
+    if (text) {
+      console.warn(`[entity-chat] risposta non-JSON dal modello (${usedModel}) — fallback prosa, ${text.length} caratteri`);
+      return jsonRes({ ok: true, model: usedModel, data: { answer: text, suggestions: [] } });
+    }
+    return jsonRes({ error: 'AI returned empty response', model: usedModel }, 502);
   }
 };
