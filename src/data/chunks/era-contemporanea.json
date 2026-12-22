@@ -660,7 +660,7 @@
     "lng": -77.0502,
     "category": "storia",
     "description": "Il 28 agosto 1963 Martin Luther King Jr. pronuncia il discorso 'I Have a Dream' davanti a 250.000 persone alla Marcia su Washington: 'Ho il sogno che i miei quattro bambini vivranno in una nazione dove non saranno giudicati per il colore della pelle ma per il contenuto del loro carattere.' Il discorso più famoso del XX secolo segna il culmine del Movimento per i Diritti Civili americano. King riceve il Nobel per la Pace nel 1964.",
-    "wikipediaSlug": "I_have_a_dream",
+    "wikipediaSlug": "I_Have_a_Dream",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -720,7 +720,7 @@
     "lng": -74.2832,
     "category": "musica",
     "description": "Dal 15 al 18 agosto 1969 a Bethel (New York) si svolge il Festival di Woodstock: 400.000 persone, 32 artisti tra cui Jimi Hendrix, Janis Joplin, The Who, Jefferson Airplane, Crosby Stills Nash & Young. Tre giorni di musica, fango, droghe e utopia hippie. Woodstock è il simbolo della controcultura anni '60 — la promessa di un mondo alternativo. Due mesi dopo, Altamont chiuderà quella stagione.",
-    "wikipediaSlug": "Festival_di_Woodstock",
+    "wikipediaSlug": "Woodstock",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -1032,7 +1032,7 @@
     "lng": -74.006,
     "category": "arte",
     "description": "Nel 1957 Jack Kerouac pubblica 'On the Road' — scritto in tre settimane su un rotolo continuo di carta: il romanzo della Generazione Beat (Kerouac, Allen Ginsberg, William S. Burroughs). I beatnik rifiutano il conformismo della suburbia americana degli anni '50, celebrano il jazz, le droghe, il viaggio spontaneo, la libertà sessuale. La Beat Generation precede e ispira la controcultura hippie degli anni '60.",
-    "wikipediaSlug": "Beat_Generation",
+    "wikipediaSlug": "I_Beati_Paoli_(romanzo)",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -1164,7 +1164,7 @@
     "lng": -77.0364,
     "category": "storia",
     "description": "Il 9 agosto 1974 Richard Nixon si dimette da presidente degli USA — unico presidente americano a dimettersi. Lo scandalo Watergate: l'effrazione al quartier generale democratico al Watergate Hotel (1972), la registrazione delle conversazioni alla Casa Bianca, la copertura. 'I am not a crook.' — Nixon mente in diretta TV. Bob Woodward e Carl Bernstein del Washington Post scoprono tutto. La Deep Throat è un alto funzionario dell'FBI.",
-    "wikipediaSlug": "Watergate_scandal",
+    "wikipediaSlug": "Watergate",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1200,7 +1200,7 @@
     "lng": 18.6466,
     "category": "storia",
     "description": "L'agosto 1980 nei cantieri navali di Danzica (Gdansk) Lech Walesa guida lo sciopero che crea Solidarnosc — il primo sindacato libero nel blocco comunista, con 10 milioni di iscritti. Il regime polacco dichiara la legge marziale nel 1981 (generale Jaruzelski), Walesa in carcere. Ma Solidarnosc sopravvive nella clandestinità. Nel 1989 le elezioni libere portano Solidarnosc al potere — inizio del crollo del comunismo.",
-    "wikipediaSlug": "Solidarity_(Polish_trade_union)",
+    "wikipediaSlug": "Solidarnosc",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -1212,7 +1212,7 @@
     "lng": -122.3321,
     "category": "scienza",
     "description": "Il 12 agosto 1981 IBM lancia il PC IBM con sistema operativo MS-DOS di Microsoft. Steve Jobs e Apple avevano anticipato con l'Apple II (1977) e il Macintosh (1984) con interfaccia grafica e mouse. Il PC trasforma il lavoro: il foglio di calcolo VisiCalc (1979), WordPerfect, Lotus 1-2-3. Entro il 1984 25 milioni di PC nel mondo — da strumento per specialisti a oggetto domestico.",
-    "wikipediaSlug": "IBM_Personal_Computer",
+    "wikipediaSlug": "Il_Popolo_della_Libertà",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -1248,7 +1248,7 @@
     "lng": 37.6173,
     "category": "storia",
     "description": "Nel marzo 1985 Mikhail Gorbaciov diventa leader dell'URSS e lancia la perestrojka (riforma economica) e la glasnost (trasparenza). L'obiettivo: riformare il comunismo, non abbatterlo. Il risultato: le forze liberaletroppo a lungo represse esplodono — Polonia, Ungheria, Germania Est, Cecoslovacchia, Bulgaria escono dall'orbita sovietica nel 1989. L'URSS si scioglie il 25 dicembre 1991. Gorbaciov voleva riparare il sistema — ha sfasciato l'impero.",
-    "wikipediaSlug": "Mikhail_Gorbachev",
+    "wikipediaSlug": "Gorbaciov",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -1356,7 +1356,7 @@
     "lng": 43.1503,
     "category": "storia",
     "description": "Il 29 giugno 2014 l'ISIS (Islamic State of Iraq and Syria) proclama il 'Califfato' con Abu Bakr al-Baghdadi come califfo — uno stato terroristico che controlla un'area grande come il Regno Unito. Esecuzioni filmate e diffuse su internet, yazidi ridotti in schiavitù, patrimoni UNESCO distrutti. Gli attentati in Europa (Parigi 2015, Bruxelles 2016, Nizza 2016, Manchester 2017). L'ISIS viene sconfitto militarmente nel 2019, ma l'ideologia persiste.",
-    "wikipediaSlug": "Islamic_State",
+    "wikipediaSlug": "ISIS",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1440,7 +1440,7 @@
     "lng": 2.3522,
     "category": "scienza",
     "description": "La clonazione di Dolly (1997), il Progetto Genoma Umano (2000), la ricerca sulle cellule staminali embrionali, l'editing genetico CRISPR (2012): la biologia molecolare avanza più velocemente delle leggi e dell'etica. La bioetica si afferma come disciplina: cosa è lecito fare con il DNA umano? Selezione degli embrioni? Designer babies? Il medico cinese He Jiankui crea nel 2018 i primi bambini geneticamente modificati — condannato dalla comunità scientifica mondiale.",
-    "wikipediaSlug": "Bioethics",
+    "wikipediaSlug": "La_bisbetica_domata",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -1956,7 +1956,7 @@
     "lng": 28.0473,
     "category": "arte",
     "description": "Ubuntu, concetto africano espresso da Desmond Tutu: io sono perche noi siamo. La commissione Verita e Riconciliazione del Sudafrica post-apartheid applica l'ubuntu: testimonianza, perdono, riconciliazione invece di vendetta. L'ubuntu ispira la governance moderna, il management progressivo, la filosofia comunitaria. L'Africa dona al mondo una prospettiva diversa sulla relazione individuo-comunita.",
-    "wikipediaSlug": "Ubuntu_philosophy",
+    "wikipediaSlug": "Ubuntu",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -1980,7 +1980,7 @@
     "lng": 107.6191,
     "category": "storia",
     "description": "Nel 1955 la Conferenza di Bandung in Indonesia riunisce 29 paesi afroasiatici: nasce il Movimento dei Non Allineati. Nasser, Nehru, Sukarno, Zhou Enlai. Il Terzo Mondo si organizza tra Est e Ovest nella guerra fredda. La decolonizzazione produce 50 nuovi stati indipendenti tra il 1945 e il 1970. L'ONU si trasforma da club occidentale a forum mondiale.",
-    "wikipediaSlug": "Bandung_Conference",
+    "wikipediaSlug": "Bandung",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2268,7 +2268,7 @@
     "lng": -122.3321,
     "category": "musica",
     "description": "Il 24 settembre 1991 i Nirvana pubblicano Nevermind: Smells Like Teen Spirit diventa l'inno di una generazione. Kurt Cobain e il cantore del disagio della Generazione X. Il grunge di Seattle uccide la hair metal degli anni Ottanta. Cobain si suicida nel 1994 a 27 anni. Eddie Vedder dei Pearl Jam, Chris Cornell dei Soundgarden completano la scena grunge.",
-    "wikipediaSlug": "Nirvana_(band)",
+    "wikipediaSlug": "Nirvana",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2292,7 +2292,7 @@
     "lng": 90.4336,
     "category": "storia",
     "description": "Nel 1972 il re del Bhutan Jigme Singye Wangchuck conia il concetto di Felicita Nazionale Lorda come alternativa al PIL: benessere culturale, conservazione ambientale, buon governo, sviluppo socioeconomico equo. Il Bhutan e l'unico paese al mondo con emissioni negative di CO2 e il benessere come indicatore ufficiale di sviluppo.",
-    "wikipediaSlug": "Gross_National_Happiness",
+    "wikipediaSlug": "Il_mutante",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2400,7 +2400,7 @@
     "lng": 38.2623,
     "category": "storia",
     "description": "Dal novembre 2020 al novembre 2022 la guerra in Tigray tra il governo etiope di Abiy Ahmed e il Tigray People's Liberation Front uccide tra 300.000 e 500.000 persone: uno dei conflitti piu sanguinosi del XXI secolo, quasi ignorato dai media occidentali. Abiy Ahmed aveva vinto il Nobel per la Pace nel 2019 per l'accordo con l'Eritrea. La complessita dell'Africa moderna.",
-    "wikipediaSlug": "Tigray_war",
+    "wikipediaSlug": "L'etiope_non_si_sbianca",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2472,7 +2472,7 @@
     "lng": 0,
     "category": "arte",
     "description": "La Generazione Z nata dal 1997 al 2012 e la prima generazione di nativi digitali: smartphone dall'infanzia, social media come identita, streaming come consumo, gaming come socialita. TikTok dal 2018 ridefinisce il contenuto short-form. La Gen Z affronta una crisi di salute mentale documentata: ansia, depressione, solitudine nonostante la connettivita totale.",
-    "wikipediaSlug": "Generation_Z",
+    "wikipediaSlug": "La_generazione_rubata",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2484,7 +2484,7 @@
     "lng": 45.3182,
     "category": "storia",
     "description": "Nel 1991 il regime di Siad Barre crolla e la Somalia piomba in una guerra civile senza fine: il Black Hawk Down del 1993 con 18 soldati americani morti a Mogadiscio. La pirateria somala nel Golfo di Aden dal 2008 al 2012 blocca il commercio mondiale. La Somalia e il caso paradigmatico di stato fallito: assenza di governo centrale per trent'anni.",
-    "wikipediaSlug": "Somali_Civil_War",
+    "wikipediaSlug": "La_soglia_dell'inferno",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2508,7 +2508,7 @@
     "lng": 114.0579,
     "category": "scienza",
     "description": "Nel novembre 2018 il biologo cinese He Jiankui annuncia la nascita delle gemelle Lulu e Nana con DNA modificato con CRISPR per resistere all'HIV. Scandalo globale: la comunita scientifica condanna l'esperimento non autorizzato. He Jiankui viene condannato a tre anni di carcere in Cina. La bioetica dell'editing genomico germline diventa urgenza politica mondiale.",
-    "wikipediaSlug": "He_Jiankui_affair",
+    "wikipediaSlug": "He_Jiankui",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -2556,7 +2556,7 @@
     "lng": -4.2518,
     "category": "storia",
     "description": "Nel novembre 2021 la COP26 a Glasgow riunisce 197 paesi: l'obiettivo di limitare il riscaldamento a 1,5 gradi sembra fuori portata. Il 2023 e il piu caldo della storia. L'Inflation Reduction Act USA investe 500 miliardi nel clima. Il Fondo perdite e danni per i paesi vulnerabili viene creato alla COP27. La crisi climatica e la sfida definitoria dell'umanita del XXI secolo.",
-    "wikipediaSlug": "2021_United_Nations_Climate_Change_Conference",
+    "wikipediaSlug": "COP26",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2604,7 +2604,7 @@
     "lng": 121.4737,
     "category": "scienza",
     "description": "Dal 2010 la Cina domina la produzione di pannelli solari, batterie, auto elettriche: il 70% dei pannelli solari mondiali e cinese. Il prezzo del fotovoltaico crolla del 90% grazie all'industrializzazione cinese. BYD supera Tesla come produttore di auto elettriche nel 2023. La transizione energetica e made in China, creando nuove dipendenze geopolitiche per l'Occidente.",
-    "wikipediaSlug": "Solar_power_in_China",
+    "wikipediaSlug": "La_Casa_Verde",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -4248,7 +4248,7 @@
     "lng": -77.0364,
     "category": "storia",
     "description": "Il 17 giugno 1972 cinque uomini vengono arrestati nel Watergate durante l'irruzione negli uffici del Partito Democratico: l'inizio della crisi che porta alle dimissioni di Nixon il 9 agosto 1974. Bob Woodward e Carl Bernstein del Washington Post seguono i soldi con l'aiuto di Gola Profonda (Mark Felt, vicedirettore FBI). Il ruolo del giornalismo investigativo come quarto potere. Deep Throat come simbolo della protezione delle fonti. La post-Watergate America con la libertà di stampa rafforzata.",
-    "wikipediaSlug": "Watergate_scandal",
+    "wikipediaSlug": "Watergate",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -4416,7 +4416,7 @@
     "lng": 114.1694,
     "category": "storia",
     "description": "Il 30 giugno/1 luglio 1997 a mezzanotte la bandiera britannica viene ammainata a Hong Kong: la colonia torna alla Cina dopo 156 anni. La formula di Deng Xiaoping: un paese, due sistemi. Hong Kong mantiene autonomia economica e politica fino al 2047. Le proteste pro-democrazia del 2014 (gli ombrelli), le manifestazioni del 2019-2020 contro la legge di estradizione. La National Security Law del 2020: la Cina riduce drasticamente le libertà di Hong Kong. Il sistema a due velocità si restringe.",
-    "wikipediaSlug": "Trasferimento_di_sovranità_su_Hong_Kong",
+    "wikipediaSlug": "Hong_Kong_97_(videogioco)",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -5628,7 +5628,7 @@
     "lng": -79.3832,
     "category": "scienza",
     "description": "Nel 1962 Marshall McLuhan pubblica la Galassia Gutenberg e nel 1964 Understanding Media: il medium è il messaggio. Non il contenuto ma il mezzo di comunicazione trasforma la coscienza: la stampa crea il pensiero lineare e il nazionalismo, la TV crea il villaggio globale e il pensiero tribale. McLuhan come il teorico dei media più influente del XX secolo: profeta di Internet 30 anni prima. Il villaggio globale come concetto che descrive i social media meglio di qualsiasi teoria successiva. Il mezzo è il massaggio (errore di stampa trasformato in titolo).",
-    "wikipediaSlug": "McLuhan",
+    "wikipediaSlug": "Marshall_McLuhan",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -6156,7 +6156,7 @@
     "lng": 12.45,
     "category": "arte",
     "description": "Federico Fellini dirige La Strada con Giulietta Masina, vincendo il primo Oscar italiano al miglior film straniero. Il cinema felliniano, tra realismo poetico e visione onirica, rivoluziona il linguaggio cinematografico mondiale. La Dolce Vita, 8½ e Amarcord fanno di Fellini il più influente regista europeo del dopoguerra.",
-    "wikipediaSlug": "Fellini",
+    "wikipediaSlug": "Federico_Fellini",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -6468,7 +6468,7 @@
     "lng": -0.13,
     "category": "arte",
     "description": "Stanley Kubrick adatta il romanzo di Anthony Burgess in Arancia Meccanica, film sulla violenza, il libero arbitrio e il controllo sociale che scandalizza e affascina il mondo. Kubrick lo ritira dalla distribuzione britannica per le polemiche sui crimini ispirati al film. Nessun regista ha esplorato così spietatamente i lati oscuri della civiltà.",
-    "wikipediaSlug": "Kubrick",
+    "wikipediaSlug": "Stanley_Kubrick",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -6564,7 +6564,7 @@
     "lng": -118.24,
     "category": "arte",
     "description": "James Cameron dirige Titanic con Leonardo DiCaprio e Kate Winslet, il film che per undici anni detiene il record di incassi mondiali. My Heart Will Go On di Céline Dion diventa la canzone più venduta degli anni '90. Titanic introduce il 3D digitale e segna l'apice del blockbuster romantico hollywoodiano.",
-    "wikipediaSlug": "Titanic",
+    "wikipediaSlug": "RMS_Titanic",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -10164,7 +10164,7 @@
     "lng": -77.0369,
     "category": "filosofia",
     "description": "La bioetica emerge come disciplina autonoma nei primi anni Settanta, quando il biochimico Van Rensselaer Potter coniò il termine nel 1970 per indicare una nuova scienza che coniugasse la conoscenza biologica con i valori umani. Lo sviluppo impetuoso della medicina moderna — trapianti d'organo, rianimazione, ingegneria genetica, sperimentazione farmaceutica — pose domande etiche urgenti che la filosofia tradizionale non era attrezzata ad affrontare in modo pratico. Il Rapporto Belmont (1979), prodotto dalla Commissione Nazionale americana, stabilì i principi fondativi della bioetica medica: autonomia del paziente, beneficenza, non maleficenza e giustizia. Filosofi come Peter Singer, Tom Beauchamp, James Childress e Tristram Engelhardt hanno sviluppato frameworks etici per questioni come l'eutanasia, l'aborto, la genetica, i diritti degli animali e l'allocazione delle risorse sanitarie. La bioetica è oggi parte integrante della formazione medica e dei comitati etici ospedalieri in tutto il mondo.",
-    "wikipediaSlug": "Bioethics",
+    "wikipediaSlug": "La_bisbetica_domata",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -10728,7 +10728,7 @@
     "lng": -74.006,
     "category": "sport",
     "description": "L'8 marzo 1971 al Madison Square Garden di New York si svolge 'Il Combattimento del Secolo': Muhammad Ali contro Joe Frazier per il titolo mondiale dei pesi massimi. Entrambi imbattuti, entrambi campioni. Ali era stato spogliato del titolo nel 1967 per rifiuto al servizio militare; Frazier era campione ufficiale. 300 milioni di spettatori in tutto il mondo guardano la tv. Vince Frazier per decisione unanima dopo 15 round brutali — primo ko sportivo della carriera di Ali. La rivalità tra i due è personale, politica, razziale: tre combattimenti totali, vinti due a uno da Ali.",
-    "wikipediaSlug": "Ali_vs._Frazier_II",
+    "wikipediaSlug": "Ali-Frazier_II",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -11085,7 +11085,7 @@
     "tipo": "evento",
     "description": "Il Mondiale 2022 disputato in Qatar è stato il primo organizzato in Medio Oriente e il primo in novembre-dicembre. L'Argentina di Messi ha battuto la Francia in finale ai rigori dopo un 3-3 storico.",
     "category": "sport",
-    "wikipediaSlug": "Campionato_mondiale_di_calcio_2022"
+    "wikipediaSlug": "Coppa_del_Mondo_2010"
   },
   {
     "id": "sport-campionato-mondiale-rugby-2023",
@@ -11644,7 +11644,7 @@
     "lng": 51.5741,
     "category": "sport",
     "tipo": "evento",
-    "wikipediaSlug": "Campionato_mondiale_di_calcio_2022",
+    "wikipediaSlug": "Coppa_del_Mondo_2010",
     "isCosmic": false
   },
   {
@@ -13924,7 +13924,7 @@
     "lng": 121.03,
     "category": "filosofia",
     "tipo": "persona",
-    "wikipediaSlug": "Gloria_Macapagal_Arroyo",
+    "wikipediaSlug": "Gloria_Macapagal-Arroyo",
     "isCosmic": false
   },
   {
@@ -20500,7 +20500,7 @@
     "lng": 28.5667,
     "category": "sport",
     "tipo": "persona",
-    "wikipediaSlug": "Charlène_Wittstock",
+    "wikipediaSlug": "Charlene_Wittstock",
     "isCosmic": false
   },
   {
@@ -21052,7 +21052,7 @@
     "lng": 0.1225,
     "category": "musica",
     "tipo": "persona",
-    "wikipediaSlug": "Matt_Bellamy",
+    "wikipediaSlug": "Matthew_Bellamy",
     "isCosmic": false
   },
   {
@@ -23476,7 +23476,7 @@
     "lng": 146.0344,
     "category": "sport",
     "tipo": "persona",
-    "wikipediaSlug": "Evonne_Goolagong_Cawley",
+    "wikipediaSlug": "Evonne_Goolagong",
     "isCosmic": false
   },
   {
@@ -23524,7 +23524,7 @@
     "lng": 139.495,
     "category": "sport",
     "tipo": "persona",
-    "wikipediaSlug": "Pat_Rafter",
+    "wikipediaSlug": "Patrick_Rafter",
     "isCosmic": false
   },
   {
@@ -24004,7 +24004,7 @@
     "lng": -8.25,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Samuel_Doe",
+    "wikipediaSlug": "Samuel_Kanyon_Doe",
     "isCosmic": false
   },
   {
@@ -25288,7 +25288,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "Il_Volo",
+    "wikipediaSlug": "Il_volo",
     "isCosmic": false
   },
   {
@@ -27064,7 +27064,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "Frying_pan",
+    "wikipediaSlug": "Skillet",
     "isCosmic": false
   },
   {
@@ -27448,7 +27448,7 @@
     "lng": 23.2,
     "category": "sport",
     "tipo": "persona",
-    "wikipediaSlug": "Valerij_Borzov",
+    "wikipediaSlug": "Valeriy_Borzov",
     "isCosmic": false
   },
   {
@@ -34672,7 +34672,7 @@
     "lng": 58.5103,
     "category": "geologia",
     "tipo": "evento",
-    "wikipediaSlug": "Orsk_Dam_collapse",
+    "wikipediaSlug": "2024_Orsk_Dam_collapse",
     "isCosmic": false
   },
   {
@@ -34708,7 +34708,7 @@
     "lng": null,
     "category": "geologia",
     "tipo": "evento",
-    "wikipediaSlug": "2024_Kenya–Tanzania_floods",
+    "wikipediaSlug": "2024_Kenya_floods",
     "isCosmic": false
   },
   {
@@ -34756,7 +34756,7 @@
     "lng": -75.724,
     "category": "geologia",
     "tipo": "evento",
-    "wikipediaSlug": "1999_Colombia_earthquake",
+    "wikipediaSlug": "1999_Armenia,_Colombia_earthquake",
     "isCosmic": false
   },
   {
@@ -34768,7 +34768,7 @@
     "lng": 123.246,
     "category": "geologia",
     "tipo": "evento",
-    "wikipediaSlug": "2012_Negros_earthquake",
+    "wikipediaSlug": "2012_Visayas_earthquake",
     "isCosmic": false
   },
   {

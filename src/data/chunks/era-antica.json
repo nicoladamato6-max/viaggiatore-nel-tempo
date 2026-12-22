@@ -297,7 +297,7 @@
     "lng": 23.75,
     "category": "filosofia",
     "description": "Nasce a Stagira, in Macedonia, il filosofo Aristotele, allievo di Platone e precettore del giovane Alessandro Magno. Aristotele fonda il Liceo ad Atene e crea la biologia, la logica formale, la fisica, la retorica, la poetica, l'etica e la politica come discipline sistematiche. Per 1.800 anni la sua autorità è quasi incontrastata in Europa.",
-    "wikipediaSlug": "Aristotele",
+    "wikipediaSlug": "Aristotle",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1101,7 +1101,7 @@
     "lng": 12.4964,
     "category": "storia",
     "description": "L'imperatore Claudio, considerato dalla famiglia uno stupido per via della sua balbuzie e goffaggine, si rivela un amministratore capace. Nel 43 d.C. invia 4 legioni in Britannia e partecipa personalmente alla conquista. Allarga la cittadinanza romana, costruisce porti e canali. Avvelenato probabilmente dalla moglie Agrippina nel 54 d.C.",
-    "wikipediaSlug": "Claudio_(imperatore)",
+    "wikipediaSlug": "Claudio",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -1521,7 +1521,7 @@
     "lng": 43.2588,
     "category": "storia",
     "description": "La città di Ashur (odierna Iraq) è la prima capitale dell'Impero Assiro, fondata intorno al 2500 a.C. sul fiume Tigri. Prende il nome dal dio principale Ashur. L'Assiria — la più militaristica potenza del Medio Oriente antico — domina la Mesopotamia dal 2000 al 612 a.C., quando Babilonia e Medi distruggono Ninive.",
-    "wikipediaSlug": "Ashur",
+    "wikipediaSlug": "Assur",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1857,7 +1857,7 @@
     "lng": 23.7348,
     "category": "scienza",
     "description": "Nel 335 a.C. Aristotele fonda il Liceo ad Atene, dove insegna camminando (Peripatetici). Scrive su zoologia, logica, retorica, poetica, politica, fisica, metafisica, etica. Le sue 200 opere (ne sopravvivono 47) sono l'enciclopedia più ampia mai scritta da un singolo intellettuale. Domina il pensiero occidentale fino a Galileo.",
-    "wikipediaSlug": "Aristotele",
+    "wikipediaSlug": "Aristotle",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -2589,7 +2589,7 @@
     "lng": 10.848,
     "category": "geologia",
     "description": "Nel 1991 sulla Alpi italo-austriache (Similaun, Alto Adige) viene trovato Ötzi — il Similaunmann: un uomo di 45 anni vissuto 5.300 anni fa, perfettamente mummificato dal ghiaccio. Equipaggiamento completo: ascia di rame, arco, frecce, vestiti in pelle. È stato assassinato — freccia nell'arteria succlavia. Il suo DNA rivela un contadino neolitico anatolico con pochi parenti viventi oggi in Sardegna.",
-    "wikipediaSlug": "Mummia_del_Similaun",
+    "wikipediaSlug": "Ötzi",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -2637,7 +2637,7 @@
     "lng": 32,
     "category": "geologia",
     "description": "3.200 anni prima di Cristo (periodo Nagada III) l'Alto Egitto si unifica progressivamente: il Re Scorpione I e poi Re Scorpione II dominano l'Alto Egitto. La Tavolozza di Narmer (-3100 a.C.) documenta la prima unificazione dell'Alto e Basso Egitto — forse da parte di Narmer (o Menes). Nasce la civiltà faraonica che durerà 3.000 anni.",
-    "wikipediaSlug": "Scorpione_I",
+    "wikipediaSlug": "Il_Re_Scorpione",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -3813,7 +3813,7 @@
     "lng": 23.7267,
     "category": "arte",
     "description": "Intorno al 429 a.C. Sofocle scrive Edipo Re: il figlio che uccide il padre e sposa la madre senza saperlo, poi si acceca quando scopre la verità. Aristotele chiama Edipo Re la tragedia perfetta. Il mythos (trama), il riconoscimento (anagnorisis), la catarsi come i concetti della Poetica che nascono dall'analisi di questa tragedia. Freud chiama Complesso di Edipo il conflitto psichico universale che trova in Sofocle la sua espressione letteraria. Il teatro greco come il luogo dove la città discute i suoi conflitti più profondi.",
-    "wikipediaSlug": "Oedipus_rex",
+    "wikipediaSlug": "Oedipus_Rex",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -4209,7 +4209,7 @@
     "lng": 25.15,
     "category": "musica",
     "description": "Aristosseno di Taranto (354-300 a.C.), allievo di Aristotele, scrive gli Elementi di Armonia — il primo trattato sistematico di teoria musicale giunto fino a noi. Contro Pitagora, Aristosseno sostiene che la musica va giudicata dall'orecchio, non solo dalla matematica. Definisce tetracordi, modi e scale — un sistema che sopravvive nella teoria medievale e rinascimentale. La sua distinzione tra i generi diatonico, cromatico ed enarmonico fonda la classificazione delle scale musicali usata ancora oggi.",
-    "wikipediaSlug": "Aristosseno",
+    "wikipediaSlug": "Aristoxenus",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -4917,7 +4917,7 @@
     "lng": 23.73,
     "category": "cosmo",
     "description": "Attorno al 350 a.C. Aristotele sistematizza la cosmologia geocentrica nel trattato «Del Cielo» (De Caelo): la Terra è sferica, immobile al centro dell'universo, circondata da sfere celesti concentriche di etere immutabile che trasportano i pianeti e le stelle fisse. Il cosmo aristotelico è finito, eterno e gerarchicamente ordinato: la corruzione e il cambiamento appartengono solo al mondo sublunare. Aristotele fornisce anche argomenti osservativi a sostegno della sfericità terrestre (ombra circolare durante le eclissi lunari, diversa altezza delle stelle ai diversi latitudini). Questa visione cosmica, assorbita dalla scolastica medievale e dalla Chiesa, dominerà la cultura europea per quasi due millenni, fino alla rivoluzione copernicana.",
-    "wikipediaSlug": "Aristotele",
+    "wikipediaSlug": "Aristotle",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -5024,7 +5024,7 @@
     "lng": 23.7942,
     "category": "filosofia",
     "tipo": "persona",
-    "wikipediaSlug": "Aristotele",
+    "wikipediaSlug": "Aristotle",
     "isCosmic": false
   },
   {
@@ -6116,7 +6116,7 @@
     "lng": 10.3235,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Amilcare_Barca",
+    "wikipediaSlug": "Amilcar_Barca",
     "isCosmic": false
   },
   {
@@ -6428,7 +6428,7 @@
     "lng": 23.376,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Mirone",
+    "wikipediaSlug": "Vladimir_Mironenko",
     "isCosmic": false
   },
   {
@@ -6704,7 +6704,7 @@
     "lng": 17.228,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Aristosseno",
+    "wikipediaSlug": "Aristoxenus",
     "isCosmic": false
   },
   {
@@ -6728,7 +6728,7 @@
     "lng": 35.2342,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Manasse",
+    "wikipediaSlug": "Manasses",
     "isCosmic": false
   },
   {
@@ -6764,7 +6764,7 @@
     "lng": null,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Masinissa",
+    "wikipediaSlug": "Massinissa",
     "isCosmic": false
   },
   {
@@ -7064,7 +7064,7 @@
     "lng": null,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Scorpione_I",
+    "wikipediaSlug": "Il_Re_Scorpione",
     "isCosmic": false
   },
   {
@@ -9656,7 +9656,7 @@
     "lng": 19.2656,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Diocleziano",
+    "wikipediaSlug": "Diocletian",
     "isCosmic": false
   },
   {
@@ -10064,7 +10064,7 @@
     "lng": 71.5675,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Kanishka",
+    "wikipediaSlug": "Kaniṣka",
     "isCosmic": false
   },
   {
@@ -10076,7 +10076,7 @@
     "lng": 113.0346,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Fǎxiǎn",
+    "wikipediaSlug": "Faxian",
     "isCosmic": false
   },
   {
@@ -11828,7 +11828,7 @@
     "lng": 35.2061,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Sant'Anna",
+    "wikipediaSlug": "Anna",
     "isCosmic": false
   },
   {
@@ -11852,7 +11852,7 @@
     "lng": 23.7222,
     "category": "filosofia",
     "tipo": "persona",
-    "wikipediaSlug": "Isocrates",
+    "wikipediaSlug": "Isocrate",
     "isCosmic": false
   },
   {
@@ -12200,7 +12200,7 @@
     "lng": 11.5981,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Mummia_del_Similaun",
+    "wikipediaSlug": "Ötzi",
     "isCosmic": false
   },
   {
@@ -12224,7 +12224,7 @@
     "lng": 27.2905,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Tolomeo_II",
+    "wikipediaSlug": "Tolomeo_Gallio",
     "isCosmic": false
   },
   {
@@ -12344,7 +12344,7 @@
     "lng": null,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Khafre",
+    "wikipediaSlug": "Khufu_e_Khafre",
     "isCosmic": false
   },
   {
@@ -13376,7 +13376,7 @@
     "lng": 26.5,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Ulfilas",
+    "wikipediaSlug": "Ulfila",
     "isCosmic": false
   },
   {
@@ -13448,7 +13448,7 @@
     "lng": 27.3408,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Erostrato",
+    "wikipediaSlug": "Erostratus",
     "isCosmic": false
   },
   {
@@ -13532,7 +13532,7 @@
     "lng": null,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Teodorico_III_Fernandez",
+    "wikipediaSlug": "Teodorico_I",
     "isCosmic": false
   },
   {
@@ -13616,7 +13616,7 @@
     "lng": 48.5162,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Ciassare",
+    "wikipediaSlug": "Jack_Ciattarelli",
     "isCosmic": false
   },
   {
@@ -13784,7 +13784,7 @@
     "lng": 83.055,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Ānanda",
+    "wikipediaSlug": "Ananda",
     "isCosmic": false
   },
   {
@@ -15524,7 +15524,7 @@
     "lng": 23.75,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Aristides",
+    "wikipediaSlug": "Aristide",
     "isCosmic": false
   },
   {
