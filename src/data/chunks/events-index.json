@@ -2312,13 +2312,13 @@
   {
     "id": "fondazione-catalhoyuk",
     "year": -7500,
-    "title": "Fondazione di Ã‡atalhÃ¶yÃ¼k",
+    "title": "Fondazione di Çatalhöyük",
     "category": "storia",
     "tipo": "luogo",
     "lat": 37.67,
     "lng": 32.83,
     "isCosmic": false,
-    "wikipediaSlug": "Ã‡atalhÃ¶yÃ¼k"
+    "wikipediaSlug": "Çatalhöyük"
   },
   {
     "id": "catalhoyuk-neolitico",
@@ -15171,13 +15171,13 @@
   {
     "id": "fondazione-emerita-augusta",
     "year": -25,
-    "title": "Fondazione di Emerita Augusta (MÃ©rida)",
+    "title": "Fondazione di Emerita Augusta (Mérida)",
     "category": "storia",
     "tipo": "luogo",
     "lat": 38.92,
     "lng": -6.34,
     "isCosmic": false,
-    "wikipediaSlug": "MÃ©rida,_Spain"
+    "wikipediaSlug": "Mérida,_Spain"
   },
   {
     "id": "wd-Q312420",
