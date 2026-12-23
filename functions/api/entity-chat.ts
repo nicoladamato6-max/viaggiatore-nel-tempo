@@ -181,7 +181,7 @@ async function callGroq(
     ...messages.slice(-6).map(m => ({ role: m.role, content: m.content })),
     { role: 'user', content: question },
   ];
-  const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+  const send = (withJsonMode: boolean) => fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -193,9 +193,17 @@ async function callGroq(
       messages:   groqMessages,
       // JSON mode: riduce i casi in cui il modello risponde in prosa invece che in JSON (F1).
       // Il prompt di follow-up contiene già la parola JSON, requisito di Groq per questa modalità.
-      ...(jsonMode ? { response_format: { type: 'json_object' } } : {}),
+      ...(withJsonMode ? { response_format: { type: 'json_object' } } : {}),
     }),
   });
+
+  let res = await send(jsonMode);
+  if (!res.ok && jsonMode && res.status === 400) {
+    // F1b: in JSON mode Groq risponde 400 (es. json_validate_failed) quando il JSON generato non è
+    // valido. Ritentiamo senza JSON mode: il testo ottenuto passa da extractChatJSON / fallback in prosa.
+    console.warn(`[entity-chat] Groq 400 in JSON mode — retry senza JSON mode: ${(await res.text()).slice(0, 300)}`);
+    res = await send(false);
+  }
   if (!res.ok) throw new Error(`Groq ${res.status}: ${await res.text()}`);
   const data = await res.json() as { choices: Array<{ message: { content: string } }> };
   return data.choices[0].message.content;

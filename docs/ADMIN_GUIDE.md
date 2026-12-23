@@ -506,7 +506,7 @@ AI_MODEL env var:
 **Dashboard quota:** console.groq.com -> Usage
 **Comportamento a quota esaurita:** Groq risponde 429 -> CF AI fallback automatico (se binding configurato) -> altrimenti `502 AI call failed`
 
-**Formato risposta chat (F1):** le domande di approfondimento chiedono a Groq la modalita' JSON (`response_format: json_object`). Se il modello risponde comunque in prosa, `/api/entity-chat` restituisce il testo come risposta (senza suggerimenti) e scrive nei log `[entity-chat] risposta non-JSON dal modello`, invece del vecchio `502 AI returned invalid JSON`. Il 502 resta solo per risposta vuota o chiamata AI fallita. Una frequenza alta di quel log indica un cambio di comportamento del modello: valutare `AI_MODEL` o il prompt.
+**Formato risposta chat (F1):** le domande di approfondimento chiedono a Groq la modalita' JSON (`response_format: json_object`). Se il modello risponde comunque in prosa, `/api/entity-chat` restituisce il testo come risposta (senza suggerimenti) e scrive nei log `[entity-chat] risposta non-JSON dal modello`, invece del vecchio `502 AI returned invalid JSON`. Il 502 resta solo per risposta vuota o chiamata AI fallita. Se Groq rifiuta la richiesta in modalita' JSON con un 400 (JSON generato non valido), la funzione ritenta subito senza JSON mode e scrive `[entity-chat] Groq 400 in JSON mode — retry senza JSON mode` nei log. Una frequenza alta di quel log indica un cambio di comportamento del modello: valutare `AI_MODEL` o il prompt.
 
 ---
 
@@ -812,3 +812,4 @@ _Ultima modifica: Novembre 2026 - Nicola D'Amato con Claude Sonnet 4.6_
 _v1.1: Aggiunto rate limiting C1 (§2.3 — sliding window KV per tutti gli endpoint AI)_
 _v1.2: Rate limiting C1c — contatore spostato da KV a Durable Object atomico (§2.2 binding `RATE_LIMITER`, §2.3, troubleshooting)_
 _v1.3: Chat AI F1 — modalita' JSON Groq + fallback in prosa al posto del 502 (§AI backend)_
+_v1.4: Chat AI F1b — retry senza JSON mode su Groq 400_
