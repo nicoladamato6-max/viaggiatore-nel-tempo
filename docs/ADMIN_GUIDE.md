@@ -506,7 +506,9 @@ AI_MODEL env var:
 **Dashboard quota:** console.groq.com -> Usage
 **Comportamento a quota esaurita:** Groq risponde 429 -> CF AI fallback automatico (se binding configurato) -> altrimenti `502 AI call failed`
 
-**Formato risposta chat (F1):** le domande di approfondimento chiedono a Groq la modalita' JSON (`response_format: json_object`). Se il modello risponde comunque in prosa, `/api/entity-chat` restituisce il testo come risposta (senza suggerimenti) e scrive nei log `[entity-chat] risposta non-JSON dal modello`, invece del vecchio `502 AI returned invalid JSON`. Il 502 resta solo per risposta vuota o chiamata AI fallita. Se Groq rifiuta la richiesta in modalita' JSON con un 400 (JSON generato non valido), la funzione ritenta subito senza JSON mode e scrive `[entity-chat] Groq 400 in JSON mode — retry senza JSON mode` nei log. Una frequenza alta di quel log indica un cambio di comportamento del modello: valutare `AI_MODEL` o il prompt.
+**Formato risposta chat (F1):** le domande di approfondimento chiedono a Groq la modalita' JSON (`response_format: json_object`). Se il modello risponde comunque in prosa, `/api/entity-chat` restituisce il testo come risposta (senza suggerimenti) e scrive nei log `[entity-chat] risposta non-JSON dal modello`, invece del vecchio `502 AI returned invalid JSON`. Il 502 resta solo per risposta vuota o chiamata AI fallita. Se Groq rifiuta la richiesta in modalita' JSON con un 400 (JSON generato non valido), la funzione ritenta subito senza JSON mode e scrive `[entity-chat] Groq 400 in JSON mode — retry senza JSON mode` nei log.
+
+**Groq saturo (F2):** il piano gratuito di Groq ha un limite di token al minuto per l'intera organizzazione (osservato: 8.000 TPM su `openai/gpt-oss-120b`, circa 4 chat al minuto in totale). Quando Groq risponde 429 e il fallback Workers AI non e' disponibile o fallisce, `/api/entity-chat` risponde **429** con `{error:"ai_busy", retryAfter}` (secondi presi dall'header `Retry-After` o dal testo "try again in Xs" di Groq, limite massimo 120) e il pannello AI mostra "L'assistente e' molto richiesto" con il conto alla rovescia. Nei log: `[entity-chat] Groq saturo — retryAfter Ns`. Frequenza alta = serve il piano Groq a pagamento (C7). Non confondere con `rate_limit_exceeded`, che e' il limite per IP. Una frequenza alta di quel log indica un cambio di comportamento del modello: valutare `AI_MODEL` o il prompt.
 
 ---
 
@@ -813,3 +815,4 @@ _v1.1: Aggiunto rate limiting C1 (§2.3 — sliding window KV per tutti gli endp
 _v1.2: Rate limiting C1c — contatore spostato da KV a Durable Object atomico (§2.2 binding `RATE_LIMITER`, §2.3, troubleshooting)_
 _v1.3: Chat AI F1 — modalita' JSON Groq + fallback in prosa al posto del 502 (§AI backend)_
 _v1.4: Chat AI F1b — retry senza JSON mode su Groq 400_
+_v1.5: Chat AI F2 — 429 ai_busy con conto alla rovescia quando Groq e' saturo_

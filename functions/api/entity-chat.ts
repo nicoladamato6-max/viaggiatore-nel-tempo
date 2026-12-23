@@ -170,6 +170,22 @@ async function callCloudflareAI(
 }
 
 // Groq — OpenAI-compatible, free tier, molto affidabile
+/** Groq ha rifiutato per limite di token/richieste (429): porta con sé i secondi di attesa suggeriti. */
+class GroqBusyError extends Error {
+  retryAfter: number;
+  constructor(retryAfter: number, detail: string) { super(`Groq 429: ${detail}`); this.retryAfter = retryAfter; }
+}
+
+/** Secondi di attesa dal 429 di Groq: header Retry-After, altrimenti dal testo "try again in 6.495s / 850ms / 1m2.5s". */
+function groqRetrySeconds(header: string | null, body: string): number {
+  let secs = Number(header);
+  if (!Number.isFinite(secs) || secs <= 0) {
+    const m = body.match(/try again in\s+(?:(\d+)m)?\s*([\d.]+)(ms|s)\b/i);
+    secs = m ? Number(m[1] ?? 0) * 60 + (m[3].toLowerCase() === 'ms' ? Number(m[2]) / 1000 : Number(m[2])) : 10;
+  }
+  return Math.min(120, Math.max(1, Math.ceil(secs)));   // tetto 120s: il pannello disattiva l'input per questo tempo
+}
+
 async function callGroq(
   env: ChatEnv, systemPrompt: string, messages: ChatMessage[], question: string,
   jsonMode = false,
@@ -204,7 +220,11 @@ async function callGroq(
     console.warn(`[entity-chat] Groq 400 in JSON mode — retry senza JSON mode: ${(await res.text()).slice(0, 300)}`);
     res = await send(false);
   }
-  if (!res.ok) throw new Error(`Groq ${res.status}: ${await res.text()}`);
+  if (!res.ok) {
+    const detail = await res.text();
+    if (res.status === 429) throw new GroqBusyError(groqRetrySeconds(res.headers.get('retry-after'), detail), detail.slice(0, 300));
+    throw new Error(`Groq ${res.status}: ${detail}`);
+  }
   const data = await res.json() as { choices: Array<{ message: { content: string } }> };
   return data.choices[0].message.content;
 }
@@ -271,11 +291,24 @@ export const onRequestPost = async (context: { request: Request; env: ChatEnv })
         raw = await callGroq(context.env, systemPrompt, history, question, !isAnalysis);
       } catch (groqErr) {
         if (!context.env.AI) throw groqErr;
-        raw = await callCloudflareAI(context.env, systemPrompt, history, question);
-        usedModel = 'cloudflare-ai';
+        try {
+          raw = await callCloudflareAI(context.env, systemPrompt, history, question);
+          usedModel = 'cloudflare-ai';
+        } catch (cfErr) {
+          // Se anche il fallback fallisce, all'utente serve il motivo originale (Groq saturo → attesa breve).
+          throw groqErr instanceof GroqBusyError ? groqErr : cfErr;
+        }
       }
     }
   } catch (err) {
+    if (err instanceof GroqBusyError) {
+      // F2: servizio AI saturo (limite token/min di Groq). 429 con attesa suggerita: il pannello
+      // mostra il conto alla rovescia invece di un errore generico.
+      console.warn(`[entity-chat] Groq saturo — retryAfter ${err.retryAfter}s`);
+      return new Response(JSON.stringify({
+        error: 'ai_busy', message: 'Assistente molto richiesto, riprova tra poco.', retryAfter: err.retryAfter, endpoint: 'entity-chat',
+      }), { status: 429, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Retry-After': String(err.retryAfter) } });
+    }
     return jsonRes({ error: `AI call failed: ${err instanceof Error ? err.message : String(err)}` }, 502);
   }
 

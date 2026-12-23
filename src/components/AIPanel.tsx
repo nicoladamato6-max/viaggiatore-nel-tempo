@@ -4,7 +4,17 @@ import './AIPanel.css';
 
 class RateLimitError extends Error {
   retryAfter: number;
-  constructor(retryAfter: number) { super('rate_limit'); this.retryAfter = retryAfter; }
+  busy: boolean;   // true = servizio AI saturo (non è colpa dell'utente)
+  constructor(retryAfter: number, busy = false) { super('rate_limit'); this.retryAfter = retryAfter; this.busy = busy; }
+}
+
+function rateLimitText(err: RateLimitError, locale: string): string {
+  if (err.busy) return locale === 'it'
+    ? `⏱ L'assistente è molto richiesto in questo momento. Riprova tra ${err.retryAfter} secondi.`
+    : `⏱ The assistant is very busy right now. Try again in ${err.retryAfter} seconds.`;
+  return locale === 'it'
+    ? `⏱ Troppe richieste. Riprova tra ${err.retryAfter} secondi.`
+    : `⏱ Too many requests. Try again in ${err.retryAfter} seconds.`;
 }
 
 interface Props {
@@ -56,7 +66,7 @@ async function askEntity(
   if (!res.ok) {
     const errBody = await res.json().catch(() => ({})) as Record<string, unknown>;
     console.error('[entity-chat] API error', res.status, errBody);
-    if (res.status === 429) throw new RateLimitError(Number(errBody.retryAfter ?? 60));
+    if (res.status === 429) throw new RateLimitError(Number(errBody.retryAfter ?? 60), errBody.error === 'ai_busy');
     throw new Error(`HTTP ${res.status}: ${errBody.error ?? 'unknown'}`);
   }
   const json = await res.json() as { ok: boolean; data: { answer: string } };
@@ -156,9 +166,7 @@ export function AIPanel({ event, locale, onClose, events = [], onSelectEvent, fu
         if (err instanceof RateLimitError) {
           rateLimitUntilRef.current = Date.now() + err.retryAfter * 1000;
           setRateLimitSecs(err.retryAfter);
-          setMessages([{ role: 'ai', text: locale === 'it'
-            ? `⏱ Troppe richieste. Riprova tra ${err.retryAfter} secondi.`
-            : `⏱ Too many requests. Try again in ${err.retryAfter} seconds.` }]);
+          setMessages([{ role: 'ai', text: rateLimitText(err, locale) }]);
           return;
         }
         const cleanDesc = decodeHtmlEntities(event.description);
@@ -281,9 +289,7 @@ export function AIPanel({ event, locale, onClose, events = [], onSelectEvent, fu
       if (err instanceof RateLimitError) {
         rateLimitUntilRef.current = Date.now() + err.retryAfter * 1000;
         setRateLimitSecs(err.retryAfter);
-        setMessages(prev => [...prev, { role: 'ai', text: locale === 'it'
-          ? `⏱ Troppe richieste. Riprova tra ${err.retryAfter} secondi.`
-          : `⏱ Too many requests. Try again in ${err.retryAfter} seconds.` }]);
+        setMessages(prev => [...prev, { role: 'ai', text: rateLimitText(err, locale) }]);
       } else {
         setMessages(prev => [...prev, {
           role: 'ai',
