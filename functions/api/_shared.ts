@@ -216,11 +216,15 @@ export async function meterAiUsage(
     });
     if (res.status === 401 || res.status === 403) return enforce ? { kind: 'auth_required' } : { kind: 'ok' };
     if (!res.ok) throw new Error(`Supabase RPC HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
-    const rows = await res.json() as Array<{ used: number; allowed: boolean }>;
+    const rows = await res.json() as Array<{ used: number; allowed: boolean; chat_used?: number }>;
     const row = Array.isArray(rows) ? rows[0] : undefined;
     if (!row) throw new Error('risposta RPC vuota');
-    const usage: AiUsage = { used: row.used, limit: enforce ? limit : 0 };
-    return row.allowed ? { kind: 'ok', usage } : { kind: 'exceeded', usage };
+    // usage = chat usate nel mese + limite configurato (anche dopo un'analisi, per il contatore del pannello).
+    // Con la vecchia versione della funzione (senza chat_used) il contatore compare solo dopo una chat.
+    const chatUsed = kind === 'chat' ? row.used : row.chat_used;
+    const usage: AiUsage | undefined = chatUsed === undefined ? undefined : { used: chatUsed, limit: Math.max(0, limit) };
+    if (!row.allowed) return { kind: 'exceeded', usage: usage ?? { used: row.used, limit } };
+    return { kind: 'ok', usage };
   } catch (e) {
     console.error(`[ai-usage] errore metering — fail-open: ${e instanceof Error ? e.message : String(e)}`);
     return { kind: 'ok' };

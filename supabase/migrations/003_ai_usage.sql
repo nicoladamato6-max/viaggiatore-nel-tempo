@@ -40,9 +40,14 @@ create policy "ai_usage_admin_select" on public.ai_usage
 --   - p_limit : massimo mensile per 'chat'. 0 = nessun limite (solo misurazione).
 --               Gli admin non sono mai bloccati.
 --   Se il limite e' raggiunto NON incrementa e ritorna allowed = false.
+--   Ritorna: used = contatore del tipo richiesto dopo l'operazione; chat_used = chat del mese
+--   (serve al pannello per mostrare 'X/N chat usate' anche dopo un'analisi).
 -- -------------------------------------------------------------
-create or replace function public.consume_ai_quota(p_kind text default 'chat', p_limit integer default 0)
-returns table (used integer, allowed boolean)
+-- Il tipo di ritorno e' cambiato (aggiunto chat_used): serve drop prima del create.
+drop function if exists public.consume_ai_quota(text, integer);
+
+create function public.consume_ai_quota(p_kind text default 'chat', p_limit integer default 0)
+returns table (used integer, allowed boolean, chat_used integer)
 language plpgsql
 security definer
 set search_path = public
@@ -51,6 +56,7 @@ declare
   v_uid uuid := auth.uid();
   v_ym  text := to_char(now() at time zone 'utc', 'YYYY-MM');
   v_cur integer;
+  v_chat integer;
 begin
   if v_uid is null then
     raise exception 'not authenticated' using errcode = '28000';
@@ -79,7 +85,7 @@ begin
      and p_limit > 0
      and v_cur >= p_limit
      and public.get_my_role() is distinct from 'admin' then
-    return query select v_cur, false;
+    return query select v_cur, false, v_cur;
     return;
   end if;
 
@@ -90,7 +96,8 @@ begin
          updated_at      = now()
    where user_id = v_uid and year_month = v_ym;
 
-  return query select v_cur + 1, true;
+  select chat_count into v_chat from public.ai_usage where user_id = v_uid and year_month = v_ym;
+  return query select v_cur + 1, true, v_chat;
 end;
 $$;
 
