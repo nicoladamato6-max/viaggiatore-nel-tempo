@@ -1,7 +1,7 @@
 // POST /api/entity-chat — conversational AI about a selected historical entity
 // Follows the same AI-backend pattern as /api/summarize
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { checkRateLimit } from './_shared';
+import { checkRateLimit, meterAiUsage, nextQuotaReset, type AiUsage } from './_shared';
 
 interface ChatEnv {
   AI?: { run: (model: string, opts: object) => Promise<{ response?: string; generated_text?: string }> };
@@ -11,6 +11,11 @@ interface ChatEnv {
   VIAGGIATORE_KV?: any;
   RATE_LIMITER?: import("./_shared").RateLimiterNamespace;
   RL_ENTITY_CHAT?: string;  // Rate limit soglia (default: 20 req/min)
+  AI_CHAT_MONTHLY_LIMIT?: string;  // Quota mensile di chat per utente (default 0 = nessun limite, solo misurazione)
+  SUPABASE_URL?: string;
+  SUPABASE_ANON_KEY?: string;
+  VITE_SUPABASE_URL?: string;
+  VITE_SUPABASE_ANON_KEY?: string;
 }
 
 interface EntityContext {
@@ -40,7 +45,7 @@ interface ChatResponse {
 function cors(status = 200) {
   return new Response(null, {
     status,
-    headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' },
+    headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, X-Supabase-Token' },
   });
 }
 function jsonRes(data: unknown, status = 200) {
@@ -279,6 +284,22 @@ export const onRequestPost = async (context: { request: Request; env: ChatEnv })
   const systemPrompt = isAnalysis ? buildAnalysisPrompt(entity, locale) : buildSystemPrompt(entity, locale);
   const model = context.env.AI_MODEL ?? 'groq';
 
+  // C6: misura il consumo dell'utente (e applica la quota mensile se AI_CHAT_MONTHLY_LIMIT > 0).
+  // L'analisi automatica e' solo misurata; le domande scritte dall'utente sono soggette a quota.
+  const chatLimit = Math.max(0, parseInt(context.env.AI_CHAT_MONTHLY_LIMIT ?? '0', 10) || 0);
+  const meter = await meterAiUsage(context.request, context.env, isAnalysis ? 'analysis' : 'chat', chatLimit);
+  if (meter.kind === 'auth_required') {
+    return jsonRes({ error: 'auth_required', message: 'Accedi per usare l\'assistente AI.' }, 401);
+  }
+  if (meter.kind === 'exceeded') {
+    return jsonRes({
+      error: 'quota_exceeded',
+      message: 'Hai raggiunto il limite mensile di chat.',
+      used: meter.usage.used, limit: meter.usage.limit, resetAt: nextQuotaReset(),
+    }, 429);
+  }
+  const usage: AiUsage | undefined = meter.usage;
+
   let raw: string;
   let usedModel = model;
   try {
@@ -314,19 +335,19 @@ export const onRequestPost = async (context: { request: Request; env: ChatEnv })
 
   // Plain-text path: return prose directly without JSON parsing
   if (isAnalysis) {
-    return jsonRes({ ok: true, model: usedModel, data: { answer: raw.trim(), suggestions: [] } });
+    return jsonRes({ ok: true, model: usedModel, data: { answer: raw.trim(), suggestions: [] }, usage });
   }
 
   try {
     const parsed = extractChatJSON(raw);
-    return jsonRes({ ok: true, model: usedModel, data: parsed });
+    return jsonRes({ ok: true, model: usedModel, data: parsed, usage });
   } catch {
     // F1: il modello ha risposto in prosa invece che in JSON. Il testo è comunque una risposta
     // valida: lo restituiamo così com'è (senza suggerimenti) invece di far fallire la chat con un 502.
     const text = raw.trim();
     if (text) {
       console.warn(`[entity-chat] risposta non-JSON dal modello (${usedModel}) — fallback prosa, ${text.length} caratteri`);
-      return jsonRes({ ok: true, model: usedModel, data: { answer: text, suggestions: [] } });
+      return jsonRes({ ok: true, model: usedModel, data: { answer: text, suggestions: [] }, usage });
     }
     return jsonRes({ error: 'AI returned empty response', model: usedModel }, 502);
   }
