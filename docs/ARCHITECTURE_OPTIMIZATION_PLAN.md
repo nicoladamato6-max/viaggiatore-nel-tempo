@@ -655,11 +655,13 @@ Sprint 3 — Medi (roadmap 3–6 mesi)
 
 ### In corso
 
-_Nessun incremento in corso. Prossimo: DEP (dipendenze vulnerabili)._
+| Voce | Stato | Prossimo passo |
+|------|-------|----------------|
+| DEP — dipendenze vulnerabili | `npm audit fix` applicato su branch `fix/dep-vulnerabilities` (solo package-lock.json: vite 8.3.4->8.4.5 con rolldown 1.2->1.5, react-router(-dom) 7.18.4->7.18.8, dompurify 3.4.16->3.5.2, cross-spawn 7.0.6->7.1.2). Audit: 0 vulnerabilita'. Build locale ok, bundle invariato (7.681->7.673 KB). In locale verificata solo la landing (/app richiede login) | Deploy su staging, verifica del globo Cesium con login da parte di Nicola, poi approvazione e promozione |
 
 ### Da fare, in ordine (decisi con Nicola)
 
-1. **DEP — aggiornamento dipendenze vulnerabili** (incremento separato, NON mescolare con altre feature). `npm audit` del 23/12/2026: 5 vulnerabilita' (2 critiche, 3 alte), tutte con fix disponibile: `vite` 8.3.0–8.3.6 (critica, RCE del dev server esposto in rete), `cross-spawn` 7.0.0–7.1.0 (critica, injection su Windows, indiretta), `react-router` + `react-router-dom` <7.18.5 (alta, DoS SSR e prototype pollution), `dompurify` <=3.4.18 (alta, indiretta). Rischio runtime stimato basso (sito statico su CF Pages, app SPA), ma da verificare in dettaglio. Procedura: branch dedicato, `npm audit fix` o upgrade mirato, `npm run build`, test su staging, poi produzione con approvazione.
+1. ~~**DEP — aggiornamento dipendenze vulnerabili**~~ (in corso, vedi sopra) (incremento separato, NON mescolare con altre feature). `npm audit` del 23/12/2026: 5 vulnerabilita' (2 critiche, 3 alte), tutte con fix disponibile: `vite` 8.3.0–8.3.6 (critica, RCE del dev server esposto in rete), `cross-spawn` 7.0.0–7.1.0 (critica, injection su Windows, indiretta), `react-router` + `react-router-dom` <7.18.5 (alta, DoS SSR e prototype pollution), `dompurify` <=3.4.18 (alta, indiretta). Rischio runtime stimato basso (sito statico su CF Pages, app SPA), ma da verificare in dettaglio. Procedura: branch dedicato, `npm audit fix` o upgrade mirato, `npm run build`, test su staging, poi produzione con approvazione.
 2. **C6 — metering AI per utente.** Decisione di Nicola ancora da prendere: creare `ai_usage` sul progetto Supabase attuale e migrarla con C3b (consigliato) oppure attendere C3b.
 3. Prossimi incrementi del piano (vedi Sprint 2): A1 cache entity-media, A7+A8 attribution/licenze, A3b proxy MapTiler, A9 Sentry; C2/C4/C5/A5 dipendono dal progetto Supabase EU (C3b).
 
