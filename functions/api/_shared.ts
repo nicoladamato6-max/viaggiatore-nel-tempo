@@ -106,7 +106,7 @@ export async function getAuthUser(request: Request, env: Env): Promise<Record<st
 
 export interface RateLimiterNamespace {
   idFromName(name: string): unknown;
-  get(id: unknown): { fetch(url: string): Promise<Response> };
+  get(id: unknown): { fetch(url: string, init?: RequestInit): Promise<Response> };
 }
 
 interface RateLimitEnv {
@@ -234,4 +234,57 @@ export async function meterAiUsage(
 /** Primo istante del mese successivo (UTC): quando si azzera la quota mensile. */
 export function nextQuotaReset(now = new Date()): string {
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)).toISOString();
+}
+
+// ── Budget globale dei token Groq (G1) ────────────────────────────────────────
+// Un contatore globale nel Durable Object (istanza "groq-budget", vedi workers/rate-limiter/src/bucket.ts)
+// prevede quando Groq avra' di nuovo token disponibili. Prima di ogni chiamata a Groq la Function
+// "prenota" i token: parte subito, oppure attende in coda (fino a GROQ_MAX_QUEUE_MS), oppure viene
+// rifiutata in anticipo con l'attesa esatta (senza mandare a Groq una richiesta destinata a fallire).
+//
+// Fail-open: se il contatore non risponde o il binding manca, si chiama Groq come prima.
+// Interruttore: GROQ_BUDGET=0 spegne tutto.
+
+export type BudgetKind = 'chat' | 'analysis';
+export type BudgetTicket =
+  | { ok: true; delayMs: number; reserved: number; level?: number; cap?: number }
+  | { ok: false; retryAfterMs: number; level?: number; cap?: number };
+
+export interface GroqBudgetEnv {
+  RATE_LIMITER?: RateLimiterNamespace;
+  GROQ_BUDGET?: string;          // '0' = disattivato
+  GROQ_TPM?: string;             // capacita' iniziale in token/minuto (default 8000, poi appresa dagli header di Groq)
+  GROQ_MAX_QUEUE_MS?: string;    // attesa massima in coda (default 4000)
+}
+
+async function budgetCall(env: GroqBudgetEnv, path: string, init?: RequestInit): Promise<Response | null> {
+  if (!env.RATE_LIMITER || env.GROQ_BUDGET === '0') return null;
+  try {
+    const stub = env.RATE_LIMITER.get(env.RATE_LIMITER.idFromName('groq-budget'));
+    return await stub.fetch(`https://rate-limiter${path}`, { signal: AbortSignal.timeout(1500), ...init });
+  } catch (e) {
+    console.error(`[groq-budget] errore Durable Object — fail-open: ${e instanceof Error ? e.message : String(e)}`);
+    return null;
+  }
+}
+
+/** Chiede un posto per una chiamata a Groq. null = budget non disponibile: procedere senza. */
+export async function groqBudgetAcquire(env: GroqBudgetEnv, kind: BudgetKind): Promise<BudgetTicket | null> {
+  const cap = Math.max(0, parseInt(env.GROQ_TPM ?? '', 10) || 0);
+  const max = Math.max(0, parseInt(env.GROQ_MAX_QUEUE_MS ?? '4000', 10) || 0);
+  const res = await budgetCall(env, `/budget/acquire?kind=${kind}&max=${max}${cap ? `&cap=${cap}` : ''}`, { method: 'POST' });
+  if (!res || !res.ok) return null;
+  try { return await res.json() as BudgetTicket; } catch { return null; }
+}
+
+/** Comunica i token realmente usati (o il rimborso se la chiamata e' fallita) e gli header di Groq. */
+export async function groqBudgetSettle(env: GroqBudgetEnv, p: {
+  kind: BudgetKind; reserved: number; actual?: number; limit?: number; remaining?: number;
+}): Promise<void> {
+  await budgetCall(env, '/budget/settle', { method: 'POST', body: JSON.stringify(p) });
+}
+
+/** Groq ha risposto 429: allinea il contatore all'attesa che ha indicato. */
+export async function groqBudgetLimited(env: GroqBudgetEnv, kind: BudgetKind, retryAfterMs: number): Promise<void> {
+  await budgetCall(env, `/budget/limited?kind=${kind}`, { method: 'POST', body: JSON.stringify({ retryAfterMs }) });
 }

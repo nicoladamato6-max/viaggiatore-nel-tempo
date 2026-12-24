@@ -11,9 +11,15 @@
 // Finestra fissa allineata all'orologio: retryAfter = secondi reali alla fine
 // della finestra corrente (non l'intera durata della finestra).
 //
-// Pulizia: ogni istanza programma un alarm a fine finestra + margine e poi
+// Budget Groq (G1): la STESSA classe ospita anche un'istanza globale (nome "groq-budget") che tiene il
+// secchio dei token Groq, vedi bucket.ts. Rotte POST /budget/acquire, /budget/settle, /budget/limited e
+// GET /budget/state. Il secchio vive in memoria: se l'istanza viene scaricata riparte pieno, ed e'
+// corretto perche' anche quello di Groq si riempie in un minuto. Nessun alarm: non si auto-cancella.
+//
+// Pulizia (solo contatori per IP): ogni istanza programma un alarm a fine finestra + margine e poi
 // cancella il proprio storage, così gli IP inattivi non occupano spazio.
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { newState, acquire, settle, limited, DEFAULT_CAP, type BucketState, type Kind, type Settle } from './bucket';
 
 interface WindowState {
   win:   number;   // indice della finestra corrente
@@ -22,13 +28,40 @@ interface WindowState {
 
 export class RateLimiter {
   private state: any;   // DurableObjectState
+  private bucket?: BucketState;   // solo per l'istanza 'groq-budget'
 
   constructor(state: any, _env: unknown) {
     this.state = state;
   }
 
+  private async budget(request: Request, url: URL): Promise<Response> {
+    const now = Date.now();
+    const kind: Kind = url.searchParams.get('kind') === 'analysis' ? 'analysis' : 'chat';
+    if (!this.bucket) {
+      const cap = parseInt(url.searchParams.get('cap') ?? '', 10);
+      this.bucket = newState(now, cap > 0 ? cap : DEFAULT_CAP);
+    }
+    const b = this.bucket;
+    if (url.pathname === '/budget/acquire') {
+      const max = Math.max(0, parseInt(url.searchParams.get('max') ?? '4000', 10) || 0);
+      return Response.json({ ...acquire(b, now, kind, max), level: Math.round(b.level), cap: b.cap });
+    }
+    if (url.pathname === '/budget/settle') {
+      settle(b, now, await request.json() as Settle);
+      return Response.json({ ok: true, level: Math.round(b.level), cap: b.cap });
+    }
+    if (url.pathname === '/budget/limited') {
+      const { retryAfterMs } = await request.json() as { retryAfterMs: number };
+      limited(b, now, kind, Math.max(0, retryAfterMs || 0));
+      return Response.json({ ok: true, level: Math.round(b.level), cap: b.cap });
+    }
+    if (url.pathname === '/budget/state') return Response.json({ ...b, level: Math.round(b.level) });
+    return new Response('Not found', { status: 404 });
+  }
+
   async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/budget/')) return this.budget(request, url);
     if (url.pathname !== '/hit') return new Response('Not found', { status: 404 });
 
     const limit         = Math.max(1, parseInt(url.searchParams.get('limit')  ?? '', 10) || 1);
