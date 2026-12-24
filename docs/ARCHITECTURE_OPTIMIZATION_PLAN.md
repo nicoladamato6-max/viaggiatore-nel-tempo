@@ -642,7 +642,7 @@ Sprint 3 — Medi (roadmap 3–6 mesi)
 
 ## Registro avanzamento e azioni in sospeso
 
-> **Regola:** ogni azione lasciata in sospeso va scritta qui (e in memoria: `project_pending_backlog.md`) nel momento in cui nasce, non a fine sessione. Aggiornare lo stato a ogni passo. Ultimo aggiornamento: 23/12/2026 (F2 promosso).
+> **Regola:** ogni azione lasciata in sospeso va scritta qui (e in memoria: `project_pending_backlog.md`) nel momento in cui nasce, non a fine sessione. Aggiornare lo stato a ogni passo. Ultimo aggiornamento: 24/12/2026 (C6 collaudato su staging, attesa migrazione produzione).
 
 ### Completato e in produzione
 
@@ -651,18 +651,19 @@ Sprint 3 — Medi (roadmap 3–6 mesi)
 | C1 / C1b / C1c — rate limiting per IP | 22/12/2026 | Contatore atomico in Durable Object (`workers/rate-limiter`), soglie via env `RL_*`, fail-open con log. Verificato in produzione (20×400 poi 429) |
 | F1 / F1b — chat AI senza 502 | 23/12/2026 | JSON mode Groq + retry senza JSON mode su 400 + fallback in prosa |
 | F2 — chat: 429 `ai_busy` + countdown quando Groq e' saturo | 23/12/2026 | Verificato su staging (6/10 richieste in raffica -> 429, retryAfter 13-15s; UI: messaggio dedicato + banner). Promosso in produzione il 23/12/2026 |
+| DEP — dipendenze vulnerabili | 24/12/2026 | `npm audit fix`: 5 vulnerabilita' (2 critiche, 3 alte) -> 0. Solo package-lock.json. Verificato su staging da Nicola (globo, schede, pannello AI), promosso in produzione |
 | Fix codifica UTF-8 dati | 23/12/2026 | 144 sequenze riparate in `era-antica`, `era-preistoria`, `events-index` (introdotte il 20/10/2026, commit d7a3147) |
 
 ### In corso
 
 | Voce | Stato | Prossimo passo |
 |------|-------|----------------|
-| DEP — dipendenze vulnerabili | `npm audit fix` applicato su branch `fix/dep-vulnerabilities` (solo package-lock.json: vite 8.3.4->8.4.5 con rolldown 1.2->1.5, react-router(-dom) 7.18.4->7.18.8, dompurify 3.4.16->3.5.2, cross-spawn 7.0.6->7.1.2). Audit: 0 vulnerabilita'. Build locale ok, bundle invariato (7.681->7.673 KB). In locale verificata solo la landing (/app richiede login) | Deploy su staging, verifica del globo Cesium con login da parte di Nicola, poi approvazione e promozione |
+| C6 — metering AI per utente | **Collaudato su staging il 24/12/2026:** misurazione, badge anche dopo l'analisi, blocco nel pannello e blocco lato server (utente role=user: 12/12, tentativo oltre il limite rifiutato e non conteggiato), admin esenti senza badge. Variabile di test rimossa, staging a sola misurazione (limite 0). Default in produzione: solo misurazione | **Azioni di Nicola:** eseguire `supabase/migrations/003_ai_usage.sql` nel SQL Editor del Supabase di PRODUZIONE; poi approvazione e promozione. Il limite reale (es. 5) si attiva solo al lancio commerciale con `AI_CHAT_MONTHLY_LIMIT` |
 
 ### Da fare, in ordine (decisi con Nicola)
 
-1. ~~**DEP — aggiornamento dipendenze vulnerabili**~~ (in corso, vedi sopra) (incremento separato, NON mescolare con altre feature). `npm audit` del 23/12/2026: 5 vulnerabilita' (2 critiche, 3 alte), tutte con fix disponibile: `vite` 8.3.0–8.3.6 (critica, RCE del dev server esposto in rete), `cross-spawn` 7.0.0–7.1.0 (critica, injection su Windows, indiretta), `react-router` + `react-router-dom` <7.18.5 (alta, DoS SSR e prototype pollution), `dompurify` <=3.4.18 (alta, indiretta). Rischio runtime stimato basso (sito statico su CF Pages, app SPA), ma da verificare in dettaglio. Procedura: branch dedicato, `npm audit fix` o upgrade mirato, `npm run build`, test su staging, poi produzione con approvazione.
-2. **C6 — metering AI per utente.** Decisione di Nicola ancora da prendere: creare `ai_usage` sul progetto Supabase attuale e migrarla con C3b (consigliato) oppure attendere C3b.
+1. ~~**DEP — aggiornamento dipendenze vulnerabili**~~ (completato 24/12/2026) (incremento separato, NON mescolare con altre feature). `npm audit` del 23/12/2026: 5 vulnerabilita' (2 critiche, 3 alte), tutte con fix disponibile: `vite` 8.3.0–8.3.6 (critica, RCE del dev server esposto in rete), `cross-spawn` 7.0.0–7.1.0 (critica, injection su Windows, indiretta), `react-router` + `react-router-dom` <7.18.5 (alta, DoS SSR e prototype pollution), `dompurify` <=3.4.18 (alta, indiretta). Rischio runtime stimato basso (sito statico su CF Pages, app SPA), ma da verificare in dettaglio. Procedura: branch dedicato, `npm audit fix` o upgrade mirato, `npm run build`, test su staging, poi produzione con approvazione.
+2. ~~**C6 — metering AI per utente.**~~ (in corso, vedi sopra; decisione di Nicola 24/12: tabella sul progetto Supabase attuale, da migrare con C3b).
 3. Prossimi incrementi del piano (vedi Sprint 2): A1 cache entity-media, A7+A8 attribution/licenze, A3b proxy MapTiler, A9 Sentry; C2/C4/C5/A5 dipendono dal progetto Supabase EU (C3b).
 
 ### Piccole voci in sospeso (da decidere o verificare)
@@ -676,6 +677,8 @@ Sprint 3 — Medi (roadmap 3–6 mesi)
 | P5 | Admin su staging: refresh Wikidata | L'header Bearer dell'admin sostituisce le credenziali Basic e il middleware risponde 401. Fix possibile (ammettere `POST /api/refresh` con Bearer nel middleware): modifica il controllo accessi di staging, da concordare |
 | P6 | Retry lato server con Groq saturo | Opzionale: se Groq indica attesa <=3s, attendere e ritentare una volta in modo invisibile all'utente |
 | P7 | Quota Durable Object | Piano Free: 100.000 richieste/giorno, 1 per chiamata API protetta. Monitorare prima del lancio; oltre serve Workers Paid (5 USD/mese) |
+| P10 | C6: metering di summarize | La colonna `summarize_count` esiste ma `/api/summarize` non e' ancora misurato (il client non lo chiama dal codice cercato). Da fare quando si decide la quota del briefing |
+| P12 | Admin: consumo non visibile | Gli admin sono esenti e non vedono nessun contatore; il consumo si legge solo con query SQL su `ai_usage` (vedi Admin Guide §3.2). Eventuale vista nel pannello Admin da valutare con M3 (ruoli) |
 | P9 | Chat: messaggio di attesa statico | Il testo in chat "Riprova tra N secondi" resta fisso; solo il banner sopra l'input fa il conto alla rovescia (segnalato da Nicola il 23/12). Possibile fix: togliere il numero dal messaggio in chat oppure aggiornarlo, valido per entrambi i 429 (per IP e ai_busy) |
 | P8 | File locale non versionato | `docs/epoch-briefings-reference.html` risulta modificato in locale da prima: non va mai incluso nei commit senza che Nicola lo chieda |
 

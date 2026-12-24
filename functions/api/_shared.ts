@@ -163,3 +163,75 @@ export async function checkRateLimit(
     },
   });
 }
+
+// ── Metering consumo AI per utente (C6) ───────────────────────────────────────
+// Misura (e, se configurato, limita) l'uso mensile dell'AI per utente chiamando la
+// funzione Postgres consume_ai_quota() di Supabase con il token DELL'UTENTE: e' Supabase
+// a verificare il token e a identificare l'utente, quindi qui non servono ne' segreti
+// ne' il JWT custom. Il token arriva nell'header X-Supabase-Token (NON in Authorization:
+// su staging un Bearer sostituirebbe le credenziali Basic e il middleware risponderebbe 401).
+//
+// Comportamento:
+//  - limit = 0 (default): solo misurazione, nessun blocco, anche per chi non ha token.
+//  - limit > 0: serve un token valido (altrimenti 'auth_required'); a quota esaurita 'exceeded'.
+//  - Qualsiasi errore infrastrutturale (Supabase giu', migrazione mancante, variabili assenti)
+//    e' fail-open: la richiesta passa e l'errore va nei log.
+
+export interface AiUsage { used: number; limit: number }
+export type MeterResult =
+  | { kind: 'ok'; usage?: AiUsage }
+  | { kind: 'exceeded'; usage: AiUsage }
+  | { kind: 'auth_required' };
+
+export interface MeterEnv {
+  SUPABASE_URL?: string;
+  SUPABASE_ANON_KEY?: string;
+  VITE_SUPABASE_URL?: string;        // fallback: gia' presente come variabile CF Pages
+  VITE_SUPABASE_ANON_KEY?: string;
+}
+
+export async function meterAiUsage(
+  request: Request,
+  env: MeterEnv,
+  kind: 'chat' | 'analysis',
+  limit: number,
+): Promise<MeterResult> {
+  const enforce = kind === 'chat' && limit > 0;
+  const url  = (env.SUPABASE_URL ?? env.VITE_SUPABASE_URL ?? '').trim();
+  const anon = (env.SUPABASE_ANON_KEY ?? env.VITE_SUPABASE_ANON_KEY ?? '').trim();
+  if (!url || !anon) {
+    console.error('[ai-usage] SUPABASE_URL / SUPABASE_ANON_KEY non configurati — metering DISATTIVATO');
+    return { kind: 'ok' };
+  }
+
+  const token = (request.headers.get('X-Supabase-Token') ?? '').trim();
+  if (!token) return enforce ? { kind: 'auth_required' } : { kind: 'ok' };
+
+  try {
+    const res = await fetch(`${url}/rest/v1/rpc/consume_ai_quota`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: anon, Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ p_kind: kind, p_limit: enforce ? limit : 0 }),
+      signal: AbortSignal.timeout(3000),
+    });
+    if (res.status === 401 || res.status === 403) return enforce ? { kind: 'auth_required' } : { kind: 'ok' };
+    if (!res.ok) throw new Error(`Supabase RPC HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    const rows = await res.json() as Array<{ used: number; allowed: boolean; chat_used?: number; exempt?: boolean }>;
+    const row = Array.isArray(rows) ? rows[0] : undefined;
+    if (!row) throw new Error('risposta RPC vuota');
+    // usage = chat usate nel mese + limite configurato (anche dopo un'analisi, per il contatore del pannello).
+    // Con la vecchia versione della funzione (senza chat_used) il contatore compare solo dopo una chat.
+    const chatUsed = kind === 'chat' ? row.used : row.chat_used;
+    const usage: AiUsage | undefined = chatUsed === undefined ? undefined : { used: chatUsed, limit: row.exempt === true ? 0 : Math.max(0, limit) };   // admin: nessun badge
+    if (!row.allowed) return { kind: 'exceeded', usage: usage ?? { used: row.used, limit } };
+    return { kind: 'ok', usage };
+  } catch (e) {
+    console.error(`[ai-usage] errore metering — fail-open: ${e instanceof Error ? e.message : String(e)}`);
+    return { kind: 'ok' };
+  }
+}
+
+/** Primo istante del mese successivo (UTC): quando si azzera la quota mensile. */
+export function nextQuotaReset(now = new Date()): string {
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)).toISOString();
+}

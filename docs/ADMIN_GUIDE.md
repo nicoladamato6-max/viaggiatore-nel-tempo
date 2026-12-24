@@ -148,6 +148,9 @@ Configurare separatamente per **Production** e **Preview**.
 | `RL_SUMMARIZE` | Variabile | Soglia rate limit `/api/summarize` (req/min per IP) | Default: `10`. Alzare se si aumenta il tier AI |
 | `RL_ENTITY_MEDIA` | Variabile | Soglia rate limit `/api/entity-media` (req/min per IP) | Default: `30` |
 | `RL_EVENTS` | Variabile | Soglia rate limit `/api/events` (req/min per IP) | Default: `60` |
+| `AI_CHAT_MONTHLY_LIMIT` | Variabile | Quota mensile di domande chat **per utente** (C6) | Default: `0` = nessun limite, solo misurazione. Mettere es. `5` per il piano free al lancio commerciale. Gli admin non sono mai bloccati |
+| `SUPABASE_URL` | Variabile | URL del progetto Supabase dell'ambiente, letto dalle Functions per il metering (C6) | Stesso valore di `VITE_SUPABASE_URL`. Se manca si usa `VITE_SUPABASE_URL` come ripiego |
+| `SUPABASE_ANON_KEY` | Variabile | Anon key Supabase dell'ambiente, per il metering (C6) | Stesso valore di `VITE_SUPABASE_ANON_KEY`. Chiave pubblica, non e' un segreto. Ripiego: `VITE_SUPABASE_ANON_KEY` |
 
 #### Binding KV (non e' una variabile stringa)
 
@@ -257,6 +260,29 @@ Node version:   20
 **RLS policies:**
 - INSERT: `auth.uid() = user_id` (utenti autenticati loggano solo le proprie ricerche)
 - SELECT: solo admin (`profiles.role = 'admin'` via join)
+
+#### Tabella `ai_usage` (C6 — metering consumo AI)
+
+| Colonna | Tipo | Vincoli | Descrizione |
+|---------|------|---------|-------------|
+| `user_id` | uuid | PK (con `year_month`), FK -> `profiles.id` ON DELETE CASCADE | Utente |
+| `year_month` | text | PK | Mese UTC, formato `YYYY-MM` |
+| `chat_count` | integer | DEFAULT 0 | Domande scritte dall'utente (soggette a quota) |
+| `analysis_count` | integer | DEFAULT 0 | Analisi automatiche all'apertura del pannello (solo misurate) |
+| `summarize_count` | integer | DEFAULT 0 | Riservato al briefing Macchina del Tempo (non ancora misurato) |
+| `updated_at` | timestamptz | DEFAULT now() | Ultimo aggiornamento |
+
+**RLS policies:** SELECT solo del proprio consumo (`user_id = auth.uid()`) e per gli admin di tutto. Nessuna policy di scrittura: i contatori si modificano **solo** con la funzione `consume_ai_quota(p_kind, p_limit)` (security definer, atomica, serializza le richieste dello stesso utente). `/api/entity-chat` la chiama con il token dell'utente, passato nell'header `X-Supabase-Token`: e' Supabase a verificare il token. Il cancellamento dell'account elimina anche i contatori.
+
+**Migrazione:** `supabase/migrations/003_ai_usage.sql`, idempotente (rieseguibile: ricrea la funzione `consume_ai_quota` con `drop function if exists`; i dati di `ai_usage` non vengono toccati). Va eseguita nel SQL Editor di **ogni** progetto Supabase (staging e produzione) *prima* di impostare `AI_CHAT_MONTHLY_LIMIT` > 0. Senza la migrazione il metering e' semplicemente inattivo (fail-open, log `[ai-usage] errore metering`).
+
+**Consultare il consumo (SQL Editor):**
+```sql
+select p.email, u.year_month, u.chat_count, u.analysis_count
+from ai_usage u join profiles p on p.id = u.user_id
+where u.year_month = to_char(now() at time zone 'utc', 'YYYY-MM')
+order by u.chat_count desc limit 50;
+```
 
 ### 3.3 Auth
 
@@ -508,6 +534,8 @@ AI_MODEL env var:
 
 **Formato risposta chat (F1):** le domande di approfondimento chiedono a Groq la modalita' JSON (`response_format: json_object`). Se il modello risponde comunque in prosa, `/api/entity-chat` restituisce il testo come risposta (senza suggerimenti) e scrive nei log `[entity-chat] risposta non-JSON dal modello`, invece del vecchio `502 AI returned invalid JSON`. Il 502 resta solo per risposta vuota o chiamata AI fallita. Se Groq rifiuta la richiesta in modalita' JSON con un 400 (JSON generato non valido), la funzione ritenta subito senza JSON mode e scrive `[entity-chat] Groq 400 in JSON mode — retry senza JSON mode` nei log.
 
+**Quota mensile per utente (C6):** ogni chiamata a `/api/entity-chat` viene misurata per utente (vedi `ai_usage`, §3.2). Con `AI_CHAT_MONTHLY_LIMIT` = 0 (default) si misura soltanto. Con un valore > 0: le domande scritte dall'utente sono limitate al mese (admin esclusi) e l'API risponde **429** `{error:"quota_exceeded", used, limit, resetAt}` a quota esaurita, oppure **401** `{error:"auth_required"}` se manca un token valido; l'analisi automatica non e' mai bloccata. Il pannello AI mostra il contatore "X/N chat usate questo mese" (gia' dopo l'analisi automatica, perche' la funzione `consume_ai_quota` restituisce anche `chat_used`) e disattiva l'input a quota esaurita. **Gli admin sono esenti**: il server non li blocca mai (la funzione restituisce `exempt`) e il pannello non mostra loro ne' contatore ne' blocco; il loro consumo viene comunque registrato in `ai_usage`. Per provare la quota serve quindi un utente con `role = 'user'` (nota: ogni deploy di staging reimposta a admin l'utente di test `STAGING_TEST_EMAIL`). Non confondere con i 429 `rate_limit_exceeded` (per IP) e `ai_busy` (Groq saturo), che sono attese brevi. Il metering e' fail-open: errori di Supabase, variabili assenti o migrazione mancante non bloccano la chat.
+
 **Groq saturo (F2):** il piano gratuito di Groq ha un limite di token al minuto per l'intera organizzazione (osservato: 8.000 TPM su `openai/gpt-oss-120b`, circa 4 chat al minuto in totale). Quando Groq risponde 429 e il fallback Workers AI non e' disponibile o fallisce, `/api/entity-chat` risponde **429** con `{error:"ai_busy", retryAfter}` (secondi presi dall'header `Retry-After` o dal testo "try again in Xs" di Groq, limite massimo 120) e il pannello AI mostra "L'assistente e' molto richiesto" con il conto alla rovescia. Nei log: `[entity-chat] Groq saturo — retryAfter Ns`. Frequenza alta = serve il piano Groq a pagamento (C7). Non confondere con `rate_limit_exceeded`, che e' il limite per IP. Una frequenza alta di quel log indica un cambio di comportamento del modello: valutare `AI_MODEL` o il prompt.
 
 ---
@@ -710,6 +738,8 @@ curl -s "https://viaggiatore-nel-tempo.pages.dev/api/entity-media?title=Colosseo
 | Chat AI usa CF AI invece di Groq | `GROQ_API_KEY` non impostata, CF AI binding attivo | Imposta `GROQ_API_KEY` in CF Pages dashboard |
 | Nessun media in InfoPanel | Tutte le API falliscono o `YOUTUBE_API_KEY` mancante | Controlla CF Functions logs in Cloudflare dashboard |
 | Errore 503 su /api/events | KV binding `VIAGGIATORE_KV` non configurato | Aggiungi binding KV in CF Pages -> Functions settings |
+| Il contatore `ai_usage` non cresce / log `[ai-usage] errore metering` | Migrazione 003 non eseguita su quel progetto Supabase, oppure `SUPABASE_URL`/`SUPABASE_ANON_KEY` mancanti nell'ambiente | Eseguire `003_ai_usage.sql` nel SQL Editor; verificare le variabili in CF Pages |
+| Tutti gli utenti ricevono 401 `auth_required` dalla chat | `AI_CHAT_MONTHLY_LIMIT` > 0 ma il token non arriva o e' scaduto | Verificare che il client invii `X-Supabase-Token`; come misura urgente rimettere `AI_CHAT_MONTHLY_LIMIT` a 0 e ridistribuire |
 | Il rate limit non scatta mai (nessun 429) | Binding `RATE_LIMITER` mancante o Worker non pubblicato | Log: cercare `RATE_LIMITER non configurato`; verificare step *Deploy rate-limiter Worker* e il binding (§2.2) |
 | Step *Deploy rate-limiter Worker* fallisce con errore di autorizzazione | Il token API non ha *Workers Scripts: Edit* | Dashboard -> My Profile -> API Tokens -> aggiungere il permesso; aggiornare il secret `CLOUDFLARE_API_TOKEN` |
 | Staging: il refresh Wikidata dall'admin richiede di nuovo Basic Auth | Su staging l'header `Authorization: Bearer` dell'admin sostituisce le credenziali Basic e il middleware risponde 401 | Limite noto di staging, non presente in produzione |
@@ -816,3 +846,6 @@ _v1.2: Rate limiting C1c — contatore spostato da KV a Durable Object atomico (
 _v1.3: Chat AI F1 — modalita' JSON Groq + fallback in prosa al posto del 502 (§AI backend)_
 _v1.4: Chat AI F1b — retry senza JSON mode su Groq 400_
 _v1.5: Chat AI F2 — 429 ai_busy con conto alla rovescia quando Groq e' saturo_
+_v1.6: C6 metering consumo AI per utente — tabella `ai_usage` (§3.2), variabili `AI_CHAT_MONTHLY_LIMIT`/`SUPABASE_URL`/`SUPABASE_ANON_KEY` (§2.2), quota nel pannello AI_
+_v1.7: C6 — contatore chat visibile anche dopo l'analisi automatica (`chat_used` nella funzione SQL)_
+_v1.8: C6 — admin esenti dalla quota e senza badge (`exempt` nella funzione SQL)_

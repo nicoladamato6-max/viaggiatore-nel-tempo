@@ -1,11 +1,28 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { type HistoricalEvent, type Locale, CATEGORY_COLORS, CATEGORY_LABELS } from '../types';
+import { supabase } from '../lib/supabase';
 import './AIPanel.css';
 
 class RateLimitError extends Error {
   retryAfter: number;
   busy: boolean;   // true = servizio AI saturo (non è colpa dell'utente)
   constructor(retryAfter: number, busy = false) { super('rate_limit'); this.retryAfter = retryAfter; this.busy = busy; }
+}
+
+interface Usage { used: number; limit: number }
+
+/** Quota mensile di chat esaurita (C6): non e' un'attesa breve, quindi niente conto alla rovescia. */
+class QuotaError extends Error {
+  used: number; limit: number; resetAt: string;
+  constructor(used: number, limit: number, resetAt: string) { super('quota_exceeded'); this.used = used; this.limit = limit; this.resetAt = resetAt; }
+}
+
+function quotaText(err: QuotaError, locale: string): string {
+  const d = new Date(err.resetAt);
+  const when = Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString(locale === 'it' ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long' });
+  return locale === 'it'
+    ? `🔒 Hai raggiunto il limite mensile di ${err.limit} chat.${when ? ` Si rinnova il ${when}.` : ''}`
+    : `🔒 You have reached the monthly limit of ${err.limit} chats.${when ? ` It renews on ${when}.` : ''}`;
 }
 
 function rateLimitText(err: RateLimitError, locale: string): string {
@@ -52,10 +69,15 @@ async function askEntity(
   question: string,
   history: Msg[],
   locale: Locale,
-): Promise<string> {
+): Promise<{ answer: string; usage?: Usage }> {
+  // C6: identita' dell'utente per il metering. Header dedicato (NON Authorization: su staging
+  // un Bearer sostituirebbe le credenziali Basic del browser e il middleware risponderebbe 401).
+  const { data: { session } } = await supabase.auth.getSession().catch(() => ({ data: { session: null } }));
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (session?.access_token) headers['X-Supabase-Token'] = session.access_token;
   const res = await fetch('/api/entity-chat', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify({
       entity: { title: event.title, description: event.description, year: event.year, category: event.category },
       question,
@@ -66,11 +88,14 @@ async function askEntity(
   if (!res.ok) {
     const errBody = await res.json().catch(() => ({})) as Record<string, unknown>;
     console.error('[entity-chat] API error', res.status, errBody);
+    if (res.status === 429 && errBody.error === 'quota_exceeded') {
+      throw new QuotaError(Number(errBody.used ?? 0), Number(errBody.limit ?? 0), String(errBody.resetAt ?? ''));
+    }
     if (res.status === 429) throw new RateLimitError(Number(errBody.retryAfter ?? 60), errBody.error === 'ai_busy');
     throw new Error(`HTTP ${res.status}: ${errBody.error ?? 'unknown'}`);
   }
-  const json = await res.json() as { ok: boolean; data: { answer: string } };
-  return json.data.answer;
+  const json = await res.json() as { ok: boolean; data: { answer: string }; usage?: Usage };
+  return { answer: json.data.answer, usage: json.usage };
 }
 
 function decodeHtmlEntities(text: string): string {
@@ -96,6 +121,8 @@ export function AIPanel({ event, locale, onClose, events = [], onSelectEvent, fu
   const [messages, setMessages] = useState<Msg[]>([]);
   const [busy, setBusy] = useState(false);
   const [rateLimitSecs, setRateLimitSecs] = useState(0);
+  const [usage, setUsage] = useState<Usage | null>(null);   // solo se esiste una quota mensile (limit > 0)
+  const quotaReached = !!usage && usage.limit > 0 && usage.used >= usage.limit;
   const rateLimitUntilRef = useRef<number | null>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -161,7 +188,10 @@ export function AIPanel({ event, locale, onClose, events = [], onSelectEvent, fu
     setBusy(true);
 
     askEntity(event, prompt, [], locale)
-      .then(reply => setMessages([{ role: 'ai', text: reply }]))
+      .then(({ answer, usage: u }) => {
+        if (u && u.limit > 0) setUsage(u);
+        setMessages([{ role: 'ai', text: answer }]);
+      })
       .catch((err) => {
         if (err instanceof RateLimitError) {
           rateLimitUntilRef.current = Date.now() + err.retryAfter * 1000;
@@ -279,9 +309,14 @@ export function AIPanel({ event, locale, onClose, events = [], onSelectEvent, fu
     setMessages(next);
     setBusy(true);
     try {
-      const reply = event
-        ? await askEntity(event, question, next, locale)
-        : (locale === 'it' ? 'Seleziona prima un\'entità sulla mappa.' : 'Please select an entity on the map first.');
+      let reply: string;
+      if (event) {
+        const r = await askEntity(event, question, next, locale);
+        if (r.usage && r.usage.limit > 0) setUsage(r.usage);
+        reply = r.answer;
+      } else {
+        reply = locale === 'it' ? 'Seleziona prima un\'entità sulla mappa.' : 'Please select an entity on the map first.';
+      }
       userSentRef.current = true;
       setMessages(prev => [...prev, { role: 'ai', text: reply }]);
     } catch (err) {
@@ -290,6 +325,9 @@ export function AIPanel({ event, locale, onClose, events = [], onSelectEvent, fu
         rateLimitUntilRef.current = Date.now() + err.retryAfter * 1000;
         setRateLimitSecs(err.retryAfter);
         setMessages(prev => [...prev, { role: 'ai', text: rateLimitText(err, locale) }]);
+      } else if (err instanceof QuotaError) {
+        setUsage({ used: err.used, limit: err.limit });
+        setMessages(prev => [...prev, { role: 'ai', text: quotaText(err, locale) }]);
       } else {
         setMessages(prev => [...prev, {
           role: 'ai',
@@ -382,6 +420,13 @@ export function AIPanel({ event, locale, onClose, events = [], onSelectEvent, fu
           {locale === 'it' ? `⏱ Riprova tra ${rateLimitSecs}s` : `⏱ Retry in ${rateLimitSecs}s`}
         </div>
       )}
+      {usage && usage.limit > 0 && (
+        <div className={`aip__usage${quotaReached ? ' aip__usage--full' : ''}`}>
+          {locale === 'it'
+            ? `📊 ${Math.min(usage.used, usage.limit)}/${usage.limit} chat usate questo mese`
+            : `📊 ${Math.min(usage.used, usage.limit)}/${usage.limit} chats used this month`}
+        </div>
+      )}
       <div className="aip__inp-row">
         <div className="aip__inp-wrap">
           <input
@@ -393,13 +438,13 @@ export function AIPanel({ event, locale, onClose, events = [], onSelectEvent, fu
             placeholder={locale === 'it' ? 'Chiedimi qualcosa…' : 'Ask me something…'}
             autoComplete="off"
             spellCheck={false}
-            disabled={busy || rateLimitSecs > 0}
+            disabled={busy || rateLimitSecs > 0 || quotaReached}
           />
         </div>
         <button
           className="aip__send"
           onClick={send}
-          disabled={busy || !input.trim() || rateLimitSecs > 0}
+          disabled={busy || !input.trim() || rateLimitSecs > 0 || quotaReached}
           aria-label="Invia"
         >▷</button>
       </div>
