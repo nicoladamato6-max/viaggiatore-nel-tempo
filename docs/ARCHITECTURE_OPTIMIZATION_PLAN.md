@@ -658,7 +658,7 @@ Sprint 3 — Medi (roadmap 3–6 mesi)
 
 | Voce | Stato | Prossimo passo |
 |------|-------|----------------|
-| C6 — metering AI per utente | Codice su branch `feature/c6-ai-metering`: migrazione `supabase/migrations/003_ai_usage.sql`, helper `meterAiUsage` (22 test con Supabase simulato ok), integrazione in entity-chat, pannello AI con token + contatore + stato quota, Admin Guide v1.6. **Default: solo misurazione** (`AI_CHAT_MONTHLY_LIMIT`=0), nessun utente viene limitato | **Azioni di Nicola:** (1) eseguire 003_ai_usage.sql nel SQL Editor del Supabase di STAGING; (2) verificare che `SUPABASE_URL`/`SUPABASE_ANON_KEY` (o i `VITE_*`) siano variabili del progetto CF Pages di staging; poi test su staging; (3) prima della promozione eseguire la stessa migrazione sul Supabase di PRODUZIONE. Attivare il limite (es. 5) solo al lancio commerciale |
+| C6 — metering AI per utente | **24/12 sera:** su staging misurazione, badge dopo l'analisi e blocco nel pannello VERIFICATI; il blocco lato server non si e' potuto vedere perche' l'utente di test e' admin (esente per progetto, chat_count arrivato a 13). Corretto: admin senza badge (`exempt`). Resta da provare il blocco server con un utente `role=user`. Codice su branch `feature/c6-ai-metering`: migrazione `supabase/migrations/003_ai_usage.sql`, helper `meterAiUsage` (22 test con Supabase simulato ok), integrazione in entity-chat, pannello AI con token + contatore + stato quota, Admin Guide v1.6. **Default: solo misurazione** (`AI_CHAT_MONTHLY_LIMIT`=0), nessun utente viene limitato | **Azioni di Nicola:** (1) eseguire 003_ai_usage.sql nel SQL Editor del Supabase di STAGING; (2) verificare che `SUPABASE_URL`/`SUPABASE_ANON_KEY` (o i `VITE_*`) siano variabili del progetto CF Pages di staging; poi test su staging; (3) prima della promozione eseguire la stessa migrazione sul Supabase di PRODUZIONE. Attivare il limite (es. 5) solo al lancio commerciale |
 
 ### Da fare, in ordine (decisi con Nicola)
 
@@ -678,6 +678,7 @@ Sprint 3 — Medi (roadmap 3–6 mesi)
 | P6 | Retry lato server con Groq saturo | Opzionale: se Groq indica attesa <=3s, attendere e ritentare una volta in modo invisibile all'utente |
 | P7 | Quota Durable Object | Piano Free: 100.000 richieste/giorno, 1 per chiamata API protetta. Monitorare prima del lancio; oltre serve Workers Paid (5 USD/mese) |
 | P10 | C6: metering di summarize | La colonna `summarize_count` esiste ma `/api/summarize` non e' ancora misurato (il client non lo chiama dal codice cercato). Da fare quando si decide la quota del briefing |
+| P11 | Staging: variabile di test `AI_CHAT_MONTHLY_LIMIT` | Durante il test C6 e' impostata su CF staging (valore 12). **Va eliminata a fine test** e poi ridistribuito staging; ricordare che le variabili Pages valgono solo dal deploy successivo |
 | P9 | Chat: messaggio di attesa statico | Il testo in chat "Riprova tra N secondi" resta fisso; solo il banner sopra l'input fa il conto alla rovescia (segnalato da Nicola il 23/12). Possibile fix: togliere il numero dal messaggio in chat oppure aggiornarlo, valido per entrambi i 429 (per IP e ai_busy) |
 | P8 | File locale non versionato | `docs/epoch-briefings-reference.html` risulta modificato in locale da prima: non va mai incluso nei commit senza che Nicola lo chieda |
 
