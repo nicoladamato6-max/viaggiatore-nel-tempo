@@ -23,13 +23,21 @@ export interface BucketState {
 }
 
 export const DEFAULT_CAP = 8000;
-export const DEFAULT_AVG: Record<Kind, number> = { chat: 1700, analysis: 2200 };
+// Token realmente usati da una chiamata (osservati su staging: ~1150-1200). Groq pero' per AMMETTERE la
+// richiesta ne vuole di piu' (nei suoi errori 'Requested' era 1500-2100) e poi addebita solo quelli usati:
+// si prenota media * ADMISSION_FACTOR e a risposta ricevuta si rimborsa la differenza.
+export const DEFAULT_AVG: Record<Kind, number> = { chat: 1200, analysis: 1300 };
+export const ADMISSION_FACTOR = 1.5;
 
 export function newState(now: number, cap = DEFAULT_CAP): BucketState {
   return { level: cap, ts: now, cap, avg: { ...DEFAULT_AVG } };
 }
 
 const ratePerMs = (s: BucketState) => s.cap / 60000;
+
+/** Token da avere disponibili per far partire una chiamata di questo tipo. */
+export const admission = (s: BucketState, kind: Kind): number =>
+  Math.min(s.cap, Math.max(1, Math.round(s.avg[kind] * ADMISSION_FACTOR)));
 
 export function refill(s: BucketState, now: number): void {
   if (now > s.ts) s.level = Math.min(s.cap, s.level + (now - s.ts) * ratePerMs(s));
@@ -43,7 +51,7 @@ export type Acquire =
 /** Prenota i token stimati per una chiamata. delayMs > 0 = va tenuta in coda per quel tempo. */
 export function acquire(s: BucketState, now: number, kind: Kind, maxWaitMs: number): Acquire {
   refill(s, now);
-  const need = Math.min(s.cap, Math.max(1, Math.round(s.avg[kind])));
+  const need = admission(s, kind);
   if (s.level >= need) {
     s.level -= need;
     return { ok: true, delayMs: 0, reserved: need };
@@ -88,5 +96,5 @@ export function settle(s: BucketState, now: number, p: Settle): void {
 /** Groq ha risposto 429 e ha detto "riprova tra retryAfterMs": allinea il secchio alla realta'. */
 export function limited(s: BucketState, now: number, kind: Kind, retryAfterMs: number): void {
   refill(s, now);
-  s.level = Math.min(s.level, s.avg[kind] - retryAfterMs * ratePerMs(s));
+  s.level = Math.min(s.level, admission(s, kind) - retryAfterMs * ratePerMs(s));
 }
