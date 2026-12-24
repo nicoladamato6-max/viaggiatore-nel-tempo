@@ -1,15 +1,18 @@
 // POST /api/entity-chat — conversational AI about a selected historical entity
 // Follows the same AI-backend pattern as /api/summarize
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { checkRateLimit, meterAiUsage, nextQuotaReset, type AiUsage } from './_shared';
+import {
+  checkRateLimit, meterAiUsage, nextQuotaReset, type AiUsage,
+  groqBudgetAcquire, groqBudgetSettle, groqBudgetLimited, type GroqBudgetEnv,
+} from './_shared';
 
-interface ChatEnv {
+interface ChatEnv extends GroqBudgetEnv {
+  ENVIRONMENT?: string;
   AI?: { run: (model: string, opts: object) => Promise<{ response?: string; generated_text?: string }> };
   ANTHROPIC_API_KEY?: string;
   GROQ_API_KEY?: string;
   AI_MODEL?: string;
   VIAGGIATORE_KV?: any;
-  RATE_LIMITER?: import("./_shared").RateLimiterNamespace;
   RL_ENTITY_CHAT?: string;  // Rate limit soglia (default: 20 req/min)
   AI_CHAT_MONTHLY_LIMIT?: string;  // Quota mensile di chat per utente (default 0 = nessun limite, solo misurazione)
   SUPABASE_URL?: string;
@@ -175,6 +178,9 @@ async function callCloudflareAI(
 }
 
 // Groq — OpenAI-compatible, free tier, molto affidabile
+/** Dati utili al budget globale, letti dalla risposta di Groq (token usati e header x-ratelimit-*). */
+interface GroqMeta { totalTokens?: number; limitTokens?: number; remainingTokens?: number }
+
 /** Groq ha rifiutato per limite di token/richieste (429): porta con sé i secondi di attesa suggeriti. */
 class GroqBusyError extends Error {
   retryAfter: number;
@@ -194,6 +200,7 @@ function groqRetrySeconds(header: string | null, body: string): number {
 async function callGroq(
   env: ChatEnv, systemPrompt: string, messages: ChatMessage[], question: string,
   jsonMode = false,
+  onMeta?: (m: GroqMeta) => void,
 ): Promise<string> {
   if (!env.GROQ_API_KEY) throw new Error('GROQ_API_KEY not set');
   const apiKey = env.GROQ_API_KEY.trim(); // rimuove eventuali \n dalla UI Cloudflare
@@ -230,7 +237,9 @@ async function callGroq(
     if (res.status === 429) throw new GroqBusyError(groqRetrySeconds(res.headers.get('retry-after'), detail), detail.slice(0, 300));
     throw new Error(`Groq ${res.status}: ${detail}`);
   }
-  const data = await res.json() as { choices: Array<{ message: { content: string } }> };
+  const data = await res.json() as { choices: Array<{ message: { content: string } }>; usage?: { total_tokens?: number } };
+  const num = (h: string) => { const v = parseInt(res.headers.get(h) ?? '', 10); return Number.isFinite(v) ? v : undefined; };
+  onMeta?.({ totalTokens: data.usage?.total_tokens, limitTokens: num('x-ratelimit-limit-tokens'), remainingTokens: num('x-ratelimit-remaining-tokens') });
   return data.choices[0].message.content;
 }
 
@@ -263,7 +272,7 @@ async function callClaudeHaiku(
 
 export const onRequestOptions = async (): Promise<Response> => cors();
 
-export const onRequestPost = async (context: { request: Request; env: ChatEnv }): Promise<Response> => {
+export const onRequestPost = async (context: { request: Request; env: ChatEnv; waitUntil?: (p: Promise<unknown>) => void }): Promise<Response> => {
   const rl = await checkRateLimit(context.request, 'entity-chat', context.env, parseInt(context.env.RL_ENTITY_CHAT ?? '20'), 60);
   if (rl) return rl;
 
@@ -302,15 +311,35 @@ export const onRequestPost = async (context: { request: Request; env: ChatEnv })
 
   let raw: string;
   let usedModel = model;
+  const dbg: Record<string, unknown> = {};   // solo staging: diagnostica del budget Groq nella risposta
+  const isStaging = context.env.ENVIRONMENT === 'staging';
   try {
     if (model === 'claude-haiku') {
       raw = await callClaudeHaiku(context.env, systemPrompt, history, question);
     } else if (model === 'cloudflare-ai') {
       raw = await callCloudflareAI(context.env, systemPrompt, history, question);
     } else {
+      const bkind = isAnalysis ? 'analysis' : 'chat';
+      const ticket = await groqBudgetAcquire(context.env, bkind);   // G1: null = budget non disponibile, si procede
+      dbg.budget = ticket ? { ok: ticket.ok, delayMs: ticket.ok ? ticket.delayMs : undefined, retryAfterMs: ticket.ok ? undefined : ticket.retryAfterMs, level: ticket.level, cap: ticket.cap } : null;
+      const later = (p: Promise<unknown>) => (context.waitUntil ? context.waitUntil(p) : void p.catch(() => {}));
       try {
-        raw = await callGroq(context.env, systemPrompt, history, question, !isAnalysis);
+        if (ticket && !ticket.ok) {
+          // Previsione: Groq non avra' token a sufficienza entro l'attesa massima. Niente chiamata destinata a fallire:
+          // si passa al fallback (se c'e') oppure si risponde 429 con l'attesa esatta.
+          throw new GroqBusyError(Math.max(1, Math.ceil(ticket.retryAfterMs / 1000)), 'budget Groq esaurito (previsione)');
+        }
+        if (ticket && ticket.delayMs > 0) await new Promise(r => setTimeout(r, ticket.delayMs));
+        let meta: GroqMeta = {};
+        raw = await callGroq(context.env, systemPrompt, history, question, !isAnalysis, m => { meta = m; });
+        dbg.groq = meta;
+        if (ticket?.ok) later(groqBudgetSettle(context.env, { kind: bkind, reserved: ticket.reserved, actual: meta.totalTokens ?? ticket.reserved, limit: meta.limitTokens, remaining: meta.remainingTokens }));
       } catch (groqErr) {
+        if (ticket?.ok) {
+          // La prenotazione va sempre chiusa: rimborso, e se Groq ha detto 429 si allinea il contatore alla sua attesa.
+          later(groqBudgetSettle(context.env, { kind: bkind, reserved: ticket.reserved }));
+          if (groqErr instanceof GroqBusyError) later(groqBudgetLimited(context.env, bkind, groqErr.retryAfter * 1000));
+        }
         if (!context.env.AI) throw groqErr;
         try {
           raw = await callCloudflareAI(context.env, systemPrompt, history, question);
@@ -328,6 +357,7 @@ export const onRequestPost = async (context: { request: Request; env: ChatEnv })
       console.warn(`[entity-chat] Groq saturo — retryAfter ${err.retryAfter}s`);
       return new Response(JSON.stringify({
         error: 'ai_busy', message: 'Assistente molto richiesto, riprova tra poco.', retryAfter: err.retryAfter, endpoint: 'entity-chat',
+        ...(isStaging ? { _groq: dbg } : {}),
       }), { status: 429, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Retry-After': String(err.retryAfter) } });
     }
     return jsonRes({ error: `AI call failed: ${err instanceof Error ? err.message : String(err)}` }, 502);
@@ -335,19 +365,19 @@ export const onRequestPost = async (context: { request: Request; env: ChatEnv })
 
   // Plain-text path: return prose directly without JSON parsing
   if (isAnalysis) {
-    return jsonRes({ ok: true, model: usedModel, data: { answer: raw.trim(), suggestions: [] }, usage });
+    return jsonRes({ ok: true, model: usedModel, data: { answer: raw.trim(), suggestions: [] }, usage, ...(isStaging ? { _groq: dbg } : {}) });
   }
 
   try {
     const parsed = extractChatJSON(raw);
-    return jsonRes({ ok: true, model: usedModel, data: parsed, usage });
+    return jsonRes({ ok: true, model: usedModel, data: parsed, usage, ...(isStaging ? { _groq: dbg } : {}) });
   } catch {
     // F1: il modello ha risposto in prosa invece che in JSON. Il testo è comunque una risposta
     // valida: lo restituiamo così com'è (senza suggerimenti) invece di far fallire la chat con un 502.
     const text = raw.trim();
     if (text) {
       console.warn(`[entity-chat] risposta non-JSON dal modello (${usedModel}) — fallback prosa, ${text.length} caratteri`);
-      return jsonRes({ ok: true, model: usedModel, data: { answer: text, suggestions: [] }, usage });
+      return jsonRes({ ok: true, model: usedModel, data: { answer: text, suggestions: [] }, usage, ...(isStaging ? { _groq: dbg } : {}) });
     }
     return jsonRes({ error: 'AI returned empty response', model: usedModel }, 502);
   }

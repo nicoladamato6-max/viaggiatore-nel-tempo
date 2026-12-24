@@ -642,7 +642,7 @@ Sprint 3 — Medi (roadmap 3–6 mesi)
 
 ## Registro avanzamento e azioni in sospeso
 
-> **Regola:** ogni azione lasciata in sospeso va scritta qui (e in memoria: `project_pending_backlog.md`) nel momento in cui nasce, non a fine sessione. Aggiornare lo stato a ogni passo. Ultimo aggiornamento: 24/12/2026 (C6 collaudato su staging, attesa migrazione produzione).
+> **Regola:** ogni azione lasciata in sospeso va scritta qui (e in memoria: `project_pending_backlog.md`) nel momento in cui nasce, non a fine sessione. Aggiornare lo stato a ogni passo. Ultimo aggiornamento: 24/12/2026 (C6 in produzione con limite 100/mese, G1 in corso).
 
 ### Completato e in produzione
 
@@ -658,13 +658,14 @@ Sprint 3 — Medi (roadmap 3–6 mesi)
 
 | Voce | Stato | Prossimo passo |
 |------|-------|----------------|
-| C6 in produzione: attivare limite di protezione | C6 promosso il 24/12/2026 con `AI_CHAT_MONTHLY_LIMIT` non impostato (solo misurazione). Nicola ha deciso (24/12) di impostare un limite GENEROSO di protezione: **100 chat/mese per utente** | **Azione di Nicola:** aggiungere `AI_CHAT_MONTHLY_LIMIT` = `100` (Text, ambiente Production) nel progetto CF Pages `viaggiatore-nel-tempo`; poi io rilancio `gh workflow run deploy.yml --ref main` e verifico (senza token la chat deve dare 401 auth_required). Nota: 100/mese NON protegge i limiti di Groq (per minuto/giorno): vedi G1 |
+| C6 in produzione con limite di protezione | **Completato 24/12/2026:** `AI_CHAT_MONTHLY_LIMIT`=100 attivo in produzione (verificato: chat senza token -> 401, analisi libera). Resta da verificare da parte di Nicola una chat con login in produzione | Nicola conferma una domanda con login in produzione |
+| G1 — budget globale dei token Groq | Codice su branch `feature/g1-groq-budget`: secchio di token (modello verificato sul messaggio reale di Groq: 6748+2118-8000 su 133 tok/s = 6.495 s), 21 test numerici ok, rotte `/budget/*` nel DO esistente (nessun nuovo binding), integrazione in entity-chat con coda <=4 s, fallback immediato o 429 con attesa esatta, fail-open, interruttore `GROQ_BUDGET=0`. Admin Guide v1.9 | Deploy su staging, verificare gli header `x-ratelimit-*` di Groq (campo `_groq` solo staging), raffica di prova, poi approvazione e promozione |
 
 ### Da fare, in ordine (decisi con Nicola)
 
 1. ~~**DEP — aggiornamento dipendenze vulnerabili**~~ (completato 24/12/2026) (incremento separato, NON mescolare con altre feature). `npm audit` del 23/12/2026: 5 vulnerabilita' (2 critiche, 3 alte), tutte con fix disponibile: `vite` 8.3.0–8.3.6 (critica, RCE del dev server esposto in rete), `cross-spawn` 7.0.0–7.1.0 (critica, injection su Windows, indiretta), `react-router` + `react-router-dom` <7.18.5 (alta, DoS SSR e prototype pollution), `dompurify` <=3.4.18 (alta, indiretta). Rischio runtime stimato basso (sito statico su CF Pages, app SPA), ma da verificare in dettaglio. Procedura: branch dedicato, `npm audit fix` o upgrade mirato, `npm run build`, test su staging, poi produzione con approvazione.
 2. ~~**C6 — metering AI per utente.**~~ (in corso, vedi sopra; decisione di Nicola 24/12: tabella sul progetto Supabase attuale, da migrare con C3b).
-3. **G1 — Budget Groq consapevole dei limiti (proposto 24/12, in attesa di OK di Nicola).** Durable Object globale che legge gli header `x-ratelimit-*` restituiti da Groq (limite, token rimanenti, reset: si adatta da solo al piano) e prima di ogni chiamata decide: ok / usa subito il fallback Workers AI / 429 con attesa esatta / breve coda (<=8s). Non aumenta la capacita' (con il piano free ~4 chat al minuto per TUTTI), la rende prevedibile ed equa. Da verificare: gli header esistono davvero nelle risposte Groq di questo modello; eventuali limiti giornalieri (RPD/TPD) non ancora osservati. Costo: ~1 sessione, nessun costo (DO free: +1 richiesta DO per chat). Alternativa a costo zero e codice zero: abbassare `RL_ENTITY_CHAT` (oggi 20/min per IP, molto sopra la capacita' Groq) a 6-8, ma non da garanzie globali.
+3. **G1 — Budget Groq consapevole dei limiti (approvato da Nicola il 24/12, in corso: vedi sopra).** Durable Object globale che legge gli header `x-ratelimit-*` restituiti da Groq (limite, token rimanenti, reset: si adatta da solo al piano) e prima di ogni chiamata decide: ok / usa subito il fallback Workers AI / 429 con attesa esatta / breve coda (<=8s). Non aumenta la capacita' (con il piano free ~4 chat al minuto per TUTTI), la rende prevedibile ed equa. Da verificare: gli header esistono davvero nelle risposte Groq di questo modello; eventuali limiti giornalieri (RPD/TPD) non ancora osservati. Costo: ~1 sessione, nessun costo (DO free: +1 richiesta DO per chat). Alternativa a costo zero e codice zero: abbassare `RL_ENTITY_CHAT` (oggi 20/min per IP, molto sopra la capacita' Groq) a 6-8, ma non da garanzie globali.
 4. Prossimi incrementi del piano (vedi Sprint 2): A1 cache entity-media, A7+A8 attribution/licenze, A3b proxy MapTiler, A9 Sentry; C2/C4/C5/A5 dipendono dal progetto Supabase EU (C3b).
 
 ### Piccole voci in sospeso (da decidere o verificare)
@@ -680,6 +681,7 @@ Sprint 3 — Medi (roadmap 3–6 mesi)
 | P7 | Quota Durable Object | Piano Free: 100.000 richieste/giorno, 1 per chiamata API protetta. Monitorare prima del lancio; oltre serve Workers Paid (5 USD/mese) |
 | P10 | C6: metering di summarize | La colonna `summarize_count` esiste ma `/api/summarize` non e' ancora misurato (il client non lo chiama dal codice cercato). Da fare quando si decide la quota del briefing |
 | P12 | Admin: consumo non visibile | Gli admin sono esenti e non vedono nessun contatore; il consumo si legge solo con query SQL su `ai_usage` (vedi Admin Guide §3.2). Eventuale vista nel pannello Admin da valutare con M3 (ruoli) |
+| P13 | Metering: 401 da chiave API errata | Se `SUPABASE_ANON_KEY` fosse sbagliata, PostgREST risponde 401 ("Invalid API key") e `meterAiUsage` lo tratta come token utente non valido: con limite attivo bloccherebbe TUTTE le chat. Meglio distinguere dal codice di errore (PGRST301/303 = token utente; altro = configurazione, fail-open). Piccolo fix da fare |
 | P9 | Chat: messaggio di attesa statico | Il testo in chat "Riprova tra N secondi" resta fisso; solo il banner sopra l'input fa il conto alla rovescia (segnalato da Nicola il 23/12). Possibile fix: togliere il numero dal messaggio in chat oppure aggiornarlo, valido per entrambi i 429 (per IP e ai_busy) |
 | P8 | File locale non versionato | `docs/epoch-briefings-reference.html` risulta modificato in locale da prima: non va mai incluso nei commit senza che Nicola lo chieda |
 
