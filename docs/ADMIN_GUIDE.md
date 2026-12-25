@@ -647,7 +647,7 @@ gh workflow run promote-to-prod.yml --ref staging --field confirm=yes
 
 #### `supabase-keepalive.yml` - Rete di sicurezza Supabase
 
-**Trigger:** cron giornaliero (05:43 UTC) o `workflow_dispatch`. Legge una riga di `profiles` su entrambi i progetti Supabase con la sola chiave pubblica (segreti gia' presenti: `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` e le versioni `_STAGING`). Serve a evitare la **pausa dei progetti gratuiti dopo 7 giorni di inattivita'** anche se il monitor esterno non funzionasse. Run rosso = lettura fallita: controllare lo stato dei progetti su supabase.com (se in pausa: *Restore project*).
+**Trigger:** cron giornaliero (05:43 UTC) o `workflow_dispatch`. Legge una riga di `profiles` su entrambi i progetti Supabase con la sola chiave pubblica (segreti gia' presenti: `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` e le versioni `_STAGING`). Serve a evitare la **pausa dei progetti gratuiti dopo 7 giorni di inattivita'** anche se il monitor esterno non funzionasse. Run rosso = lettura fallita: controllare lo stato dei progetti su supabase.com (se in pausa: *Restore project*). Il controllo considera il progetto vivo con HTTP 200 oppure con 401 e codice `42501` (il database ha risposto ma il ruolo anonimo non ha il permesso di lettura: e' il caso di staging, vedi P17 del piano). Qualsiasi altra risposta (chiave sbagliata, host irraggiungibile, progetto in pausa) fa fallire il run.
 
 #### `ai-model-watch.yml` - Controllo modelli AI
 
