@@ -5,11 +5,11 @@ import {
   checkRateLimit, meterAiUsage, nextQuotaReset, type AiUsage,
   groqBudgetAcquire, groqBudgetSettle, groqBudgetLimited, type GroqBudgetEnv,
 } from './_shared';
+import { MODELS, runWorkersAI, candidateModels, blockModel, isModelGone, type ModelsEnv } from './_models';
 
-interface ChatEnv extends GroqBudgetEnv {
+// I nomi dei modelli stanno in _models.ts (registro unico con failover e quarantena).
+interface ChatEnv extends GroqBudgetEnv, ModelsEnv {
   ENVIRONMENT?: string;
-  AI?: { run: (model: string, opts: object) => Promise<any> };
-  AI_FALLBACK_MODEL?: string;   // Modello Workers AI preferito per il fallback (default: vedi CF_FALLBACK_MODELS)
   ANTHROPIC_API_KEY?: string;
   GROQ_API_KEY?: string;
   AI_MODEL?: string;
@@ -161,49 +161,18 @@ function extractChatJSON(raw: string): ChatResponse {
   throw new Error('No JSON or answer field found');
 }
 
-// Modelli Workers AI per il fallback, in ordine di preferenza. Verificati su staging il 25/12/2026 nel piano Free
-// (il vecchio deepseek-v4.1-flash-1017 NON e' disponibile nel piano Free; molti altri sono stati ritirati: 5028).
-// Se uno viene ritirato si passa automaticamente al successivo. AI_FALLBACK_MODEL ha la precedenza.
-const CF_FALLBACK_MODELS = [
-  '@cf/openai/gpt-oss-120b',                     // stesso modello di Groq: stesso comportamento sui prompt
-  '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
-  '@cf/mistralai/mistral-small-3.1-24b-instruct',
-];
-
-/** I modelli Workers AI rispondono in formati diversi: { response } oppure stile OpenAI { choices[0].message.content }. */
-function cfText(r: any): string {
-  if (typeof r?.response === 'string') return r.response;
-  if (typeof r?.generated_text === 'string') return r.generated_text;
-  const c = r?.choices?.[0]?.message?.content;
-  return typeof c === 'string' ? c : '';
-}
-
 async function callCloudflareAI(
   env: ChatEnv, systemPrompt: string, messages: ChatMessage[], question: string,
   onModel?: (m: string) => void,
 ): Promise<string> {
-  if (!env.AI) throw new Error('AI binding not configured');
   const cfMessages = [
     { role: 'system', content: systemPrompt },
     // Last 6 messages of history (3 turns) to stay within context
     ...messages.slice(-6).map(m => ({ role: m.role, content: m.content })),
     { role: 'user', content: question },
   ];
-  const models = [...new Set([env.AI_FALLBACK_MODEL?.trim(), ...CF_FALLBACK_MODELS].filter((m): m is string => !!m))];
-  let lastErr: unknown = new Error('nessun modello Workers AI configurato');
-  for (const m of models) {
-    try {
-      const result = await env.AI.run(m, { messages: cfMessages, max_tokens: 1500 });
-      const text = cfText(result).trim();
-      if (!text) throw new Error('risposta vuota');
-      onModel?.(m);
-      return text;
-    } catch (e) {
-      lastErr = e;
-      console.warn(`[entity-chat] Workers AI ${m} non utilizzabile: ${(e instanceof Error ? e.message : String(e)).slice(0, 160)}`);
-    }
-  }
-  throw lastErr;
+  // Candidati, quarantena e timeout: vedi runWorkersAI in _models.ts
+  return runWorkersAI(env, cfMessages, 1500, onModel);
 }
 
 // Groq — OpenAI-compatible, free tier, molto affidabile
@@ -226,8 +195,8 @@ function groqRetrySeconds(header: string | null, body: string): number {
   return Math.min(120, Math.max(1, Math.ceil(secs)));   // tetto 120s: il pannello disattiva l'input per questo tempo
 }
 
-async function callGroq(
-  env: ChatEnv, systemPrompt: string, messages: ChatMessage[], question: string,
+async function callGroqModel(
+  env: ChatEnv, model: string, systemPrompt: string, messages: ChatMessage[], question: string,
   jsonMode = false,
   onMeta?: (m: GroqMeta) => void,
 ): Promise<string> {
@@ -245,7 +214,7 @@ async function callGroq(
       'Authorization': `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model:      'openai/gpt-oss-120b',
+      model,
       max_tokens: 2000,
       messages:   groqMessages,
       // JSON mode: riduce i casi in cui il modello risponde in prosa invece che in JSON (F1).
@@ -272,6 +241,27 @@ async function callGroq(
   return data.choices[0].message.content;
 }
 
+/** Chat su Groq con failover tra i modelli del registro: se uno e' ritirato/inesistente va in quarantena e si prova il successivo. */
+async function callGroq(
+  env: ChatEnv, systemPrompt: string, messages: ChatMessage[], question: string,
+  jsonMode = false,
+  onMeta?: (m: GroqMeta) => void,
+): Promise<string> {
+  const candidates = await candidateModels(env, MODELS.groq, env.GROQ_MODEL);
+  let lastErr: unknown = new Error('nessun modello Groq configurato');
+  for (const model of candidates) {
+    try {
+      return await callGroqModel(env, model, systemPrompt, messages, question, jsonMode, onMeta);
+    } catch (e) {
+      if (e instanceof GroqBusyError) throw e;                  // saturazione: non e' colpa del modello
+      lastErr = e;
+      if (!isModelGone('groq', e)) throw e;                     // errore passeggero: non si cambia modello
+      await blockModel(env, model, e instanceof Error ? e.message : String(e));
+    }
+  }
+  throw lastErr;
+}
+
 async function callClaudeHaiku(
   env: ChatEnv, systemPrompt: string, messages: ChatMessage[], question: string
 ): Promise<string> {
@@ -288,7 +278,7 @@ async function callClaudeHaiku(
       'anthropic-version': '2023-06-01',
     },
     body: JSON.stringify({
-      model:      'claude-haiku-5-5',
+      model:      MODELS.anthropic[0],
       max_tokens: 600,
       system:     systemPrompt,
       messages:   cfMessages,

@@ -656,7 +656,10 @@ Sprint 3 — Medi (roadmap 3–6 mesi)
 
 ### In corso
 
-_Nessun incremento in corso. G1 (budget Groq) e P14 (fallback Workers AI) sono in produzione dal 25/12/2026. Prossimo proposto: G2 (registro modelli AI), in attesa di conferma di Nicola._
+| Voce | Stato | Prossimo passo |
+|------|-------|----------------|
+| G2 fase 1 — registro modelli AI, failover con quarantena, `/api/ai-health` | Codice su branch `feature/g2-model-registry`: `_models.ts` (registro unico), quarantena nel DO esistente (istanza `model-health`), classificazione errori (5028/5007/5035, Groq decommissioned/404), timeout fallback (P15), `summarize` sul registro (P16). 25 test ok. Admin Guide v1.11 | Deploy su staging; verificare con `/api/ai-health` i candidati Groq e Workers AI; approvazione e promozione |
+| G2 fase 2 — controllo giornaliero + segnalazioni | Non iniziata | GitHub Actions (cron) che chiama `/api/ai-health`, apre una Issue se un modello e' ritirato, propone una PR per nuovi modelli. Richiede `AI_HEALTH_SECRET` in Cloudflare produzione e in GitHub Secrets (azione di Nicola) |
 
 ### Da fare, in ordine (decisi con Nicola)
 
@@ -681,8 +684,8 @@ _Nessun incremento in corso. G1 (budget Groq) e P14 (fallback Workers AI) sono i
 | P12 | Admin: consumo non visibile | Gli admin sono esenti e non vedono nessun contatore; il consumo si legge solo con query SQL su `ai_usage` (vedi Admin Guide §3.2). Eventuale vista nel pannello Admin da valutare con M3 (ruoli) |
 | P13 | Metering: 401 da chiave API errata | Se `SUPABASE_ANON_KEY` fosse sbagliata, PostgREST risponde 401 ("Invalid API key") e `meterAiUsage` lo tratta come token utente non valido: con limite attivo bloccherebbe TUTTE le chat. Meglio distinguere dal codice di errore (PGRST301/303 = token utente; altro = configurazione, fail-open). Piccolo fix da fare |
 | P14 | Fallback Workers AI lento e con quota | Corretto il 25/12 (modelli validi nel Free). Resta lento (11-25 s per un'analisi) e limitato dalla quota giornaliera gratuita di Workers AI: e' un ripiego, non una capacita' aggiuntiva. La soluzione di fondo e' il piano Groq a pagamento (C7) |
-| P15 | Fallback Workers AI: limite di tempo | In produzione una risposta del fallback e' arrivata dopo 54 s (le altre 9 s). Aggiungere un timeout (es. 30 s) per passare al modello successivo o rispondere 429 invece di far attendere |
-| P16 | `/api/summarize` risponde 502 | Usa ancora `@cf/deepseek-ai/deepseek-v4.1-flash-1017` (non disponibile nel piano Free, errore 5035) con `AI_MODEL=groq` che cade nel ramo Workers AI. 502 verificato il 25/12 in produzione e staging. Nessun impatto utente: il client non lo chiama (nessun riferimento in src/). Da decidere: agganciarlo al registro G2 oppure rimuoverlo |
+| P15 | (risolto in G2 fase 1) Fallback Workers AI: limite di tempo | In produzione una risposta del fallback e' arrivata dopo 54 s (le altre 9 s). Aggiungere un timeout (es. 30 s) per passare al modello successivo o rispondere 429 invece di far attendere |
+| P16 | (risolto in G2 fase 1) `/api/summarize` risponde 502 | Usa ancora `@cf/deepseek-ai/deepseek-v4.1-flash-1017` (non disponibile nel piano Free, errore 5035) con `AI_MODEL=groq` che cade nel ramo Workers AI. 502 verificato il 25/12 in produzione e staging. Nessun impatto utente: il client non lo chiama (nessun riferimento in src/). Da decidere: agganciarlo al registro G2 oppure rimuoverlo |
 | P9 | Chat: messaggio di attesa statico | Il testo in chat "Riprova tra N secondi" resta fisso; solo il banner sopra l'input fa il conto alla rovescia (segnalato da Nicola il 23/12). Possibile fix: togliere il numero dal messaggio in chat oppure aggiornarlo, valido per entrambi i 429 (per IP e ai_busy) |
 | P8 | File locale non versionato | `docs/epoch-briefings-reference.html` risulta modificato in locale da prima: non va mai incluso nei commit senza che Nicola lo chieda |
 
