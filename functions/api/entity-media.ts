@@ -108,7 +108,7 @@ async function fetchArchive(query: string, locale: string): Promise<MediaItem[]>
 async function fetchMet(query: string): Promise<MediaItem[]> {
   try {
     const searchRes = await fetch(
-      `https://collectionapi.metmuseum.org/public/collection/v1/search?q=${encodeURIComponent(query)}&hasImages=true`,
+      `https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=${encodeURIComponent(query)}&hasImages=true&limit=8`,   // v1 dismesso dal Met il 01/10/2026 (410)
       { signal: AbortSignal.timeout(5000) }
     );
     if (!searchRes.ok) return [];
@@ -157,6 +157,7 @@ async function fetchWikimedia(query: string): Promise<MediaItem[]> {
     });
     const res = await fetch(`https://commons.wikimedia.org/w/api.php?${params}`, {
       signal: AbortSignal.timeout(5000),
+      headers: { 'User-Agent': 'ViaggiatoreNelTempo/1.0 (https://viaggiatore-nel-tempo.pages.dev)' },   // richiesto dalla policy Wikimedia
     });
     if (!res.ok) return [];
     const data = await res.json() as {
@@ -204,7 +205,7 @@ async function fetchYouTube(query: string, locale: string, key: string): Promise
       .filter(it => it.id?.videoId)
       .map(it => ({
         type:      'video',
-        title:     it.snippet?.title ?? 'Video',
+        title:     plainText(it.snippet?.title, 150) ?? 'Video',   // l'API YouTube restituisce entita' HTML (&#39;)
         url:       `https://www.youtube.com/watch?v=${it.id!.videoId}`,
         thumbnail: it.snippet?.thumbnails?.medium?.url,
         source:    'youtube',
