@@ -5,14 +5,14 @@
 //   'gpt-4o-mini'             → OpenAI gpt-4o-mini (requires OPENAI_API_KEY)
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { checkRateLimit } from './_shared';
+import { MODELS, runWorkersAI, type ModelsEnv } from './_models';
 
-interface SummarizeEnv {
-  AI?: { run: (model: string, opts: object) => Promise<{ response?: string; generated_text?: string }> };
+// I nomi dei modelli stanno in _models.ts (registro unico con failover e quarantena).
+interface SummarizeEnv extends ModelsEnv {
   ANTHROPIC_API_KEY?: string;
   OPENAI_API_KEY?: string;
   AI_MODEL?: string;
   VIAGGIATORE_KV?: any;
-  RATE_LIMITER?: import("./_shared").RateLimiterNamespace;
   RL_SUMMARIZE?: string;  // Rate limit soglia (default: 10 req/min)
 }
 
@@ -95,15 +95,10 @@ ${example}`;
 }
 
 async function callCloudflareAI(env: SummarizeEnv, prompt: string): Promise<string> {
-  if (!env.AI) throw new Error('AI binding not configured');
-  const result = await env.AI.run('@cf/deepseek-ai/deepseek-v4.1-flash-1017', {
-    messages: [
-      { role: 'system', content: 'You are a JSON API. Output only raw JSON, no markdown fences, no explanation.' },
-      { role: 'user', content: prompt },
-    ],
-    max_tokens: 1400,
-  });
-  return result.response ?? result.generated_text ?? '';
+  return runWorkersAI(env, [
+    { role: 'system', content: 'You are a JSON API. Output only raw JSON, no markdown fences, no explanation.' },
+    { role: 'user', content: prompt },
+  ], 1400);
 }
 
 async function callClaudeHaiku(env: SummarizeEnv, prompt: string): Promise<string> {
@@ -116,7 +111,7 @@ async function callClaudeHaiku(env: SummarizeEnv, prompt: string): Promise<strin
       'anthropic-version': '2023-06-01',
     },
     body: JSON.stringify({
-      model: 'claude-haiku-5-5',
+      model: MODELS.anthropic[0],
       max_tokens: 700,
       system: 'Respond only with valid JSON. No markdown. No explanation.',
       messages: [{ role: 'user', content: prompt }],
@@ -133,7 +128,7 @@ async function callGPT4oMini(env: SummarizeEnv, prompt: string): Promise<string>
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${env.OPENAI_API_KEY}` },
     body: JSON.stringify({
-      model: 'gpt-4o-mini',
+      model: MODELS.openai[0],
       max_tokens: 700,
       response_format: { type: 'json_object' },
       messages: [

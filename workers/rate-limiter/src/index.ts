@@ -16,6 +16,10 @@
 // GET /budget/state. Il secchio vive in memoria: se l'istanza viene scaricata riparte pieno, ed e'
 // corretto perche' anche quello di Groq si riempie in un minuto. Nessun alarm: non si auto-cancella.
 //
+// Quarantena modelli AI (G2): istanza globale "model-health", rotte GET /models/state, POST /models/block e
+// /models/clear. Elenca i modelli ritirati/non disponibili, con scadenza. Solo in memoria: se l'istanza viene
+// scaricata la quarantena si perde e il modello viene ri-rilevato al primo errore (costo trascurabile).
+//
 // Pulizia (solo contatori per IP): ogni istanza programma un alarm a fine finestra + margine e poi
 // cancella il proprio storage, così gli IP inattivi non occupano spazio.
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -29,6 +33,7 @@ interface WindowState {
 export class RateLimiter {
   private state: any;   // DurableObjectState
   private bucket?: BucketState;   // solo per l'istanza 'groq-budget'
+  private blocked = new Map<string, { until: number; reason: string }>();   // solo per l'istanza 'model-health'
 
   constructor(state: any, _env: unknown) {
     this.state = state;
@@ -59,9 +64,25 @@ export class RateLimiter {
     return new Response('Not found', { status: 404 });
   }
 
+  private async models(request: Request, url: URL): Promise<Response> {
+    const now = Date.now();
+    for (const [id, v] of this.blocked) if (v.until <= now) this.blocked.delete(id);
+    if (url.pathname === '/models/block') {
+      const { id, reason, ttlMs } = await request.json() as { id: string; reason?: string; ttlMs?: number };
+      if (id) this.blocked.set(id, { until: now + Math.max(60_000, ttlMs ?? 6 * 3600_000), reason: reason ?? '' });
+    } else if (url.pathname === '/models/clear') {
+      const { id } = await request.json() as { id: string };
+      this.blocked.delete(id);
+    } else if (url.pathname !== '/models/state') {
+      return new Response('Not found', { status: 404 });
+    }
+    return Response.json({ blocked: [...this.blocked].map(([id, v]) => ({ id, reason: v.reason, until: new Date(v.until).toISOString() })) });
+  }
+
   async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname.startsWith('/budget/')) return this.budget(request, url);
+    if (url.pathname.startsWith('/models/')) return this.models(request, url);
     if (url.pathname !== '/hit') return new Response('Not found', { status: 404 });
 
     const limit         = Math.max(1, parseInt(url.searchParams.get('limit')  ?? '', 10) || 1);
