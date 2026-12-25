@@ -1,0 +1,52 @@
+name: Controllo modelli AI (G2)
+
+# Ogni giorno interroga /api/ai-health di PRODUZIONE:
+#  - se un modello del registro e' ritirato o in errore apre (o aggiorna) una Issue "ai-model-watch";
+#  - cerca nei cataloghi Groq e Workers AI modelli nuovi, li prova (JSON valido + risposta corretta in italiano) e,
+#    se uno li supera, apre una Pull Request verso `staging` che lo aggiunge IN CODA al registro.
+# Non fa mai deploy e non tocca `main`: l'approvazione e la promozione restano a una persona.
+#
+# Richiede il segreto GitHub AI_HEALTH_SECRET (stesso valore della variabile AI_HEALTH_SECRET di Cloudflare Pages produzione)
+# e, per le Pull Request, Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+# Il cron parte solo dal branch di default (main). Dettagli: docs/ADMIN_GUIDE.md, sezione G2.
+
+on:
+  schedule:
+    - cron: '17 6 * * *'        # ogni giorno alle 06:17 UTC
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Prova a vuoto: legge e riferisce, ma non apre Issue ne Pull Request'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: ai-model-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Controllo modelli AI
+        env:
+          AI_HEALTH_SECRET: ${{ secrets.AI_HEALTH_SECRET }}
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
+        run: node scripts/ai-model-watch/main.mjs
