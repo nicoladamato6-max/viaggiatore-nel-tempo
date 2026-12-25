@@ -376,7 +376,7 @@ export async function onRequest({ request, env, waitUntil }: PagesContext) {
   // A1: cache delle risposte (Cache API di Cloudflare). Fail-open: qualsiasi errore della cache = si interrogano le sorgenti.
   const base = baseTtl(env.MEDIA_CACHE_TTL);
   const cache: Cache | undefined = (globalThis as { caches?: { default?: Cache } }).caches?.default;
-  const cacheKey = cache && base > 0 ? cacheRequestFor(locale, title) : null;
+  const cacheKey = cache && base > 0 && searchParams.get('debug') !== '1' ? cacheRequestFor(locale, title) : null;
   if (cache && cacheKey) {
     try {
       const hit = await cache.match(cacheKey);
@@ -395,6 +395,9 @@ export async function onRequest({ request, env, waitUntil }: PagesContext) {
     fetchOpenVerse(title, env.OPENVERSE_API_KEY),
   ]);
 
+  if ((env as any).ENVIRONMENT === 'staging' && searchParams.get('debug') === '1') {   // TEMPORANEO: conteggio per sorgente
+    return jsonRes({ sources: { youtube: youtube.length, met: met.length, wikimedia: wikimedia.length, archive: archive.length, europeana: europeana.length, dpla: dpla.length, smithsonian: smithsonian.length, openverse: openverse.length } });
+  }
   const items = interleave(youtube, met, wikimedia, archive, europeana, dpla, smithsonian, openverse).slice(0, 12);
   const ttl = ttlFor(base, items.length, !!env.YOUTUBE_API_KEY, youtube.length);
   const body = JSON.stringify({ items });
