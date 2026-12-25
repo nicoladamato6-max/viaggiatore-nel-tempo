@@ -1,0 +1,39 @@
+name: Supabase keep-alive
+
+# Rete di sicurezza indipendente da servizi esterni: una volta al giorno legge una riga di `profiles` su entrambi i progetti
+# Supabase (produzione e staging). I progetti del piano gratuito vengono messi in PAUSA dopo 7 giorni senza attivita':
+# una lettura al giorno la evita anche se il monitor UptimeRobot (o altro) smettesse di funzionare.
+# Se la lettura fallisce (progetto in pausa, chiave cambiata, Supabase down) il run diventa rosso e GitHub invia l'email
+# per i workflow falliti. Usa i segreti gia' presenti: VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY (+ _STAGING).
+# Nessun dato viene scritto o stampato. Il cron parte solo dal branch di default (main).
+
+on:
+  schedule:
+    - cron: '43 5 * * *'        # ogni giorno alle 05:43 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [production, staging]
+    steps:
+      - name: Lettura di prova (${{ matrix.target }})
+        env:
+          SUPABASE_URL: ${{ matrix.target == 'production' && secrets.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL_STAGING }}
+          SUPABASE_KEY: ${{ matrix.target == 'production' && secrets.VITE_SUPABASE_ANON_KEY || secrets.VITE_SUPABASE_ANON_KEY_STAGING }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            echo "Segreti Supabase (${{ matrix.target }}) mancanti nel repository."
+            exit 1
+          fi
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 --retry 2 --retry-delay 10 \
+            "$SUPABASE_URL/rest/v1/profiles?select=id&limit=1" -H "apikey: $SUPABASE_KEY")
+          echo "Supabase ${{ matrix.target }}: HTTP $code"
+          [ "$code" = "200" ]

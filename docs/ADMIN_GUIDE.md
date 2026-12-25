@@ -645,6 +645,10 @@ gh workflow run promote-to-prod.yml --ref staging --field confirm=yes
 4. Deploy su CF Pages `viaggiatore-nel-tempo`
 5. Smoke test AI: `POST /api/entity-chat` su produzione
 
+#### `supabase-keepalive.yml` - Rete di sicurezza Supabase
+
+**Trigger:** cron giornaliero (05:43 UTC) o `workflow_dispatch`. Legge una riga di `profiles` su entrambi i progetti Supabase con la sola chiave pubblica (segreti gia' presenti: `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` e le versioni `_STAGING`). Serve a evitare la **pausa dei progetti gratuiti dopo 7 giorni di inattivita'** anche se il monitor esterno non funzionasse. Run rosso = lettura fallita: controllare lo stato dei progetti su supabase.com (se in pausa: *Restore project*).
+
 #### `ai-model-watch.yml` - Controllo modelli AI
 
 **Trigger:** cron giornaliero (06:17 UTC) o `workflow_dispatch` con `dry_run` (default: si, non scrive nulla). Permessi: `contents`, `issues`, `pull-requests` in scrittura. Dettagli e procedura: §5.5. Segreto richiesto: `AI_HEALTH_SECRET`.
@@ -748,6 +752,8 @@ curl -X POST https://viaggiatore-nel-tempo.pages.dev/api/refresh \
 | Errori CF Pages | dash.cloudflare.com -> Workers & Pages -> Functions | Dopo ogni deploy | Error rate >1% |
 | Build GitHub Actions | github.com -> Repository -> Actions | Dopo ogni push | Build fallito |
 | Uptime Supabase | status.supabase.com | Passivo | Incidents |
+| Sito, API e database in tempo reale | UptimeRobot (uptimerobot.com, piano gratuito, account di Nicola): 3 monitor HTTP(s) ogni 5 min su `https://viaggiatore-nel-tempo.pages.dev`, `/api/events` e una lettura del database Supabase (`/rest/v1/profiles?select=id&limit=1&apikey=<chiave pubblica>`) | Continuo | Email al primo Down; guardare la dashboard dopo ogni deploy |
+| Pausa dei progetti Supabase gratuiti | Workflow `supabase-keepalive.yml` (GitHub Actions, ogni giorno 05:43 UTC, produzione e staging) | Automatico | Run rosso = email di GitHub (progetto in pausa, chiave cambiata o Supabase giu') |
 
 **Smoke test manuale produzione:**
 
@@ -893,4 +899,5 @@ _v1.9: G1 — budget globale dei token Groq (`GROQ_BUDGET`, `GROQ_TPM`, `GROQ_MA
 _v1.10: P14 — fallback Workers AI corretto: modelli validi nel piano Free, lista di ripiego, `AI_FALLBACK_MODEL`_
 _v1.11: G2 fase 1 — registro modelli (`_models.ts`), failover con quarantena, `/api/ai-health`, timeout del fallback (P15), `/api/summarize` sul registro (P16)_
 _v1.12: G2 fase 2 — controllo giornaliero (`ai-model-watch.yml`, §5.5): Issue se un modello e' ritirato, Pull Request verso staging per modelli nuovi; `/api/ai-health?catalog=1` e `?probe=`; segreto GitHub `AI_HEALTH_SECRET` (§6.2)_
+_v1.14: A2 — monitoraggio UptimeRobot (3 monitor, §7.5) e workflow `supabase-keepalive.yml` (§6.3). UptimeRobot: piano gratuito, uso commerciale ammesso dai termini (verificato 25/12/2026), nessuna garanzia che resti gratuito: rivalutare alla commercializzazione_
 _v1.13: P13 — il metering distingue i 401/403 dovuti al token utente da quelli di configurazione (fail-open con log); nuova riga in §8.1_
