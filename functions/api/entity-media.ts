@@ -256,15 +256,14 @@ async function fetchDPLA(query: string, key: string): Promise<MediaItem[]> {
     const params = new URLSearchParams({
       q:         query,
       api_key:   key,
-      page_size: '15',      // si filtra per licenza aperta: serve margine
-      fields:    'id,sourceResource,object,dataProvider,rights',
+      page_size: '25',      // si filtra per licenza aperta: serve margine. NIENTE parametro `fields`: DPLA risponde 400 a "sourceResource" (bug storico)
     });
     const res = await fetch(`https://api.dp.la/v2/items?${params}`, {
       signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return [];
     const data = await res.json() as {
-      docs?: { id?: string; object?: string; dataProvider?: string | string[]; rights?: string | string[]; sourceResource?: { title?: string[]; date?: { displayDate?: string }; description?: string[] } }[]
+      docs?: { id?: string; object?: string; dataProvider?: string | string[] | { name?: string }; rights?: string | string[]; sourceResource?: { title?: string[]; date?: { displayDate?: string }; description?: string[] } }[]
     };
     // A8: DPLA mescola contenuti con diritti diversi; si tengono solo quelli con licenza aperta dichiarata (campo rights).
     const out: MediaItem[] = [];
@@ -376,7 +375,7 @@ export async function onRequest({ request, env, waitUntil }: PagesContext) {
   // A1: cache delle risposte (Cache API di Cloudflare). Fail-open: qualsiasi errore della cache = si interrogano le sorgenti.
   const base = baseTtl(env.MEDIA_CACHE_TTL);
   const cache: Cache | undefined = (globalThis as { caches?: { default?: Cache } }).caches?.default;
-  const cacheKey = cache && base > 0 && searchParams.get('debug') !== '1' ? cacheRequestFor(locale, title) : null;
+  const cacheKey = cache && base > 0 ? cacheRequestFor(locale, title) : null;
   if (cache && cacheKey) {
     try {
       const hit = await cache.match(cacheKey);
@@ -395,9 +394,6 @@ export async function onRequest({ request, env, waitUntil }: PagesContext) {
     fetchOpenVerse(title, env.OPENVERSE_API_KEY),
   ]);
 
-  if ((env as any).ENVIRONMENT === 'staging' && searchParams.get('debug') === '1') {   // TEMPORANEO: conteggio per sorgente
-    return jsonRes({ sources: { youtube: youtube.length, met: met.length, wikimedia: wikimedia.length, archive: archive.length, europeana: europeana.length, dpla: dpla.length, smithsonian: smithsonian.length, openverse: openverse.length } });
-  }
   const items = interleave(youtube, met, wikimedia, archive, europeana, dpla, smithsonian, openverse).slice(0, 12);
   const ttl = ttlFor(base, items.length, !!env.YOUTUBE_API_KEY, youtube.length);
   const body = JSON.stringify({ items });

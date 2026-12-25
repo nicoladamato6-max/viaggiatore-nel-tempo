@@ -55,6 +55,8 @@ export function licenseInfo(input: unknown): LicenseInfo | null {
 
 /** "Fornitore via Aggregatore" (es. "Rijksmuseum via Europeana"); senza fornitore resta il solo aggregatore. */
 export function viaAttribution(provider: unknown, aggregator: string): string {
-  const p = plainText(provider, 80);
+  // DPLA restituisce dataProvider come oggetto { name, @id }; Europeana come array di stringhe
+  const name = provider && typeof provider === 'object' && !Array.isArray(provider) ? (provider as { name?: unknown }).name : provider;
+  const p = plainText(name, 80);
   return p ? `${p} via ${aggregator}` : aggregator;
 }
