@@ -642,7 +642,7 @@ Sprint 3 — Medi (roadmap 3–6 mesi)
 
 ## Registro avanzamento e azioni in sospeso
 
-> **Regola:** ogni azione lasciata in sospeso va scritta qui (e in memoria: `project_pending_backlog.md`) nel momento in cui nasce, non a fine sessione. Aggiornare lo stato a ogni passo. Ultimo aggiornamento: 25/12/2026 (G1 e P14 in produzione; proposta G2).
+> **Regola:** ogni azione lasciata in sospeso va scritta qui (e in memoria: `project_pending_backlog.md`) nel momento in cui nasce, non a fine sessione. Aggiornare lo stato a ogni passo. Ultimo aggiornamento: 25/12/2026 (G1, P14 e G2 fase 1 in produzione).
 
 ### Completato e in produzione
 
@@ -658,7 +658,7 @@ Sprint 3 — Medi (roadmap 3–6 mesi)
 
 | Voce | Stato | Prossimo passo |
 |------|-------|----------------|
-| G2 fase 1 — registro modelli AI, failover con quarantena, `/api/ai-health` | Codice su branch `feature/g2-model-registry`: `_models.ts` (registro unico), quarantena nel DO esistente (istanza `model-health`), classificazione errori (5028/5007/5035, Groq decommissioned/404), timeout fallback (P15), `summarize` sul registro (P16). 25 test ok. Admin Guide v1.11 | Deploy su staging; verificare con `/api/ai-health` i candidati Groq e Workers AI; approvazione e promozione |
+| G2 fase 1 — registro modelli AI, failover con quarantena, `/api/ai-health` | **In produzione dal 25/12/2026** (tag prod-backup-20261225-173515). `_models.ts` (registro unico), quarantena nel DO (istanza `model-health`), classificazione errori (5028/5007/5035, Groq decommissioned/404), timeout fallback (P15), `summarize` sul registro (P16: 502 → 200). 25 test unitari ok. Collaudo staging: 5/5 candidati OK; `llama-3.3-70b-versatile` (non verificato) rilevato come inesistente e rimosso. **Prova dal vivo del failover Groq riuscita su staging** con `GROQ_MODEL` finto: chat 200 da groq (3,7 s la prima, 1,1 s la seconda) e modello finto in quarantena; variabile poi rimossa. Verifica produzione: `/api/ai-health` 404 (senza segreto), `summarize` 200, analisi 200 groq, chat 401 senza token (C6). Admin Guide v1.11 | Nessuna |
 | G2 fase 2 — controllo giornaliero + segnalazioni | Non iniziata | GitHub Actions (cron) che chiama `/api/ai-health`, apre una Issue se un modello e' ritirato, propone una PR per nuovi modelli. Richiede `AI_HEALTH_SECRET` in Cloudflare produzione e in GitHub Secrets (azione di Nicola) |
 
 ### Da fare, in ordine (decisi con Nicola)
