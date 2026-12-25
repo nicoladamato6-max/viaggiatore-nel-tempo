@@ -8,7 +8,8 @@ import {
 
 interface ChatEnv extends GroqBudgetEnv {
   ENVIRONMENT?: string;
-  AI?: { run: (model: string, opts: object) => Promise<{ response?: string; generated_text?: string }> };
+  AI?: { run: (model: string, opts: object) => Promise<any> };
+  AI_FALLBACK_MODEL?: string;   // Modello Workers AI preferito per il fallback (default: vedi CF_FALLBACK_MODELS)
   ANTHROPIC_API_KEY?: string;
   GROQ_API_KEY?: string;
   AI_MODEL?: string;
@@ -160,8 +161,26 @@ function extractChatJSON(raw: string): ChatResponse {
   throw new Error('No JSON or answer field found');
 }
 
+// Modelli Workers AI per il fallback, in ordine di preferenza. Verificati su staging il 25/12/2026 nel piano Free
+// (il vecchio deepseek-v4.1-flash-1017 NON e' disponibile nel piano Free; molti altri sono stati ritirati: 5028).
+// Se uno viene ritirato si passa automaticamente al successivo. AI_FALLBACK_MODEL ha la precedenza.
+const CF_FALLBACK_MODELS = [
+  '@cf/openai/gpt-oss-120b',                     // stesso modello di Groq: stesso comportamento sui prompt
+  '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+  '@cf/mistralai/mistral-small-3.1-24b-instruct',
+];
+
+/** I modelli Workers AI rispondono in formati diversi: { response } oppure stile OpenAI { choices[0].message.content }. */
+function cfText(r: any): string {
+  if (typeof r?.response === 'string') return r.response;
+  if (typeof r?.generated_text === 'string') return r.generated_text;
+  const c = r?.choices?.[0]?.message?.content;
+  return typeof c === 'string' ? c : '';
+}
+
 async function callCloudflareAI(
-  env: ChatEnv, systemPrompt: string, messages: ChatMessage[], question: string
+  env: ChatEnv, systemPrompt: string, messages: ChatMessage[], question: string,
+  onModel?: (m: string) => void,
 ): Promise<string> {
   if (!env.AI) throw new Error('AI binding not configured');
   const cfMessages = [
@@ -170,11 +189,21 @@ async function callCloudflareAI(
     ...messages.slice(-6).map(m => ({ role: m.role, content: m.content })),
     { role: 'user', content: question },
   ];
-  const result = await env.AI.run('@cf/deepseek-ai/deepseek-v4.1-flash-1017', {
-    messages:   cfMessages,
-    max_tokens: 800,
-  });
-  return result.response ?? result.generated_text ?? '';
+  const models = [...new Set([env.AI_FALLBACK_MODEL?.trim(), ...CF_FALLBACK_MODELS].filter((m): m is string => !!m))];
+  let lastErr: unknown = new Error('nessun modello Workers AI configurato');
+  for (const m of models) {
+    try {
+      const result = await env.AI.run(m, { messages: cfMessages, max_tokens: 1500 });
+      const text = cfText(result).trim();
+      if (!text) throw new Error('risposta vuota');
+      onModel?.(m);
+      return text;
+    } catch (e) {
+      lastErr = e;
+      console.warn(`[entity-chat] Workers AI ${m} non utilizzabile: ${(e instanceof Error ? e.message : String(e)).slice(0, 160)}`);
+    }
+  }
+  throw lastErr;
 }
 
 // Groq — OpenAI-compatible, free tier, molto affidabile
@@ -337,6 +366,9 @@ export const onRequestPost = async (context: { request: Request; env: ChatEnv; w
       dbg.budget = ticket ? { ok: ticket.ok, delayMs: ticket.ok ? ticket.delayMs : undefined, retryAfterMs: ticket.ok ? undefined : ticket.retryAfterMs, level: ticket.level, cap: ticket.cap } : null;
       const later = (p: Promise<unknown>) => (context.waitUntil ? context.waitUntil(p) : void p.catch(() => {}));
       try {
+        if (isStaging && context.request.headers.get('X-Force-Fallback')) {
+          throw new GroqBusyError(5, 'fallback forzato (solo staging, per test)');
+        }
         if (ticket && !ticket.ok) {
           // Previsione: Groq non avra' token a sufficienza entro l'attesa massima. Niente chiamata destinata a fallire:
           // si passa al fallback (se c'e') oppure si risponde 429 con l'attesa esatta.
@@ -355,7 +387,7 @@ export const onRequestPost = async (context: { request: Request; env: ChatEnv; w
         }
         if (!context.env.AI) throw groqErr;
         try {
-          raw = await callCloudflareAI(context.env, systemPrompt, history, question);
+          raw = await callCloudflareAI(context.env, systemPrompt, history, question, m => { dbg.fallbackModel = m; });
           usedModel = 'cloudflare-ai';
         } catch (cfErr) {
           // P14: il fallback Workers AI non e' mai stato verificato in produzione. Il motivo va nei log (e, solo su staging, nel campo _groq).
