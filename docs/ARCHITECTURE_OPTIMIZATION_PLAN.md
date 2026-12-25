@@ -276,6 +276,8 @@ await env.VIAGGIATORE_KV.put(cacheKey, JSON.stringify(result), { expirationTtl: 
 
 ### A2 — Uptime monitoring automatico
 
+> **Stato 26/12/2026: FATTO con UptimeRobot (piano gratuito).** 3 monitor HTTP(s) ogni 5 min, tutti Up: sito, `/api/events`, lettura DB Supabase (tiene attivo il progetto). Rete di sicurezza indipendente: workflow `supabase-keepalive.yml` (cron giornaliero). Verificato sui termini: uso commerciale ammesso, nessuna garanzia di gratuita' futura; Better Stack verificato e non migliore ("Free for personal use"). **Alla commercializzazione:** rivalutare (UptimeRobot Solo 10 EUR/mese, 60 s, ma solo 10 monitor). Non fatti: Better Stack su `/api/entity-chat` e Slack.
+
 **Problema:** Incidenti scoperti solo quando qualcuno segnala. Con utenti paganti, ogni minuto di downtime non rilevato è un problema.
 
 **Setup (senza codice):**
