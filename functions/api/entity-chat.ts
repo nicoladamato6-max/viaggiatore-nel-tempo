@@ -273,6 +273,19 @@ async function callClaudeHaiku(
 export const onRequestOptions = async (): Promise<Response> => cors();
 
 export const onRequestPost = async (context: { request: Request; env: ChatEnv; waitUntil?: (p: Promise<unknown>) => void }): Promise<Response> => {
+  // PROBE-TEMPORANEO (da rimuovere): solo staging, elenca quali modelli Workers AI sono usabili nel piano Free.
+  const probe = context.request.headers.get('X-Probe-Models');
+  if (probe && context.env.ENVIRONMENT === 'staging' && context.env.AI) {
+    const out: Record<string, unknown> = {};
+    for (const m of probe.split(',').map(x => x.trim()).filter(Boolean)) {
+      const t = Date.now();
+      try {
+        const r = await context.env.AI.run(m, { messages: [{ role: 'user', content: 'Rispondi in italiano con una frase breve: qual e la capitale della Francia?' }], max_tokens: 40 }) as any;
+        out[m] = { ok: true, ms: Date.now() - t, sample: String(r?.response ?? r?.generated_text ?? JSON.stringify(r)).slice(0, 120) };
+      } catch (e) { out[m] = { ok: false, ms: Date.now() - t, err: (e instanceof Error ? e.message : String(e)).slice(0, 160) }; }
+    }
+    return jsonRes({ probe: out });
+  }
   const rl = await checkRateLimit(context.request, 'entity-chat', context.env, parseInt(context.env.RL_ENTITY_CHAT ?? '20'), 60);
   if (rl) return rl;
 
