@@ -14,7 +14,9 @@ import type { RateLimiterNamespace } from './_shared';
 
 export const MODELS = {
   // Groq (chat principale). Il primo e' quello usato di norma.
-  groq: ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile'],
+  // Verificati con /api/ai-health su staging il 25/12/2026. (llama-3.3-70b-versatile NON esiste per questo account:
+  // risposta model_not_found, quindi non e' nel registro.)
+  groq: ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'],
   // Workers AI (fallback), verificati su staging il 25/12/2026 nel piano Free. gpt-oss-120b e' lo stesso modello di Groq.
   workersAi: [
     '@cf/openai/gpt-oss-120b',
