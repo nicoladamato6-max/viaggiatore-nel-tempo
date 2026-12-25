@@ -195,7 +195,7 @@ Il codice del Durable Object sta in `workers/rate-limiter/` e viene pubblicato d
 | `POST` | `/api/entity-chat` | No | `RL_ENTITY_CHAT` req/min (def. 20) | Chat AI su entita' storica | `GROQ_API_KEY`, `AI_MODEL`, `AI` (binding), `VIAGGIATORE_KV`, `RL_ENTITY_CHAT` |
 | `POST` | `/api/summarize` | No | `RL_SUMMARIZE` req/min (def. 10) | Briefing AI per Macchina del Tempo | `AI` (binding), `ANTHROPIC_API_KEY`, `AI_MODEL`, `VIAGGIATORE_KV`, `RL_SUMMARIZE` |
 | `GET` | `/api/entity-media` | No | `RL_ENTITY_MEDIA` req/min (def. 30) | Media aggregati da 8 sorgenti | `YOUTUBE_API_KEY`, `EUROPEANA_API_KEY`, `DPLA_API_KEY`, `SMITHSONIAN_API_KEY`, `OPENVERSE_API_KEY`, `VIAGGIATORE_KV`, `RL_ENTITY_MEDIA` |
-| `GET` | `/api/ai-health` | Staging: Basic Auth. Altrove: header `X-Health-Secret` | - | Stato dei modelli AI del registro (ok / gone / busy / error, tempi, quarantena) | `GROQ_API_KEY`, `AI` (binding), `AI_HEALTH_SECRET`, `RATE_LIMITER` |
+| `GET` | `/api/ai-health` | Staging: Basic Auth. Altrove: header `X-Health-Secret` | - | Stato dei modelli AI del registro (ok / gone / busy / error, tempi, quarantena). Con `?catalog=1`: candidati nuovi dai cataloghi Groq e Workers AI. Con `?probe=groq:<id>` o `?probe=workers-ai:<id>`: prova di qualita' di un solo candidato (JSON valido + risposta corretta in italiano), senza toccare la quarantena | `GROQ_API_KEY`, `AI` (binding), `AI_HEALTH_SECRET`, `RATE_LIMITER` |
 | `GET` | `/api/events` | No | `RL_EVENTS` req/min (def. 60) | Eventi da KV cache | `VIAGGIATORE_KV` (binding), `RL_EVENTS` |
 | `POST` | `/api/refresh` | JWT admin | - | Aggiorna eventi da Wikidata in KV | `VIAGGIATORE_KV` (binding), `JWT_SECRET` |
 | `GET` | `/tiles/[[path]]` | No | - | Proxy tile DARE (mappe storiche medievali) | - |
@@ -551,6 +551,21 @@ AI_MODEL env var:
 
 **Fallback Workers AI (P14):** richiede il binding `AI` (Workers AI) sul progetto Pages. Il vecchio modello `@cf/deepseek-ai/deepseek-v4.1-flash-1017` **non e' disponibile nel piano Free** (errore `5035`), quindi fino al 25/12/2026 il fallback non ha mai funzionato. Ora si prova una lista di modelli in ordine e si passa al successivo se uno e' ritirato (`5028 ... deprecated`), inesistente (`5007`) o risponde vuoto; nei log: `[entity-chat] Workers AI <modello> non utilizzabile: ...` e `fallback Workers AI fallito` se falliscono tutti. **E' lento:** nel piano Free un'analisi completa richiede 11-25 s (Groq: ~3 s) e le domande di approfondimento 5-7 s; il piano Free di Workers AI ha anche una quota giornaliera (10.000 neurons) oltre la quale il fallback non risponde. **Solo su staging** la risposta di `/api/entity-chat` contiene un campo `_groq` con la diagnostica (percorso, ritardo, livello del secchio, header e token letti da Groq, modello del fallback usato o suo errore). Una frequenza alta di quel log indica un cambio di comportamento del modello: valutare `AI_MODEL` o il prompt.
 
+### 5.5 Controllo giornaliero dei modelli AI (G2 fase 2)
+
+Il workflow `.github/workflows/ai-model-watch.yml` (cron ogni giorno alle 06:17 UTC, oppure avvio manuale da Actions con l'opzione `dry_run`) esegue `scripts/ai-model-watch/main.mjs`, che interroga `/api/ai-health` di **produzione** con l'header `X-Health-Secret`:
+
+1. **Modello ritirato o in errore** (`gone`/`error`; `busy` non conta): apre una **Issue** con etichetta `ai-model-watch` (una sola, aggiornata se la situazione cambia, chiusa da sola quando tutto rientra). GitHub invia l'email. Un errore va confermato da una seconda lettura dopo 30 s. Nel frattempo il sito funziona gia': il failover (§5.4) scarta il modello e passa al successivo.
+2. **Modelli nuovi:** legge i cataloghi (`?catalog=1`), prova a rotazione fino a 3 candidati per fornitore al giorno (`?probe=`) e, se uno risponde con JSON valido e dice "Roma" in meno di 15 s, apre una **Pull Request verso `staging`** (branch `ai-model-watch/<fornitore>-<id>`) che lo **aggiunge in coda** al registro. Al massimo una proposta per giro, al massimo 2 aperte insieme. Una PR chiusa senza merge non viene riproposta (il branch resta come memoria).
+3. **Mai in automatico:** niente deploy, niente modifiche a `main`, niente riordino del registro. Il Merge porta il modello solo su staging; la promozione in produzione segue la pipeline normale con approvazione esplicita.
+
+**Cosa fare quando arriva l'Issue (modello ritirato):** modificare `functions/api/_models.ts` (togliere l'id ritirato, eventualmente aggiungerne uno verificato), provarlo su staging con `/api/ai-health` (tutti `ok`), poi promuovere.
+**Cosa fare quando arriva la Pull Request:** controllare a mano che il modello sia adatto (la prova verifica solo risposta e JSON, non la qualita' sulle domande di storia: i modelli piccoli o specializzati in un'altra lingua possono superarla), fare Merge su staging, controllare `/api/ai-health` e la chat su staging, poi promuovere oppure chiudere la PR.
+
+**Configurazione una tantum:** (a) variabile `AI_HEALTH_SECRET` (testo lungo casuale) in Cloudflare Pages produzione + redeploy; (b) lo stesso valore nel segreto GitHub `AI_HEALTH_SECRET`; (c) Settings -> Actions -> General -> Workflow permissions: spuntare *Allow GitHub Actions to create and approve pull requests* (serve solo per la parte Pull Request); (d) tenere attive le notifiche di Issues e Pull Request del repository. Il cron parte solo dal branch di default (`main`) e GitHub lo sospende dopo 60 giorni senza attivita' nel repository.
+
+**Esito del giro:** nel riepilogo del run (tab Actions -> run -> Summary). Un run **rosso** significa che il controllo non e' riuscito (404 = `AI_HEALTH_SECRET` assente in Cloudflare produzione, 401 = segreti diversi, errore di rete): GitHub notifica anche i run falliti.
+
 ---
 
 ## 6. GitHub - Repository e CI/CD
@@ -581,6 +596,7 @@ Configurabili in: Repository -> Settings -> Secrets and variables -> Actions
 | `STAGING_TEST_PASS` | staging-deploy.yml | Password utente admin di test | Definita dall'owner |
 | `STAGING_BASIC_AUTH_USER` | staging-deploy.yml | Username Basic Auth staging | Definita dall'owner |
 | `STAGING_BASIC_AUTH_PASS` | staging-deploy.yml | Password Basic Auth staging | Definita dall'owner |
+| `AI_HEALTH_SECRET` | ai-model-watch.yml | Segreto per leggere `/api/ai-health` di produzione. **Stesso valore** della variabile Cloudflare Pages produzione omonima | Generare un testo casuale lungo (es. `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`) e inserirlo in entrambi i posti. Mai nel repository |
 
 ### 6.3 Workflow CI/CD
 
@@ -628,6 +644,12 @@ gh workflow run promote-to-prod.yml --ref staging --field confirm=yes
 3. Copia Cesium static assets
 4. Deploy su CF Pages `viaggiatore-nel-tempo`
 5. Smoke test AI: `POST /api/entity-chat` su produzione
+
+#### `ai-model-watch.yml` - Controllo modelli AI
+
+**Trigger:** cron giornaliero (06:17 UTC) o `workflow_dispatch` con `dry_run` (default: si, non scrive nulla). Permessi: `contents`, `issues`, `pull-requests` in scrittura. Dettagli e procedura: §5.5. Segreto richiesto: `AI_HEALTH_SECRET`.
+
+**Prima prova:** `gh workflow run ai-model-watch.yml --ref main --field dry_run=true`, poi leggere il riepilogo del run.
 
 ---
 
@@ -757,6 +779,10 @@ curl -s "https://viaggiatore-nel-tempo.pages.dev/api/entity-media?title=Colosseo
 | Il rate limit non scatta mai (nessun 429) | Binding `RATE_LIMITER` mancante o Worker non pubblicato | Log: cercare `RATE_LIMITER non configurato`; verificare step *Deploy rate-limiter Worker* e il binding (§2.2) |
 | Step *Deploy rate-limiter Worker* fallisce con errore di autorizzazione | Il token API non ha *Workers Scripts: Edit* | Dashboard -> My Profile -> API Tokens -> aggiungere il permesso; aggiornare il secret `CLOUDFLARE_API_TOKEN` |
 | Staging: il refresh Wikidata dall'admin richiede di nuovo Basic Auth | Su staging l'header `Authorization: Bearer` dell'admin sostituisce le credenziali Basic e il middleware risponde 401 | Limite noto di staging, non presente in produzione |
+| Run rosso di *Controllo modelli AI*: `/api/ai-health risponde 404` | `AI_HEALTH_SECRET` non impostata in Cloudflare Pages produzione, oppure impostata ma senza un deploy successivo | Impostare la variabile e rilanciare un deploy di produzione (le variabili valgono solo per i deploy successivi) |
+| Run rosso di *Controllo modelli AI*: `risponde 401` | Il segreto GitHub e quello Cloudflare sono diversi | Reimpostare lo stesso valore nei due posti |
+| Run rosso: `creazione della Pull Request non riuscita` | Le Actions non hanno il permesso di creare Pull Request | Settings -> Actions -> General -> spuntare *Allow GitHub Actions to create and approve pull requests*; poi rilanciare il run (il branch gia' pubblicato viene riscritto) |
+| Arriva una Issue `ai-model-watch` ma il sito funziona | Normale: il failover ha gia' escluso il modello ritirato | Seguire la procedura in §5.5 |
 | Login non funziona | URL Supabase o Anon key errate nel bundle | Rebuild con secrets corretti: `gh workflow run deploy.yml --ref main` |
 | Build GitHub fallisce con "VITE_SUPABASE_URL_STAGING non configurato" | Secret mancante | Aggiungilo in Repository -> Settings -> Secrets |
 | Staging non si aggiorna | Branch `staging` non allineato o wrangler non ha permessi | Verifica `CLOUDFLARE_API_TOKEN` scope -> deve includere Pages:Edit |
@@ -866,3 +892,4 @@ _v1.8: C6 — admin esenti dalla quota e senza badge (`exempt` nella funzione SQ
 _v1.9: G1 — budget globale dei token Groq (`GROQ_BUDGET`, `GROQ_TPM`, `GROQ_MAX_QUEUE_MS`, rotte `/budget/*` del DO)_
 _v1.10: P14 — fallback Workers AI corretto: modelli validi nel piano Free, lista di ripiego, `AI_FALLBACK_MODEL`_
 _v1.11: G2 fase 1 — registro modelli (`_models.ts`), failover con quarantena, `/api/ai-health`, timeout del fallback (P15), `/api/summarize` sul registro (P16)_
+_v1.12: G2 fase 2 — controllo giornaliero (`ai-model-watch.yml`, §5.5): Issue se un modello e' ritirato, Pull Request verso staging per modelli nuovi; `/api/ai-health?catalog=1` e `?probe=`; segreto GitHub `AI_HEALTH_SECRET` (§6.2)_
