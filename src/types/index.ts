@@ -99,6 +99,8 @@ export interface MediaItem {
   source:       'youtube' | 'archive' | 'europeana' | 'met' | 'wikimedia' | 'dpla' | 'smithsonian' | 'openverse';
   year?:        string;
   description?: string;
+  attribution?: string;   // A7: chi ha fornito/creato il contenuto
+  license?:     string;   // A8: etichetta breve della licenza (es. "CC BY 4.0", "CC0")
 }
 
 export const CATEGORY_LABELS: Record<EventCategory, string> = {

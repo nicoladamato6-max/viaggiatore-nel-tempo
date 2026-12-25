@@ -5,6 +5,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { checkRateLimit } from './_shared';
 import { baseTtl, cacheRequestFor, ttlFor } from './_mediaCache';
+import { licenseInfo, plainText, viaAttribution } from './_mediaLicense';
 
 interface MediaEnv {
   YOUTUBE_API_KEY?:     string;
@@ -26,6 +27,8 @@ interface MediaItem {
   source:       'youtube' | 'archive' | 'europeana' | 'met' | 'wikimedia' | 'dpla' | 'smithsonian' | 'openverse';
   year?:        string;
   description?: string;
+  attribution?: string;   // A7: chi ha fornito/creato il contenuto (es. "Rijksmuseum via Europeana")
+  license?:     string;   // A8: etichetta breve della licenza (es. "CC BY 4.0", "CC0", "Pubblico dominio")
 }
 
 interface PagesContext {
@@ -75,21 +78,29 @@ function interleave(...arrays: MediaItem[][]): MediaItem[] {
 async function fetchArchive(query: string, locale: string): Promise<MediaItem[]> {
   try {
     const lang = locale === 'it' ? 'ita' : 'eng';
-    const q = encodeURIComponent(`(${query}) AND mediatype:(movies OR audio) AND language:(${lang} OR und)`);
-    const url = `https://archive.org/advancedsearch.php?q=${q}&fl[]=identifier,title,mediatype,year&rows=5&output=json`;
+    // A8: solo materiale con licenza Creative Commons dichiarata (campo licenseurl); poi si tengono solo le licenze che
+    // ammettono il riuso commerciale (CC BY, CC BY-SA, CC0, pubblico dominio), escludendo NC/ND.
+    const q = encodeURIComponent(`(${query}) AND mediatype:(movies OR audio) AND language:(${lang} OR und) AND licenseurl:*creativecommons.org*`);
+    const url = `https://archive.org/advancedsearch.php?q=${q}&fl[]=identifier,title,mediatype,year,licenseurl,creator&rows=12&output=json`;
     const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
     if (!res.ok) return [];
-    const data = await res.json() as { response?: { docs?: { identifier: string; title?: string; mediatype?: string; year?: string }[] } };
-    return (data.response?.docs ?? [])
-      .filter(d => d.identifier)
-      .map(d => ({
-        type:      d.mediatype === 'audio' ? 'audio' : 'video',
-        title:     d.title ?? d.identifier,
-        url:       `https://archive.org/details/${d.identifier}`,
-        thumbnail: `https://archive.org/services/img/${d.identifier}`,
-        source:    'archive',
-        year:      d.year,
-      } satisfies MediaItem));
+    const data = await res.json() as { response?: { docs?: { identifier: string; title?: string; mediatype?: string; year?: string; licenseurl?: string | string[]; creator?: string | string[] }[] } };
+    const out: MediaItem[] = [];
+    for (const d of data.response?.docs ?? []) {
+      const lic = licenseInfo(d.licenseurl);
+      if (!d.identifier || !lic?.open) continue;
+      out.push({
+        type:        d.mediatype === 'audio' ? 'audio' : 'video',
+        title:       d.title ?? d.identifier,
+        url:         `https://archive.org/details/${d.identifier}`,
+        thumbnail:   `https://archive.org/services/img/${d.identifier}`,
+        source:      'archive',
+        year:        d.year,
+        attribution: plainText(d.creator, 80) ?? 'Internet Archive',
+        license:     lic.label,
+      });
+    }
+    return out.slice(0, 5);
   } catch { return []; }
 }
 
@@ -113,7 +124,7 @@ async function fetchMet(query: string): Promise<MediaItem[]> {
     );
 
     return (objects as (Record<string, unknown> | null)[])
-      .filter(o => o?.primaryImageSmall)
+      .filter(o => o?.primaryImageSmall && o.isPublicDomain !== false)   // A8: immagini solo per oggetti Open Access (CC0)
       .map(o => ({
         type:        'image',
         title:       (o!.title as string) ?? query,
@@ -122,6 +133,8 @@ async function fetchMet(query: string): Promise<MediaItem[]> {
         source:      'met',
         year:        o!.objectDate ? String(o!.objectDate).replace(/\D.*/, '') : undefined,
         description: (o!.artistDisplayName as string) || undefined,
+        attribution: 'The Metropolitan Museum of Art',
+        license:     'CC0',
       } satisfies MediaItem));
   } catch { return []; }
 }
@@ -136,7 +149,8 @@ async function fetchWikimedia(query: string): Promise<MediaItem[]> {
       gsrsearch:    query,
       gsrlimit:     '6',
       prop:         'imageinfo',
-      iiprop:       'url|mime',
+      iiprop:       'url|mime|extmetadata',
+      iiextmetadatafilter: 'LicenseShortName|Artist|Credit',
       iiurlwidth:   '400',
       format:       'json',
       origin:       '*',
@@ -146,17 +160,23 @@ async function fetchWikimedia(query: string): Promise<MediaItem[]> {
     });
     if (!res.ok) return [];
     const data = await res.json() as {
-      query?: { pages?: Record<string, { title?: string; imageinfo?: [{ url?: string; thumburl?: string; mime?: string }] }> }
+      query?: { pages?: Record<string, { title?: string; imageinfo?: [{ url?: string; descriptionurl?: string; thumburl?: string; mime?: string; extmetadata?: Record<string, { value?: string }> }] }> }
     };
     return Object.values(data.query?.pages ?? {})
       .filter(p => p.imageinfo?.[0]?.url && p.imageinfo[0].mime?.startsWith('image/'))
-      .map(p => ({
-        type:      'image',
-        title:     (p.title ?? '').replace(/^File:/, '').replace(/_/g, ' ').replace(/\.[^.]+$/, ''),
-        url:       p.imageinfo![0].url!,
-        thumbnail: p.imageinfo![0].thumburl ?? p.imageinfo![0].url,
-        source:    'wikimedia',
-      } satisfies MediaItem));
+      .map(p => {
+        const ii = p.imageinfo![0];
+        const lic = licenseInfo(ii.extmetadata?.LicenseShortName?.value);
+        return {
+          type:        'image',
+          title:       (p.title ?? '').replace(/^File:/, '').replace(/_/g, ' ').replace(/\.[^.]+$/, ''),
+          url:         ii.descriptionurl ?? ii.url!,   // pagina del file su Commons: li' stanno autore e licenza completi
+          thumbnail:   ii.thumburl ?? ii.url,
+          source:      'wikimedia',
+          attribution: plainText(ii.extmetadata?.Artist?.value, 80) ?? plainText(ii.extmetadata?.Credit?.value, 80) ?? 'Wikimedia Commons',
+          license:     lic?.label ?? plainText(ii.extmetadata?.LicenseShortName?.value, 30),
+        } satisfies MediaItem;
+      });
   } catch { return []; }
 }
 
@@ -178,7 +198,7 @@ async function fetchYouTube(query: string, locale: string, key: string): Promise
     });
     if (!res.ok) return [];
     const data = await res.json() as {
-      items?: { id?: { videoId?: string }; snippet?: { title?: string; thumbnails?: { medium?: { url?: string } }; publishedAt?: string } }[]
+      items?: { id?: { videoId?: string }; snippet?: { title?: string; channelTitle?: string; thumbnails?: { medium?: { url?: string } }; publishedAt?: string } }[]
     };
     return (data.items ?? [])
       .filter(it => it.id?.videoId)
@@ -189,6 +209,7 @@ async function fetchYouTube(query: string, locale: string, key: string): Promise
         thumbnail: it.snippet?.thumbnails?.medium?.url,
         source:    'youtube',
         year:      it.snippet?.publishedAt?.slice(0, 4),
+        attribution: plainText(it.snippet?.channelTitle, 60) ? `Canale ${plainText(it.snippet?.channelTitle, 60)}` : 'YouTube',
       } satisfies MediaItem));
   } catch { return []; }
 }
@@ -204,23 +225,26 @@ async function fetchEuropeana(query: string, key: string): Promise<MediaItem[]> 
       thumbnail: 'true',
       type:      'IMAGE',
       profile:   'minimal',
+      reusability: 'open',   // A8: solo contenuti riutilizzabili (CC0, pubblico dominio, CC BY, CC BY-SA)
     });
     const res = await fetch(`https://api.europeana.eu/record/v2/search.json?${params}`, {
       signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return [];
     const data = await res.json() as {
-      items?: { id?: string; title?: string[]; edmPreview?: string[]; year?: string[]; guid?: string }[]
+      items?: { id?: string; title?: string[]; edmPreview?: string[]; year?: string[]; guid?: string; dataProvider?: string[]; rights?: string[] }[]
     };
     return (data.items ?? [])
       .filter(it => it.edmPreview?.[0])
       .map(it => ({
-        type:      'image',
-        title:     it.title?.[0] ?? query,
-        url:       it.guid ?? `https://www.europeana.eu/item${it.id}`,
-        thumbnail: it.edmPreview![0],
-        source:    'europeana',
-        year:      it.year?.[0],
+        type:        'image',
+        title:       it.title?.[0] ?? query,
+        url:         it.guid ?? `https://www.europeana.eu/item${it.id}`,
+        thumbnail:   it.edmPreview![0],
+        source:      'europeana',
+        year:        it.year?.[0],
+        attribution: viaAttribution(it.dataProvider, 'Europeana'),   // A7: istituzione di origine, non solo "Europeana"
+        license:     licenseInfo(it.rights)?.label,
       } satisfies MediaItem));
   } catch { return []; }
 }
@@ -231,19 +255,22 @@ async function fetchDPLA(query: string, key: string): Promise<MediaItem[]> {
     const params = new URLSearchParams({
       q:         query,
       api_key:   key,
-      page_size: '5',
-      fields:    'id,sourceResource,object',
+      page_size: '15',      // si filtra per licenza aperta: serve margine
+      fields:    'id,sourceResource,object,dataProvider,rights',
     });
     const res = await fetch(`https://api.dp.la/v2/items?${params}`, {
       signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return [];
     const data = await res.json() as {
-      docs?: { id?: string; object?: string; sourceResource?: { title?: string[]; date?: { displayDate?: string }; description?: string[] } }[]
+      docs?: { id?: string; object?: string; dataProvider?: string | string[]; rights?: string | string[]; sourceResource?: { title?: string[]; date?: { displayDate?: string }; description?: string[] } }[]
     };
-    return (data.docs ?? [])
-      .filter(d => d.object)
-      .map(d => ({
+    // A8: DPLA mescola contenuti con diritti diversi; si tengono solo quelli con licenza aperta dichiarata (campo rights).
+    const out: MediaItem[] = [];
+    for (const d of data.docs ?? []) {
+      const lic = licenseInfo(d.rights);
+      if (!d.object || !lic?.open) continue;
+      out.push({
         type:        'image',
         title:       d.sourceResource?.title?.[0] ?? query,
         url:         `https://dp.la/item/${d.id}`,
@@ -251,7 +278,11 @@ async function fetchDPLA(query: string, key: string): Promise<MediaItem[]> {
         source:      'dpla',
         year:        d.sourceResource?.date?.displayDate?.slice(0, 4),
         description: d.sourceResource?.description?.[0],
-      } satisfies MediaItem));
+        attribution: viaAttribution(d.dataProvider, 'DPLA'),
+        license:     lic.label,
+      });
+    }
+    return out.slice(0, 5);
   } catch { return []; }
 }
 
@@ -269,16 +300,22 @@ async function fetchSmithsonian(query: string, key: string): Promise<MediaItem[]
     });
     if (!res.ok) return [];
     const data = await res.json() as {
-      response?: { rows?: { id?: string; title?: string; content?: { descriptiveNonRepeating?: { online_media?: { media?: { thumbnail?: string }[] }; record_link?: string } } }[] }
+      response?: { rows?: { id?: string; title?: string; content?: { descriptiveNonRepeating?: { online_media?: { media?: { thumbnail?: string; usage?: { access?: string } }[] }; record_link?: string; data_source?: string } } }[] }
     };
+    // A8: Open Access = CC0, ma alcuni file riportano "Usage conditions apply": si scartano quelli con condizioni esplicite.
     return (data.response?.rows ?? [])
-      .filter(r => r.content?.descriptiveNonRepeating?.online_media?.media?.[0]?.thumbnail)
+      .filter(r => {
+        const m = r.content?.descriptiveNonRepeating?.online_media?.media?.[0];
+        return m?.thumbnail && (!m.usage?.access || /^cc0$/i.test(m.usage.access));
+      })
       .map(r => ({
-        type:      'image',
-        title:     r.title ?? query,
-        url:       r.content?.descriptiveNonRepeating?.record_link ?? `https://collections.si.edu/search/results.htm?q=${encodeURIComponent(query)}`,
-        thumbnail: r.content!.descriptiveNonRepeating!.online_media!.media![0].thumbnail,
-        source:    'smithsonian',
+        type:        'image',
+        title:       r.title ?? query,
+        url:         r.content?.descriptiveNonRepeating?.record_link ?? `https://collections.si.edu/search/results.htm?q=${encodeURIComponent(query)}`,
+        thumbnail:   r.content!.descriptiveNonRepeating!.online_media!.media![0].thumbnail,
+        source:      'smithsonian',
+        attribution: plainText(r.content?.descriptiveNonRepeating?.data_source, 80) ?? 'Smithsonian Institution',
+        license:     'CC0',
       } satisfies MediaItem));
   } catch { return []; }
 }
@@ -299,18 +336,25 @@ async function fetchOpenVerse(query: string, key?: string): Promise<MediaItem[]>
     });
     if (!res.ok) return [];
     const data = await res.json() as {
-      results?: { id?: string; title?: string; url?: string; thumbnail?: string; creator?: string }[]
+      results?: { id?: string; title?: string; url?: string; thumbnail?: string; creator?: string; foreign_landing_url?: string; license?: string; license_version?: string; license_url?: string; provider?: string; source?: string }[]
     };
     return (data.results ?? [])
       .filter(r => r.url)
-      .map(r => ({
-        type:        'image',
-        title:       r.title ?? query,
-        url:         r.url!,
-        thumbnail:   r.thumbnail ?? r.url,
-        source:      'openverse',
-        description: r.creator,
-      } satisfies MediaItem));
+      .map(r => {
+        const lic = licenseInfo(r.license_url) ?? licenseInfo(`CC ${r.license ?? ''} ${r.license_version ?? ''}`.trim());
+        const origin = plainText(r.source ?? r.provider, 40);
+        const creator = plainText(r.creator, 60);
+        return {
+          type:        'image',
+          title:       r.title ?? query,
+          url:         r.foreign_landing_url ?? r.url!,   // pagina d'origine (con autore e licenza), non il file grezzo
+          thumbnail:   r.thumbnail ?? r.url,
+          source:      'openverse',
+          description: r.creator,
+          attribution: creator ? (origin ? `${creator} via ${origin}` : creator) : (origin ?? 'OpenVerse'),
+          license:     lic?.label,
+        } satisfies MediaItem;
+      });
   } catch { return []; }
 }
 
