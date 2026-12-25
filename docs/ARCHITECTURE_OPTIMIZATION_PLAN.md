@@ -642,7 +642,7 @@ Sprint 3 — Medi (roadmap 3–6 mesi)
 
 ## Registro avanzamento e azioni in sospeso
 
-> **Regola:** ogni azione lasciata in sospeso va scritta qui (e in memoria: `project_pending_backlog.md`) nel momento in cui nasce, non a fine sessione. Aggiornare lo stato a ogni passo. Ultimo aggiornamento: 25/12/2026 (G1, P14 e G2 fase 1 in produzione; G2 fase 2 su staging).
+> **Regola:** ogni azione lasciata in sospeso va scritta qui (e in memoria: `project_pending_backlog.md`) nel momento in cui nasce, non a fine sessione. Aggiornare lo stato a ogni passo. Ultimo aggiornamento: 25/12/2026 (G1, P14 e G2 fase 1 in produzione; G2 fase 2 in produzione e attiva).
 
 ### Completato e in produzione
 
@@ -659,7 +659,7 @@ Sprint 3 — Medi (roadmap 3–6 mesi)
 | Voce | Stato | Prossimo passo |
 |------|-------|----------------|
 | G2 fase 1 — registro modelli AI, failover con quarantena, `/api/ai-health` | **In produzione dal 25/12/2026** (tag prod-backup-20261225-173515). `_models.ts` (registro unico), quarantena nel DO (istanza `model-health`), classificazione errori (5028/5007/5035, Groq decommissioned/404), timeout fallback (P15), `summarize` sul registro (P16: 502 → 200). 25 test unitari ok. Collaudo staging: 5/5 candidati OK; `llama-3.3-70b-versatile` (non verificato) rilevato come inesistente e rimosso. **Prova dal vivo del failover Groq riuscita su staging** con `GROQ_MODEL` finto: chat 200 da groq (3,7 s la prima, 1,1 s la seconda) e modello finto in quarantena; variabile poi rimossa. Verifica produzione: `/api/ai-health` 404 (senza segreto), `summarize` 200, analisi 200 groq, chat 401 senza token (C6). Admin Guide v1.11 | Nessuna |
-| G2 fase 2 — controllo giornaliero + segnalazioni | Codice su **staging** dal 25/12/2026 (non ancora in produzione): `/api/ai-health?catalog=1` e `?probe=` (prova di qualita': JSON valido + risposta corretta in italiano), `scripts/ai-model-watch/` (13 test unitari), workflow `ai-model-watch.yml` (cron 06:17 UTC + avvio manuale con dry_run). Issue unica `ai-model-watch` se un modello e' gone/error; PR verso staging che aggiunge IN CODA al registro un modello nuovo che supera la prova (max 1 per giro, max 2 aperte; PR chiusa = non riproposto). Collaudato su staging: catalogo (2 Groq, 22 Workers AI), probe (ok e gone riconosciuti), dry-run completo. Admin Guide v1.12 (§5.5) | (1) approvazione e promozione in produzione (il cron parte solo da main); poi azioni di Nicola: (2) `AI_HEALTH_SECRET` in Cloudflare Pages produzione + redeploy; (3) stesso valore nei GitHub Secrets; (4) Settings > Actions > General: spuntare "Allow GitHub Actions to create and approve pull requests"; (5) notifiche Issues/PR del repo; (6) primo giro manuale con dry_run=true, poi dry_run=false |
+| G2 fase 2 — controllo giornaliero + segnalazioni | **In produzione e attiva dal 25/12/2026** (main 1e55e5e). `AI_HEALTH_SECRET` impostata in Cloudflare produzione e nei GitHub Secrets, permesso PR attivato, notifiche email verificate. Collaudo reale: giro dry_run OK, giro reale OK (modelli tutti ok, PR #1 aperta verso staging per `allam-2-7b`). Percorso Issue non ancora visto dal vivo (scatta solo con un modello ritirato). Admin Guide v1.12 (§5.5) | Decisione di Nicola su PR #1 (modello piccolo, orientato all'arabo: probabilmente da chiudere). Cron attivo ogni giorno 06:17 UTC |
 
 ### Da fare, in ordine (decisi con Nicola)
 
