@@ -190,6 +190,28 @@ export interface MeterEnv {
   VITE_SUPABASE_ANON_KEY?: string;
 }
 
+/** Ruolo dichiarato nel payload del JWT (senza verificarlo: la verifica la fa Supabase). null se non e' un JWT. */
+function jwtRole(token: string): string | null {
+  try {
+    const p = token.split('.')[1];
+    if (!p) return null;
+    const json = atob(p.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(p.length / 4) * 4, '='));
+    const role = (JSON.parse(json) as { role?: unknown }).role;
+    return typeof role === 'string' ? role : null;
+  } catch { return null; }
+}
+
+/** true se un 401/403 di Supabase dipende dal TOKEN DELL'UTENTE e quindi la chat richiede un nuovo accesso.
+ *  - JWT scaduto o non valido (PGRST301/PGRST303, bad_jwt, "JWT expired"): problema dell'utente.
+ *  - 42501 "permission denied": problema dell'utente se il token NON dichiara il ruolo "authenticated" (chiave pubblica usata
+ *    come token, token anonimo: chi non ha fatto login non deve passare); se lo dichiara, manca un permesso alla funzione: configurazione.
+ *  - Tutto il resto ("Invalid API key" = chiave pubblica sbagliata nel server, ecc.): configurazione, non si blocca nessuno (fail-open + log). */
+export function isUserTokenProblem(body: string, token = ''): boolean {
+  if (/PGRST30[13]|bad_jwt|\bjwt\b|token is expired|invalid token/i.test(body)) return true;
+  if (/42501|permission denied/i.test(body)) return jwtRole(token) !== 'authenticated';
+  return false;
+}
+
 export async function meterAiUsage(
   request: Request,
   env: MeterEnv,
@@ -214,8 +236,13 @@ export async function meterAiUsage(
       body: JSON.stringify({ p_kind: kind, p_limit: enforce ? limit : 0 }),
       signal: AbortSignal.timeout(3000),
     });
-    if (res.status === 401 || res.status === 403) return enforce ? { kind: 'auth_required' } : { kind: 'ok' };
-    if (!res.ok) throw new Error(`Supabase RPC HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    if (!res.ok) {
+      const body = (await res.text()).slice(0, 300);
+      // P13: 401/403 non significano sempre "token dell'utente non valido". Se la colpa e' della configurazione
+      // (chiave pubblica sbagliata, permessi della funzione) bloccare la chat per tutti sarebbe un danno: fail-open + log.
+      if ((res.status === 401 || res.status === 403) && isUserTokenProblem(body, token)) return enforce ? { kind: 'auth_required' } : { kind: 'ok' };
+      throw new Error(`Supabase RPC HTTP ${res.status}: ${body.slice(0, 200)}`);
+    }
     const rows = await res.json() as Array<{ used: number; allowed: boolean; chat_used?: number; exempt?: boolean }>;
     const row = Array.isArray(rows) ? rows[0] : undefined;
     if (!row) throw new Error('risposta RPC vuota');
