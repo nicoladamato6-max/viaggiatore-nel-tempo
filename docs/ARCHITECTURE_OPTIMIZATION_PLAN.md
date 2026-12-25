@@ -251,6 +251,8 @@ await supabase.from('ai_usage')
 
 ### A1 — CF KV cache per entity-media
 
+> **Stato 26/12/2026: A1 realizzato con la Cache API invece di KV (su staging, in attesa di promozione).** Motivo: il KV gratuito ha 1.000 scritture al giorno (condivise con l'aggiornamento eventi) e chiunque potrebbe consumarle cercando titoli casuali; la Cache API non ha quel limite. Verificato su staging (pages.dev): prima richiesta 3,4 s `MISS`, poi 0,25-0,3 s `HIT`, contenuto identico, varianti di maiuscole/spazi = stessa voce, lingua diversa = voce diversa. 15 test (funzioni pure + gestore con cache e sorgenti simulate). Non si memorizzano risposte senza elementi; durata 1 h se YouTube manca. Limite noto: cache per datacenter, non globale.
+
 **Problema:** 8 chiamate parallele per ogni apertura InfoPanel, senza cache. YouTube esaurisce in ore.
 
 **Implementazione:**
@@ -295,6 +297,10 @@ await env.VIAGGIATORE_KV.put(cacheKey, JSON.stringify(result), { expirationTtl: 
 ---
 
 ### A3 — Restrizione YouTube API key e proxy MapTiler
+
+> **Stato 26/12/2026: A3a FATTO, con una correzione del piano.** La restrizione per HTTP referrer descritta sotto NON e' applicabile: la chiave YouTube e' usata dal server (`functions/api/entity-media.ts`), che non invia Referer, e Google rifiuterebbe le chiamate (i video sparirebbero senza errori). Applicata invece la **restrizione all'API** (solo YouTube Data API v3) in Google Cloud; chiave assente dal bundle pubblico; verificato: 4 video per ogni ricerca prima e dopo. A3b (proxy MapTiler) ancora da fare: li' la chiave e' davvero nel bundle (`VITE_MAPTILER_KEY`), quindi per MapTiler vale la restrizione per referrer.
+
+> **Stato 26/12/2026: A3b FATTO senza proxy.** Il proxy proposto sotto NON e' stato realizzato: il globo carica centinaia di tile di terreno per vista e passarle da una Pages Function consumerebbe in fretta il limite gratuito di richieste dei Workers (stima, non misurata). Applicata invece la restrizione **Allowed HTTP origins** di MapTiler (solo i due domini del sito, senza localhost ne' wildcard). Verificato: 200 da produzione e staging, 403 da sito estraneo, da altro pages.dev e senza Origin. **Alla commercializzazione (nuova voce C8):** il piano gratuito MapTiler e' per uso non commerciale e ha limiti mensili (100k richieste, 2k sessioni 3D); passare a Flex (30 USD/mese) e confermare con MapTiler l'uso commerciale.
 
 **Problema A:** YouTube API key non ristretta → può essere usata da chiunque.
 **Problema B:** `VITE_MAPTILER_KEY` hardcodata nel bundle JS → visibile a chiunque.
