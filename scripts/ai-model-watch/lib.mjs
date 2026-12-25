@@ -90,6 +90,8 @@ export function renderPrBody(provider, id, probe) {
     '',
     '**Cosa cambia:** una sola riga in `functions/api/_models.ts`. Il modello e\' aggiunto **in coda** al registro: viene usato solo se quelli prima di lui non sono disponibili. Non sostituisce nessun modello approvato.',
     '',
+    '**Prima del Merge:** la prova controlla solo che il modello risponda e produca JSON valido. Verificare a mano che sia adatto (dimensione, lingua, specializzazione): un modello piccolo o specializzato in un\'altra lingua puo\' superarla ma rispondere male alle domande di storia.',
+    '',
     '**Come procedere**',
     '1. Fare Merge su `staging` (deploy automatico su staging, mai su produzione).',
     '2. Su staging aprire `/api/ai-health`: tutti i modelli devono essere `ok`. Provare la chat.',

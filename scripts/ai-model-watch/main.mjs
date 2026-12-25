@@ -129,8 +129,13 @@ async function discover() {
     writeFileSync(REGISTRY_FILE, appendToRegistry(readFileSync(REGISTRY_FILE, 'utf8'), provider === 'groq' ? 'groq' : 'workersAi', id));
     git(['add', REGISTRY_FILE]);
     git(['-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '-m', `feat: proposta modello AI ${id} (${provider}) in coda al registro\n\nTrovato dal controllo giornaliero ai-model-watch.`]);
-    git(['push', 'origin', branch]);
-    const url = gh(['pr', 'create', '--base', 'staging', '--head', branch, '--title', `Proposta modello AI: ${id}`, '--label', LABEL, '--body-file', '-'], renderPrBody(provider, id, p)).trim();
+    git(['push', '--force', 'origin', branch]);              // solo branch ai-model-watch/*: permette di ripetere un tentativo fallito
+    let url;
+    try {
+      url = gh(['pr', 'create', '--base', 'staging', '--head', branch, '--title', `Proposta modello AI: ${id}`, '--label', LABEL, '--body-file', '-'], renderPrBody(provider, id, p)).trim();
+    } catch (e) {
+      throw new Error(`creazione della Pull Request non riuscita. Se l'errore dice che le Actions non possono creare Pull Request: Settings > Actions > General > spuntare "Allow GitHub Actions to create and approve pull requests". Il branch ${branch} e' gia' stato pubblicato. Dettaglio: ${e instanceof Error ? e.message : String(e)}`);
+    }
     say(`Pull Request aperta: ${url}`);
     return;                                  // al massimo una proposta per giro
   }
