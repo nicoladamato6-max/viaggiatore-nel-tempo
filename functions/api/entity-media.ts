@@ -4,6 +4,7 @@
 // Sorgenti con chiave gratuita: YouTube, Europeana, DPLA, Smithsonian, OpenVerse
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { checkRateLimit } from './_shared';
+import { baseTtl, cacheRequestFor, ttlFor } from './_mediaCache';
 
 interface MediaEnv {
   YOUTUBE_API_KEY?:     string;
@@ -14,6 +15,7 @@ interface MediaEnv {
   VIAGGIATORE_KV?:      any;
   RATE_LIMITER?:        import("./_shared").RateLimiterNamespace;
   RL_ENTITY_MEDIA?:     string;  // Rate limit soglia (default: 30 req/min)
+  MEDIA_CACHE_TTL?:     string;  // Durata cache in secondi (default 86400 = 24 h; 0 = cache spenta)
 }
 
 interface MediaItem {
@@ -29,6 +31,7 @@ interface MediaItem {
 interface PagesContext {
   request: Request;
   env: MediaEnv;
+  waitUntil?: (p: Promise<unknown>) => void;
 }
 
 function cors(status = 200) {
@@ -47,6 +50,14 @@ function jsonRes(data: unknown, status = 200) {
     status,
     headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
   });
+}
+
+/** Risposta al client: X-Cache indica se arriva dalla cache; il browser puo' tenerla 5 minuti (la copia in cache dura di piu'). */
+function withCacheHeaders(res: Response, state: 'HIT' | 'MISS' | 'BYPASS'): Response {
+  const out = new Response(res.body, res);
+  out.headers.set('X-Cache', state);
+  out.headers.set('Cache-Control', 'public, max-age=300');
+  return out;
 }
 
 function interleave(...arrays: MediaItem[][]): MediaItem[] {
@@ -304,7 +315,7 @@ async function fetchOpenVerse(query: string, key?: string): Promise<MediaItem[]>
 }
 
 // ── Handler principale ────────────────────────────────────────────────────────
-export async function onRequest({ request, env }: PagesContext) {
+export async function onRequest({ request, env, waitUntil }: PagesContext) {
   if (request.method === 'OPTIONS') return cors();
   if (request.method !== 'GET') return jsonRes({ error: 'Method not allowed' }, 405);
 
@@ -317,6 +328,17 @@ export async function onRequest({ request, env }: PagesContext) {
 
   if (!title) return jsonRes({ error: 'title required' }, 400);
 
+  // A1: cache delle risposte (Cache API di Cloudflare). Fail-open: qualsiasi errore della cache = si interrogano le sorgenti.
+  const base = baseTtl(env.MEDIA_CACHE_TTL);
+  const cache: Cache | undefined = (globalThis as { caches?: { default?: Cache } }).caches?.default;
+  const cacheKey = cache && base > 0 ? cacheRequestFor(locale, title) : null;
+  if (cache && cacheKey) {
+    try {
+      const hit = await cache.match(cacheKey);
+      if (hit) return withCacheHeaders(hit, 'HIT');
+    } catch (e) { console.error(`[media-cache] lettura fallita: ${e instanceof Error ? e.message : String(e)}`); }
+  }
+
   const [archive, met, wikimedia, youtube, europeana, dpla, smithsonian, openverse] = await Promise.all([
     fetchArchive(title, locale),
     fetchMet(title),
@@ -328,6 +350,13 @@ export async function onRequest({ request, env }: PagesContext) {
     fetchOpenVerse(title, env.OPENVERSE_API_KEY),
   ]);
 
-  const items = interleave(youtube, met, wikimedia, archive, europeana, dpla, smithsonian, openverse);
-  return jsonRes({ items: items.slice(0, 12) });
+  const items = interleave(youtube, met, wikimedia, archive, europeana, dpla, smithsonian, openverse).slice(0, 12);
+  const ttl = ttlFor(base, items.length, !!env.YOUTUBE_API_KEY, youtube.length);
+  const body = JSON.stringify({ items });
+  if (cache && cacheKey && ttl > 0) {
+    const stored = new Response(body, { headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Cache-Control': `public, max-age=${ttl}` } });
+    const put = cache.put(cacheKey, stored).catch(e => console.error(`[media-cache] scrittura fallita: ${e instanceof Error ? e.message : String(e)}`));
+    if (waitUntil) waitUntil(put); else await put;
+  }
+  return withCacheHeaders(new Response(body, { headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' } }), cacheKey && ttl > 0 ? 'MISS' : 'BYPASS');
 }
