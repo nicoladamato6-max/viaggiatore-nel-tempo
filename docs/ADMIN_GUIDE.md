@@ -455,6 +455,8 @@ relevanceLanguage = {locale}
 | GitHub Secret | `VITE_MAPTILER_KEY` |
 | Dashboard | cloud.maptiler.com |
 | Come rinnovare | cloud.maptiler.com -> Account -> Keys -> Create new key |
+| Restrizione (A3b, 26/12/2026) | La chiave e' **visibile nel bundle JavaScript** (build-time, inevitabile per CesiumJS lato browser): e' protetta con **Allowed HTTP origins** (cloud.maptiler.com/account/keys/ -> Edit): `viaggiatore-nel-tempo.pages.dev` e `test-viaggiatore-nel-tempo.pages.dev`, senza protocollo ne' porta. NON usare `*.pages.dev` (aprirebbe a ogni sito pages.dev) ne' `localhost` (non e' sicurezza reale su una chiave di produzione: da `localhost` il terreno 3D non carica, e' voluto). Verificato: 200 da produzione e staging, 403 da siti estranei, senza Origin e da altri pages.dev. E' una barriera contro la copia casuale: uno script che falsifica l'header Origin puo' aggirarla |
+| Limiti piano gratuito (verificati 26/12/2026) | 1 chiave, 100.000 richieste API/mese, 5.000 sessioni/mese, 2.000 sessioni 3D/mese; a esaurimento il servizio si ferma fino al mese successivo. Il piano e' "suitable for testing, PoC, prototyping, personal, or non-commercial use" e richiede il logo MapTiler sulla mappa: con utenti paganti serve il piano **Flex (30 USD/mese + IVA)**; da confermare con MapTiler che copra l'uso commerciale |
 
 ### 4.12 GPlates Web Service (mappe paleografiche)
 
@@ -899,6 +901,7 @@ _v1.9: G1 — budget globale dei token Groq (`GROQ_BUDGET`, `GROQ_TPM`, `GROQ_MA
 _v1.10: P14 — fallback Workers AI corretto: modelli validi nel piano Free, lista di ripiego, `AI_FALLBACK_MODEL`_
 _v1.11: G2 fase 1 — registro modelli (`_models.ts`), failover con quarantena, `/api/ai-health`, timeout del fallback (P15), `/api/summarize` sul registro (P16)_
 _v1.12: G2 fase 2 — controllo giornaliero (`ai-model-watch.yml`, §5.5): Issue se un modello e' ritirato, Pull Request verso staging per modelli nuovi; `/api/ai-health?catalog=1` e `?probe=`; segreto GitHub `AI_HEALTH_SECRET` (§6.2)_
+_v1.16: A3b — chiave MapTiler protetta con Allowed HTTP origins (§4.11), limiti del piano gratuito e nota sull'uso commerciale_
 _v1.15: A3a — chiave YouTube limitata alla sola API YouTube Data v3 (§4.1); spiegato perche' referrer/IP non vanno usati con una chiave server-side_
 _v1.14: A2 — monitoraggio UptimeRobot (3 monitor, §7.5) e workflow `supabase-keepalive.yml` (§6.3). UptimeRobot: piano gratuito, uso commerciale ammesso dai termini (verificato 25/12/2026), nessuna garanzia che resti gratuito: rivalutare alla commercializzazione_
 _v1.13: P13 — il metering distingue i 401/403 dovuti al token utente da quelli di configurazione (fail-open con log); nuova riga in §8.1_
