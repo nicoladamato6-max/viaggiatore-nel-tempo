@@ -309,8 +309,13 @@ export const onRequestPost = async (context: { request: Request; env: ChatEnv; w
     for (const m of probe.split(',').map(x => x.trim()).filter(Boolean)) {
       const t = Date.now();
       try {
-        const r = await context.env.AI.run(m, { messages: [{ role: 'user', content: 'Rispondi in italiano con una frase breve: qual e la capitale della Francia?' }], max_tokens: 40 }) as any;
-        out[m] = { ok: true, ms: Date.now() - t, sample: String(r?.response ?? r?.generated_text ?? JSON.stringify(r)).slice(0, 120) };
+        const real = context.request.headers.get('X-Probe-Real');
+        const ent: EntityContext = { title: 'Fondazione di Siracusa', description: 'colonia corinzia', year: -733, category: 'storia' };
+        const msgs = real
+          ? [{ role: 'system', content: buildAnalysisPrompt(ent, 'it') }, { role: 'user', content: 'ANALISI — entità correlate sulla mappa: Periandro, Olimpia, Archimede, Dionisio I.' }]
+          : [{ role: 'user', content: 'Rispondi in italiano con una frase breve: qual e la capitale della Francia?' }];
+        const r = await context.env.AI.run(m, { messages: msgs, max_tokens: real ? 1500 : 40 }) as any;
+        out[m] = { ok: true, ms: Date.now() - t, chars: cfText(r).length, sample: cfText(r).slice(0, 110) };
       } catch (e) { out[m] = { ok: false, ms: Date.now() - t, err: (e instanceof Error ? e.message : String(e)).slice(0, 160) }; }
     }
     return jsonRes({ probe: out });
