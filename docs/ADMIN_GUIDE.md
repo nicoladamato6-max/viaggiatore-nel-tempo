@@ -336,7 +336,7 @@ http://localhost:5173/**
 | Comportamento a quota esaurita | HTTP 403 `quotaExceeded` -> `fetchYouTube` ritorna `[]` -> graceful degradation |
 | Dashboard quota | console.cloud.google.com -> Progetto `handy-amp-171511` -> YouTube Data API v3 -> Quotas |
 | Come rinnovare la chiave | console.cloud.google.com -> Credentials -> API key -> Regenerate |
-| Attenzione | La chiave attuale non e' ristretta - prima della commercializzazione limitarla a HTTP referrer `viaggiatore-nel-tempo.pages.dev/*` |
+| Restrizione chiave (A3a, 26/12/2026) | La chiave ("Chiave API 1", progetto Google Cloud "My Project") e' **limitata alla sola API "YouTube Data API v3"**; "Restrizioni delle applicazioni" = Nessuna. **NON usare la restrizione per HTTP referrer ne' per indirizzo IP**: la chiave e' usata dal server (Pages Function, senza header Referer, con IP Cloudflare variabili) e i video sparirebbero in silenzio (`fetchYouTube` ritorna `[]` se Google risponde 403). La chiave non e' nel bundle JavaScript pubblico (verificato). Dopo ogni modifica alla chiave provare `/api/entity-media?title=<titolo nuovo>&locale=it`: deve contenere elementi con `source: youtube` |
 
 **Parametri usati nella chiamata:**
 ```
@@ -899,5 +899,6 @@ _v1.9: G1 — budget globale dei token Groq (`GROQ_BUDGET`, `GROQ_TPM`, `GROQ_MA
 _v1.10: P14 — fallback Workers AI corretto: modelli validi nel piano Free, lista di ripiego, `AI_FALLBACK_MODEL`_
 _v1.11: G2 fase 1 — registro modelli (`_models.ts`), failover con quarantena, `/api/ai-health`, timeout del fallback (P15), `/api/summarize` sul registro (P16)_
 _v1.12: G2 fase 2 — controllo giornaliero (`ai-model-watch.yml`, §5.5): Issue se un modello e' ritirato, Pull Request verso staging per modelli nuovi; `/api/ai-health?catalog=1` e `?probe=`; segreto GitHub `AI_HEALTH_SECRET` (§6.2)_
+_v1.15: A3a — chiave YouTube limitata alla sola API YouTube Data v3 (§4.1); spiegato perche' referrer/IP non vanno usati con una chiave server-side_
 _v1.14: A2 — monitoraggio UptimeRobot (3 monitor, §7.5) e workflow `supabase-keepalive.yml` (§6.3). UptimeRobot: piano gratuito, uso commerciale ammesso dai termini (verificato 25/12/2026), nessuna garanzia che resti gratuito: rivalutare alla commercializzazione_
 _v1.13: P13 — il metering distingue i 401/403 dovuti al token utente da quelli di configurazione (fail-open con log); nuova riga in §8.1_
