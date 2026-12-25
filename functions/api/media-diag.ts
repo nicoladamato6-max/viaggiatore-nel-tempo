@@ -6,11 +6,19 @@ export async function onRequest({ env }: { env: any }) {
   const out: any = {};
   const timed = async (f: () => Promise<any>) => { const t = Date.now(); try { return { ...(await f()), ms: Date.now() - t }; } catch (e) { return { error: e instanceof Error ? e.message : String(e), ms: Date.now() - t }; } };
 
-  out.dpla = await timed(async () => {
-    const r = await fetch(`https://api.dp.la/v2/items?${new URLSearchParams({ q, api_key: env.DPLA_API_KEY ?? '', page_size: '15', fields: 'id,sourceResource,object,dataProvider,rights' })}`, { signal: AbortSignal.timeout(8000) });
-    const j: any = await r.json();
-    return { status: r.status, n: j.docs?.length, rights: (j.docs ?? []).map((d: any) => d.rights).slice(0, 15), dataProviderType: typeof j.docs?.[0]?.dataProvider, hasObject: (j.docs ?? []).filter((d: any) => d.object).length };
-  });
+  out.dpla = {};
+  for (const [name, p] of Object.entries({
+    attuale: { page_size: '15', fields: 'id,sourceResource,object,dataProvider,rights' },
+    senza_fields: { page_size: '15' },
+    page5_fields: { page_size: '5', fields: 'id,sourceResource,object,dataProvider,rights' },
+    page15_senza_rights: { page_size: '15', fields: 'id,sourceResource,object,dataProvider' },
+  } as Record<string, Record<string, string>>)) {
+    out.dpla[name] = await timed(async () => {
+      const r = await fetch(`https://api.dp.la/v2/items?${new URLSearchParams({ q, api_key: env.DPLA_API_KEY ?? '', ...p })}`, { signal: AbortSignal.timeout(8000) });
+      const t = await r.text(); let j: any = {}; try { j = JSON.parse(t); } catch { /* */ }
+      return { status: r.status, body400: r.ok ? undefined : t.slice(0, 200).replace(/api_key=[^&"]+/g, 'api_key=***'), n: j.docs?.length, rights: (j.docs ?? []).map((d: any) => String(d.rights ?? '-').slice(0, 60)).slice(0, 15), rightsType: typeof j.docs?.[0]?.rights, sourceResourceRights: (j.docs ?? []).map((d: any) => JSON.stringify(d.sourceResource?.rights ?? '-').slice(0, 50)).slice(0, 4) };
+    });
+  }
   out.smithsonian = await timed(async () => {
     const r = await fetch(`https://api.si.edu/openaccess/api/v1.0/search?${new URLSearchParams({ q, api_key: env.SMITHSONIAN_API_KEY ?? '', rows: '5', online_media_type: 'Images' })}`, { signal: AbortSignal.timeout(8000) });
     const j: any = await r.json();
