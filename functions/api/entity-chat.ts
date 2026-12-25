@@ -302,24 +302,6 @@ async function callClaudeHaiku(
 export const onRequestOptions = async (): Promise<Response> => cors();
 
 export const onRequestPost = async (context: { request: Request; env: ChatEnv; waitUntil?: (p: Promise<unknown>) => void }): Promise<Response> => {
-  // PROBE-TEMPORANEO (da rimuovere): solo staging, elenca quali modelli Workers AI sono usabili nel piano Free.
-  const probe = context.request.headers.get('X-Probe-Models');
-  if (probe && context.env.ENVIRONMENT === 'staging' && context.env.AI) {
-    const out: Record<string, unknown> = {};
-    for (const m of probe.split(',').map(x => x.trim()).filter(Boolean)) {
-      const t = Date.now();
-      try {
-        const real = context.request.headers.get('X-Probe-Real');
-        const ent: EntityContext = { title: 'Fondazione di Siracusa', description: 'colonia corinzia', year: -733, category: 'storia' };
-        const msgs = real
-          ? [{ role: 'system', content: buildAnalysisPrompt(ent, 'it') }, { role: 'user', content: 'ANALISI — entità correlate sulla mappa: Periandro, Olimpia, Archimede, Dionisio I.' }]
-          : [{ role: 'user', content: 'Rispondi in italiano con una frase breve: qual e la capitale della Francia?' }];
-        const r = await context.env.AI.run(m, { messages: msgs, max_tokens: real ? 1500 : 40 }) as any;
-        out[m] = { ok: true, ms: Date.now() - t, chars: cfText(r).length, sample: cfText(r).slice(0, 110) };
-      } catch (e) { out[m] = { ok: false, ms: Date.now() - t, err: (e instanceof Error ? e.message : String(e)).slice(0, 160) }; }
-    }
-    return jsonRes({ probe: out });
-  }
   const rl = await checkRateLimit(context.request, 'entity-chat', context.env, parseInt(context.env.RL_ENTITY_CHAT ?? '20'), 60);
   if (rl) return rl;
 
@@ -371,9 +353,6 @@ export const onRequestPost = async (context: { request: Request; env: ChatEnv; w
       dbg.budget = ticket ? { ok: ticket.ok, delayMs: ticket.ok ? ticket.delayMs : undefined, retryAfterMs: ticket.ok ? undefined : ticket.retryAfterMs, level: ticket.level, cap: ticket.cap } : null;
       const later = (p: Promise<unknown>) => (context.waitUntil ? context.waitUntil(p) : void p.catch(() => {}));
       try {
-        if (isStaging && context.request.headers.get('X-Force-Fallback')) {
-          throw new GroqBusyError(5, 'fallback forzato (solo staging, per test)');
-        }
         if (ticket && !ticket.ok) {
           // Previsione: Groq non avra' token a sufficienza entro l'attesa massima. Niente chiamata destinata a fallire:
           // si passa al fallback (se c'e') oppure si risponde 429 con l'attesa esatta.
