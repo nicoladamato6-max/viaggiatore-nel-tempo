@@ -345,6 +345,10 @@ export const onRequestPost = async (context: { request: Request; env: ChatEnv; w
           raw = await callCloudflareAI(context.env, systemPrompt, history, question);
           usedModel = 'cloudflare-ai';
         } catch (cfErr) {
+          // P14: il fallback Workers AI non e' mai stato verificato in produzione. Il motivo va nei log (e, solo su staging, nel campo _groq).
+          const cfMsg = cfErr instanceof Error ? cfErr.message : String(cfErr);
+          console.error(`[entity-chat] fallback Workers AI fallito: ${cfMsg.slice(0, 300)}`);
+          dbg.fallbackError = cfMsg.slice(0, 300);
           // Se anche il fallback fallisce, all'utente serve il motivo originale (Groq saturo → attesa breve).
           throw groqErr instanceof GroqBusyError ? groqErr : cfErr;
         }
