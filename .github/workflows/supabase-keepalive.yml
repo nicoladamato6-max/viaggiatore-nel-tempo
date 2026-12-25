@@ -33,7 +33,15 @@ jobs:
             echo "Segreti Supabase (${{ matrix.target }}) mancanti nel repository."
             exit 1
           fi
-          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 --retry 2 --retry-delay 10 \
+          # Il progetto e' "vivo" se il database risponde: 200 (lettura riuscita) oppure 401 con codice 42501 (permesso di lettura
+          # negato al ruolo anonimo: succede su progetti nuovi senza GRANT espliciti, ma la risposta arriva da Postgres).
+          code=$(curl -sS -o /tmp/resp.json -w '%{http_code}' --max-time 30 --retry 2 --retry-delay 10 \
             "$SUPABASE_URL/rest/v1/profiles?select=id&limit=1" -H "apikey: $SUPABASE_KEY")
           echo "Supabase ${{ matrix.target }}: HTTP $code"
-          [ "$code" = "200" ]
+          if [ "$code" = "200" ]; then exit 0; fi
+          if [ "$code" = "401" ] && grep -q '42501' /tmp/resp.json; then
+            echo "Database sveglio (risposta 42501: manca il permesso di lettura al ruolo anonimo, non e' un guasto)."
+            exit 0
+          fi
+          echo "Risposta inattesa: $(head -c 200 /tmp/resp.json)"
+          exit 1
