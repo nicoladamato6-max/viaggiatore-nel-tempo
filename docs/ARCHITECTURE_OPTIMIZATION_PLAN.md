@@ -251,6 +251,8 @@ await supabase.from('ai_usage')
 
 ### A1 — CF KV cache per entity-media
 
+> **Stato 26/12/2026: A1 realizzato con la Cache API invece di KV (su staging, in attesa di promozione).** Motivo: il KV gratuito ha 1.000 scritture al giorno (condivise con l'aggiornamento eventi) e chiunque potrebbe consumarle cercando titoli casuali; la Cache API non ha quel limite. Verificato su staging (pages.dev): prima richiesta 3,4 s `MISS`, poi 0,25-0,3 s `HIT`, contenuto identico, varianti di maiuscole/spazi = stessa voce, lingua diversa = voce diversa. 15 test (funzioni pure + gestore con cache e sorgenti simulate). Non si memorizzano risposte senza elementi; durata 1 h se YouTube manca. Limite noto: cache per datacenter, non globale.
+
 **Problema:** 8 chiamate parallele per ogni apertura InfoPanel, senza cache. YouTube esaurisce in ore.
 
 **Implementazione:**

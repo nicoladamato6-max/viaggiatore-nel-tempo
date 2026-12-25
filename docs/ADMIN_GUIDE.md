@@ -147,6 +147,7 @@ Configurare separatamente per **Production** e **Preview**.
 | `RL_ENTITY_CHAT` | Variabile | Soglia rate limit `/api/entity-chat` (req/min per IP) | Default: `20`. Alzare a `60` dopo upgrade Groq paid |
 | `RL_SUMMARIZE` | Variabile | Soglia rate limit `/api/summarize` (req/min per IP) | Default: `10`. Alzare se si aumenta il tier AI |
 | `RL_ENTITY_MEDIA` | Variabile | Soglia rate limit `/api/entity-media` (req/min per IP) | Default: `30` |
+| `MEDIA_CACHE_TTL` | Variabile | Durata in secondi della cache di `/api/entity-media` (A1) | Default: `86400` (24 h). `0` = cache spenta. Se manca YouTube nella risposta la durata e' al massimo 3600 |
 | `RL_EVENTS` | Variabile | Soglia rate limit `/api/events` (req/min per IP) | Default: `60` |
 | `AI_CHAT_MONTHLY_LIMIT` | Variabile | Quota mensile di domande chat **per utente** (C6) | Default: `0` = nessun limite, solo misurazione. Mettere es. `5` per il piano free al lancio commerciale. Gli admin non sono mai bloccati |
 | `GROQ_MODEL` | Variabile | Modello Groq da provare per primo (G2), senza modificare il codice | Opzionale. Default: primo del registro (`functions/api/_models.ts`) |
@@ -194,7 +195,7 @@ Il codice del Durable Object sta in `workers/rate-limiter/` e viene pubblicato d
 |--------|------|------|---------------------|-------------|---------------|
 | `POST` | `/api/entity-chat` | No | `RL_ENTITY_CHAT` req/min (def. 20) | Chat AI su entita' storica | `GROQ_API_KEY`, `AI_MODEL`, `AI` (binding), `VIAGGIATORE_KV`, `RL_ENTITY_CHAT` |
 | `POST` | `/api/summarize` | No | `RL_SUMMARIZE` req/min (def. 10) | Briefing AI per Macchina del Tempo | `AI` (binding), `ANTHROPIC_API_KEY`, `AI_MODEL`, `VIAGGIATORE_KV`, `RL_SUMMARIZE` |
-| `GET` | `/api/entity-media` | No | `RL_ENTITY_MEDIA` req/min (def. 30) | Media aggregati da 8 sorgenti | `YOUTUBE_API_KEY`, `EUROPEANA_API_KEY`, `DPLA_API_KEY`, `SMITHSONIAN_API_KEY`, `OPENVERSE_API_KEY`, `VIAGGIATORE_KV`, `RL_ENTITY_MEDIA` |
+| `GET` | `/api/entity-media` | No | `RL_ENTITY_MEDIA` req/min (def. 30) | Media aggregati da 8 sorgenti, con **cache** (Cache API di Cloudflare, 24 h; header `X-Cache: HIT/MISS/BYPASS`, vedi §4.1) | `YOUTUBE_API_KEY`, `EUROPEANA_API_KEY`, `DPLA_API_KEY`, `SMITHSONIAN_API_KEY`, `OPENVERSE_API_KEY`, `VIAGGIATORE_KV`, `RL_ENTITY_MEDIA` |
 | `GET` | `/api/ai-health` | Staging: Basic Auth. Altrove: header `X-Health-Secret` | - | Stato dei modelli AI del registro (ok / gone / busy / error, tempi, quarantena). Con `?catalog=1`: candidati nuovi dai cataloghi Groq e Workers AI. Con `?probe=groq:<id>` o `?probe=workers-ai:<id>`: prova di qualita' di un solo candidato (JSON valido + risposta corretta in italiano), senza toccare la quarantena | `GROQ_API_KEY`, `AI` (binding), `AI_HEALTH_SECRET`, `RATE_LIMITER` |
 | `GET` | `/api/events` | No | `RL_EVENTS` req/min (def. 60) | Eventi da KV cache | `VIAGGIATORE_KV` (binding), `RL_EVENTS` |
 | `POST` | `/api/refresh` | JWT admin | - | Aggiorna eventi da Wikidata in KV | `VIAGGIATORE_KV` (binding), `JWT_SECRET` |
@@ -334,6 +335,7 @@ http://localhost:5173/**
 | Variabile env | `YOUTUBE_API_KEY` (CF Pages, server-side) |
 | Quota gratuita | 10.000 unita'/giorno (1 search = 100 unita' -> ~100 search/giorno) |
 | Comportamento a quota esaurita | HTTP 403 `quotaExceeded` -> `fetchYouTube` ritorna `[]` -> graceful degradation |
+| Cache (A1, 26/12/2026) | `/api/entity-media` memorizza la risposta per entita'+lingua nella **Cache API di Cloudflare** (non in KV: il KV gratuito ha solo 1.000 scritture/giorno, condivise con gli eventi). Chiave: titolo normalizzato (minuscolo, spazi singoli, max 200 caratteri) + lingua. Durata `MEDIA_CACHE_TTL` (def. 24 h); **1 h** se YouTube e' configurato ma senza risultati (quota esaurita o nessun video); **mai** per risposte senza alcun elemento. Il browser puo' tenere la risposta 5 minuti. La cache e' **per datacenter** (non globale) e si svuota da sola alla scadenza: dopo una modifica alla chiave o alle sorgenti, per vedere subito il risultato nuovo cercare un titolo mai usato o impostare `MEDIA_CACHE_TTL=0` e rifare il deploy. Effetto: le entita' piu' aperte consumano 100 unita' YouTube al giorno per datacenter invece di 100 a ogni apertura. Verifica: ripetere la stessa richiesta e guardare l'header `X-Cache` (prima `MISS`, poi `HIT`). Fail-open: se la cache non risponde si interrogano le sorgenti come prima |
 | Dashboard quota | console.cloud.google.com -> Progetto `handy-amp-171511` -> YouTube Data API v3 -> Quotas |
 | Come rinnovare la chiave | console.cloud.google.com -> Credentials -> API key -> Regenerate |
 | Restrizione chiave (A3a, 26/12/2026) | La chiave ("Chiave API 1", progetto Google Cloud "My Project") e' **limitata alla sola API "YouTube Data API v3"**; "Restrizioni delle applicazioni" = Nessuna. **NON usare la restrizione per HTTP referrer ne' per indirizzo IP**: la chiave e' usata dal server (Pages Function, senza header Referer, con IP Cloudflare variabili) e i video sparirebbero in silenzio (`fetchYouTube` ritorna `[]` se Google risponde 403). La chiave non e' nel bundle JavaScript pubblico (verificato). Dopo ogni modifica alla chiave provare `/api/entity-media?title=<titolo nuovo>&locale=it`: deve contenere elementi con `source: youtube` |
@@ -901,6 +903,7 @@ _v1.9: G1 — budget globale dei token Groq (`GROQ_BUDGET`, `GROQ_TPM`, `GROQ_MA
 _v1.10: P14 — fallback Workers AI corretto: modelli validi nel piano Free, lista di ripiego, `AI_FALLBACK_MODEL`_
 _v1.11: G2 fase 1 — registro modelli (`_models.ts`), failover con quarantena, `/api/ai-health`, timeout del fallback (P15), `/api/summarize` sul registro (P16)_
 _v1.12: G2 fase 2 — controllo giornaliero (`ai-model-watch.yml`, §5.5): Issue se un modello e' ritirato, Pull Request verso staging per modelli nuovi; `/api/ai-health?catalog=1` e `?probe=`; segreto GitHub `AI_HEALTH_SECRET` (§6.2)_
+_v1.17: A1 — cache di `/api/entity-media` (Cache API, `MEDIA_CACHE_TTL`, header `X-Cache`; §2.2, §2.3, §4.1)_
 _v1.16: A3b — chiave MapTiler protetta con Allowed HTTP origins (§4.11), limiti del piano gratuito e nota sull'uso commerciale_
 _v1.15: A3a — chiave YouTube limitata alla sola API YouTube Data v3 (§4.1); spiegato perche' referrer/IP non vanno usati con una chiave server-side_
 _v1.14: A2 — monitoraggio UptimeRobot (3 monitor, §7.5) e workflow `supabase-keepalive.yml` (§6.3). UptimeRobot: piano gratuito, uso commerciale ammesso dai termini (verificato 25/12/2026), nessuna garanzia che resti gratuito: rivalutare alla commercializzazione_
