@@ -426,6 +426,8 @@ const url = `https://archive.org/advancedsearch.php?q=${q}` +
 
 ### A9 — Error tracking con Sentry (free tier)
 
+> **Stato 26/12/2026: codice su staging (in attesa di promozione e delle azioni di Nicola su Sentry).** Differenze dal piano: (1) SDK v11, i cui valori predefiniti raccolgono utente/cookie/intestazioni/query -> spenti con `dataCollection` + ripulitore proprio (testato: 8 test unitari e prova nel browser con trasporto finto: payload senza utente, email, token, query); (2) regione UE obbligatoria (si sceglie alla creazione dell'organizzazione); (3) tetto di 20 eventi per sessione, filtro del rumore, ErrorBoundary con schermata di errore (prima schermo bianco); (4) source map caricate con `@sentry/cli` (non il plugin Vite, per non dipendere dalla compatibilita' con Vite 8) e cancellate prima del deploy, solo se c'e' il token. Senza `VITE_SENTRY_DSN` e' tutto un no-op. Admin Guide v1.19 (§4.15).
+
 **Problema:** Errori JS in produzione non vengono catturati centralmente. Per un prodotto commerciale, sapere quando e dove si rompe qualcosa è fondamentale.
 
 **Implementazione:**

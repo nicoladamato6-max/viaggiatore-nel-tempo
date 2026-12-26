@@ -10,6 +10,10 @@ export default defineConfig({
   define: {
     CESIUM_BASE_URL: JSON.stringify('/cesium/'),
   },
+  // A9: source map "nascoste" (senza riferimento nel JS) solo quando si caricano su Sentry; in CI vengono poi cancellate da dist.
+  build: {
+    sourcemap: process.env.SENTRY_AUTH_TOKEN ? 'hidden' : false,
+  },
   server: {
     proxy: {
       '/awmc': {

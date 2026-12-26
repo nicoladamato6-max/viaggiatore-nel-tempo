@@ -225,6 +225,8 @@ Node version:   20
 | `VITE_SUPABASE_URL` | `VITE_SUPABASE_URL` (prod) | URL progetto Supabase produzione |
 | `VITE_SUPABASE_ANON_KEY` | `VITE_SUPABASE_ANON_KEY` (prod) | Anon key Supabase produzione |
 | `VITE_MAPTILER_KEY` | `VITE_MAPTILER_KEY` | MapTiler API key |
+| `VITE_SENTRY_DSN` | `VITE_SENTRY_DSN` (prod e staging) | DSN del progetto Sentry (A9, §4.15). Se manca, Sentry e' spento (no-op) |
+| `VITE_APP_RELEASE` | (automatica: `github.sha`) | Versione del codice, associata agli errori e alle source map |
 
 > Le variabili `VITE_*` vengono hardcodate nel bundle JS al momento del build.
 > Per cambiarle e' necessario triggerare un nuovo build (push o `gh workflow run deploy.yml --ref main`).
@@ -500,6 +502,23 @@ Ogni elemento di `/api/entity-media` porta due campi: `attribution` (chi ha forn
 
 **Cosa NON e' coperto:** la striscia di immagini Wikipedia nella scheda Media (`fetchWikiImages` in `InfoPanel.tsx`) mostra le foto senza autore e licenza e collega al file grezzo anziche' alla pagina del file (P18 nel piano). **Verifica rapida:** `/api/entity-media?title=Pompei&locale=it` -> ogni elemento ha `attribution`; nessun elemento con licenza NC/ND. **Cache:** la chiave e' versionata (`/v2/`, in `_mediaCache.ts`): dopo modifiche al formato della risposta alzare il numero per non servire voci vecchie.
 
+### 4.15 Sentry - monitoraggio degli errori (A9)
+
+| Campo | Valore |
+|-------|--------|
+| Cosa fa | Riceve gli errori JavaScript che avvengono nel browser degli utenti (con stack, browser e pagina), cosi' si vedono senza che qualcuno li segnali |
+| Codice | `src/lib/sentry.ts` (inizializzazione), `src/lib/monitoring.ts` (protezione dei dati, testata), `src/components/ErrorFallback.tsx` (schermata di errore), `src/main.tsx` |
+| Attivazione | **Solo se il build ha `VITE_SENTRY_DSN`.** Senza, e' un no-op. In locale (`localhost`) e' sempre spento |
+| Ambienti | Un solo progetto Sentry: `environment` = `production`, `staging` (host che inizia per `test-`) |
+| Piano | Developer (gratuito): 5.000 errori/mese, 1 utente, 30 giorni di storico, avvisi via email, regione UE (Germania, `de.sentry.io`: **si sceglie alla creazione dell'organizzazione e non si cambia**). Condizioni verificate il 26/12/2026: uso "per scopi aziendali interni" ammesso, nessuna promessa che resti gratuito, comportamento a quota esaurita non documentato -> **non inserire una carta di credito** |
+| Tetto | Al massimo 20 eventi per sessione di pagina (un errore in ciclo non brucia la quota) |
+
+**Protezione dei dati (GDPR, minimizzazione).** Si inviano solo messaggio, stack, browser e pagina. Il SDK v11 raccoglie per default utente, cookie, intestazioni e query degli URL: sono **spenti** in `dataCollection`. In piu' `scrubEvent`/`scrubBreadcrumb` rimuovono utente, cookie, intestazioni, query e hash degli URL, email, token (JWT/Bearer) e chiavi; scartano i breadcrumb di console e delle chiamate di autenticazione; ignorano il rumore (estensioni del browser, `ResizeObserver`, `Script error`). Non si imposta mai l'utente (`setUser`), non c'e' replay ne' tracing. **Azione manuale in Sentry:** Settings -> Projects -> (progetto) -> Security & Privacy -> attivare *Prevent Storing of IP Addresses*. **Prima di commercializzare** citare Sentry (fornitore, regione UE, finalita': sicurezza e correzione dei difetti) nell'informativa privacy.
+
+**Source map (opzionali).** Con `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` e `SENTRY_PROJECT` nei GitHub Secrets, il workflow genera le source map "nascoste", le carica su Sentry (`@sentry/cli`, `https://de.sentry.io`, release = commit) e **le cancella da `dist` prima del deploy**. I due passaggi non bloccano mai il deploy (`continue-on-error` / `if` sul token). Senza source map gli stack sono illeggibili (codice minificato).
+
+**Verificare che funzioni:** aprire il sito, premere F12 -> Console e incollare `setTimeout(() => { throw new Error('Prova Sentry') })`: entro un minuto l'errore compare in Sentry -> Issues con l'ambiente giusto. Se non compare: DSN assente nel build (ridistribuire dopo aver impostato il segreto), blocco da parte di un'estensione/adblock, oppure quota esaurita.
+
 ---
 
 ## 5. AI - Backend LLM
@@ -622,6 +641,8 @@ Configurabili in: Repository -> Settings -> Secrets and variables -> Actions
 | `STAGING_TEST_PASS` | staging-deploy.yml | Password utente admin di test | Definita dall'owner |
 | `STAGING_BASIC_AUTH_USER` | staging-deploy.yml | Username Basic Auth staging | Definita dall'owner |
 | `STAGING_BASIC_AUTH_PASS` | staging-deploy.yml | Password Basic Auth staging | Definita dall'owner |
+| `VITE_SENTRY_DSN` | deploy.yml, staging-deploy.yml | DSN Sentry (A9). Per costruzione e' visibile nel bundle del sito: non e' un segreto forte | Sentry -> Settings -> Projects -> (progetto) -> Client Keys (DSN) |
+| `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, `SENTRY_PROJECT` | deploy.yml, staging-deploy.yml | **Opzionali:** servono solo a caricare le source map (stack leggibili). `SENTRY_ORG`/`SENTRY_PROJECT` sono gli *slug*; il token e' un *Organization Auth Token* | Sentry -> Settings -> Developer Settings -> Organization Tokens |
 | `AI_HEALTH_SECRET` | ai-model-watch.yml | Segreto per leggere `/api/ai-health` di produzione. **Stesso valore** della variabile Cloudflare Pages produzione omonima | Generare un testo casuale lungo (es. `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`) e inserirlo in entrambi i posti. Mai nel repository |
 
 ### 6.3 Workflow CI/CD
@@ -779,6 +800,7 @@ curl -X POST https://viaggiatore-nel-tempo.pages.dev/api/refresh \
 | Build GitHub Actions | github.com -> Repository -> Actions | Dopo ogni push | Build fallito |
 | Uptime Supabase | status.supabase.com | Passivo | Incidents |
 | Sito, API e database in tempo reale | UptimeRobot (uptimerobot.com, piano gratuito, account di Nicola): 3 monitor HTTP(s) ogni 5 min su `https://viaggiatore-nel-tempo.pages.dev`, `/api/events` e una lettura del database Supabase (`/rest/v1/profiles?select=id&limit=1&apikey=<chiave pubblica>`) | Continuo | Email al primo Down; guardare la dashboard dopo ogni deploy |
+| Errori JavaScript degli utenti | Sentry (regione UE, progetto "viaggiatore", piano gratuito: 5.000 errori/mese, 30 giorni): `https://de.sentry.io` -> Issues, filtro `environment:production` | Dopo ogni deploy e settimanale | Email di Sentry per ogni nuovo errore (regola di default) |
 | Pausa dei progetti Supabase gratuiti | Workflow `supabase-keepalive.yml` (GitHub Actions, ogni giorno 05:43 UTC, produzione e staging) | Automatico | Run rosso = email di GitHub (progetto in pausa, chiave cambiata o Supabase giu') |
 
 **Smoke test manuale produzione:**
@@ -815,6 +837,7 @@ curl -s "https://viaggiatore-nel-tempo.pages.dev/api/entity-media?title=Colosseo
 | Run rosso di *Controllo modelli AI*: `risponde 401` | Il segreto GitHub e quello Cloudflare sono diversi | Reimpostare lo stesso valore nei due posti |
 | Run rosso: `creazione della Pull Request non riuscita` | Le Actions non hanno il permesso di creare Pull Request | Settings -> Actions -> General -> spuntare *Allow GitHub Actions to create and approve pull requests*; poi rilanciare il run (il branch gia' pubblicato viene riscritto) |
 | Arriva una Issue `ai-model-watch` ma il sito funziona | Normale: il failover ha gia' escluso il modello ritirato | Seguire la procedura in §5.5 |
+| Gli errori non compaiono in Sentry | `VITE_SENTRY_DSN` assente nel build (le variabili VITE valgono solo dal deploy successivo), estensione/adblock sul browser di prova, sessione oltre i 20 eventi, quota mensile esaurita | Verificare il secret e ridistribuire; provare da finestra anonima senza estensioni (§4.15) |
 | Login non funziona | URL Supabase o Anon key errate nel bundle | Rebuild con secrets corretti: `gh workflow run deploy.yml --ref main` |
 | Build GitHub fallisce con "VITE_SUPABASE_URL_STAGING non configurato" | Secret mancante | Aggiungilo in Repository -> Settings -> Secrets |
 | Staging non si aggiorna | Branch `staging` non allineato o wrangler non ha permessi | Verifica `CLOUDFLARE_API_TOKEN` scope -> deve includere Pages:Edit |
@@ -909,6 +932,7 @@ Eseguire questa checklist prima del lancio pubblico a pagamento:
 - [ ] Configurare alert CF Pages su error rate > 1%
 - [ ] Monitorare Groq Usage settimanalmente
 - [ ] Verificare uptime Supabase su status.supabase.com
+- [ ] Sentry: attivare *Prevent Storing of IP Addresses*, controllare la quota (5.000 errori/mese) e citare Sentry nell'informativa privacy
 
 ---
 
@@ -925,6 +949,7 @@ _v1.9: G1 — budget globale dei token Groq (`GROQ_BUDGET`, `GROQ_TPM`, `GROQ_MA
 _v1.10: P14 — fallback Workers AI corretto: modelli validi nel piano Free, lista di ripiego, `AI_FALLBACK_MODEL`_
 _v1.11: G2 fase 1 — registro modelli (`_models.ts`), failover con quarantena, `/api/ai-health`, timeout del fallback (P15), `/api/summarize` sul registro (P16)_
 _v1.12: G2 fase 2 — controllo giornaliero (`ai-model-watch.yml`, §5.5): Issue se un modello e' ritirato, Pull Request verso staging per modelli nuovi; `/api/ai-health?catalog=1` e `?probe=`; segreto GitHub `AI_HEALTH_SECRET` (§6.2)_
+_v1.19: A9 — Sentry (errori JavaScript, regione UE, privacy by default, source map opzionali): §4.15, §6.2, §2.4, §7.5, checklist_
 _v1.18: A7+A8 — fonte e licenza su ogni media (§4.14); corretti Met (endpoint v1.1), DPLA (400 storico), Wikimedia (User-Agent); OpenVerse 429 (P19)_
 _v1.17: A1 — cache di `/api/entity-media` (Cache API, `MEDIA_CACHE_TTL`, header `X-Cache`; §2.2, §2.3, §4.1)_
 _v1.16: A3b — chiave MapTiler protetta con Allowed HTTP origins (§4.11), limiti del piano gratuito e nota sull'uso commerciale_

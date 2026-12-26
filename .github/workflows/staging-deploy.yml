@@ -11,6 +11,9 @@ on:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    # Sentry (A9): senza i segreti tutto cio' che segue e' un no-op e il deploy procede come prima.
+    env:
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
     steps:
       - name: Checkout
@@ -44,6 +47,23 @@ jobs:
           VITE_MAPTILER_KEY: ${{ secrets.VITE_MAPTILER_KEY }}
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL_STAGING }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY_STAGING }}
+          VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN }}
+          VITE_APP_RELEASE: ${{ github.sha }}
+
+      # Source map -> Sentry (solo se SENTRY_AUTH_TOKEN e' impostato). Mai bloccante per il deploy. Le .map non vanno MAI pubblicate.
+      - name: Source map -> Sentry
+        if: env.SENTRY_AUTH_TOKEN != ''
+        continue-on-error: true
+        env:
+          SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
+          SENTRY_URL: https://de.sentry.io
+        run: |
+          npx --yes @sentry/cli@2 sourcemaps inject dist
+          npx --yes @sentry/cli@2 sourcemaps upload --release "${{ github.sha }}" --url-prefix "~/" dist
+
+      - name: Rimuovi le source map dal deploy
+        run: find dist -name '*.map' -delete
 
       - name: Copy Cesium static assets to dist
         run: |
