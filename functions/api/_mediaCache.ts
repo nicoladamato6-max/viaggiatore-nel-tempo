@@ -26,7 +26,7 @@ export function normalizeLocale(locale: string): string {
 export function cacheRequestFor(locale: string, title: string): Request | null {
   const t = normalizeTitle(title);
   if (!t) return null;
-  return new Request(`https://entity-media-cache.invalid/v1/${normalizeLocale(locale)}/${encodeURIComponent(t)}`);
+  return new Request(`https://entity-media-cache.invalid/v2/${normalizeLocale(locale)}/${encodeURIComponent(t)}`);
 }
 
 /** Durata base in secondi da MEDIA_CACHE_TTL: vuota = 24 h, 0 = cache spenta, valore non valido = 24 h. */

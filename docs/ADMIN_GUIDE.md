@@ -364,6 +364,8 @@ relevanceLanguage = {locale}
 
 ### 4.3 DPLA - Digital Public Library of America
 
+> **Correzione 26/12/2026:** la richiesta usava `fields=id,sourceResource,object` e DPLA risponde **400** ("sourceResource is not an allowable value for fields"): la sorgente non ha mai funzionato. Ora non si invia `fields`. I dati hanno quasi sempre diritti `rightsstatements.org` (protetto, non chiaro); si mostrano **solo gli elementi con licenza aperta dichiarata** (CC0, pubblico dominio, CC BY, CC BY-SA), quindi i risultati sono pochi e dipendono dal tema. `dataProvider` e' un oggetto `{ name, @id }`.
+
 | Campo | Valore |
 |-------|--------|
 | Endpoint | `https://api.dp.la/v2/items` |
@@ -396,6 +398,7 @@ relevanceLanguage = {locale}
 | Quota anonima | ~5.000 req/giorno |
 | User-Agent inviato | `ViaggiatoreNelTempo/1.0` |
 | Filtro licenze | `commercial,modification` (solo immagini con licenza commerciale) |
+| **Stato 26/12/2026 (P19)** | Dal server Cloudflare le richieste anonime risultano **429 "Request was throttled"** (quota condivisa tra IP Cloudflare, attesa indicata ~17 ore): la sorgente oggi non restituisce nulla. L'API richiede la registrazione e un token **OAuth2** (client id/secret -> token a scadenza breve): il codice attuale invia `OPENVERSE_API_KEY` come Bearer statico e non gestisce il rinnovo. Da fare solo se la sorgente serve davvero |
 
 ### 4.6 Wikimedia Commons
 
@@ -425,6 +428,8 @@ relevanceLanguage = {locale}
 | Quota | Nessun limite ufficiale |
 | Costo | Gratuito |
 | Nota | Solo opere in pubblico dominio - sicuro per uso commerciale |
+| **Endpoint di ricerca (26/12/2026)** | `/public/collection/v1/search` e' stato **dismesso dal Met il 01/10/2026** (risponde 410): la sorgente non ha restituito risultati per circa tre mesi. Ora si usa `/public/collection/v1.1/search?...&limit=8` (risposta `{ total, objectIDs }`, paginata con offset/limit); il dettaglio dell'oggetto (`/v1/objects/{id}`) e' invariato |
+| Licenza | Solo oggetti Open Access (`isPublicDomain !== false`), mostrati come CC0 con credito "The Metropolitan Museum of Art" |
 
 ### 4.9 Wikipedia API (browser-side)
 
@@ -477,6 +482,23 @@ relevanceLanguage = {locale}
 | AWMC | Ancient World Mapping Center - cawm.lib.uiowa.edu |
 | Autenticazione | Nessuna |
 | Proxy | CF Pages Functions `/tiles/[[path]]` e `/awmc/[[path]]` (restituiscono 204 se il tile non esiste) |
+
+### 4.14 Licenze e attribuzioni dei media (A7+A8)
+
+Ogni elemento di `/api/entity-media` porta due campi: `attribution` (chi ha fornito o creato il contenuto) e `license` (etichetta breve: `CC0`, `Pubblico dominio`, `CC BY 4.0`, `CC BY-SA 2.5`...). Il pannello Media li mostra nella card (riga con fonte, anno, licenza; sotto il credito) e il piede del pannello rimanda alla pagina d'origine per le condizioni complete. La logica e' in `functions/api/_mediaLicense.ts` (testata); sono ammesse al riuso commerciale solo CC0, pubblico dominio, **CC BY** e **CC BY-SA** (NC, ND e "diritti riservati" no).
+
+| Sorgente | Credito mostrato | Licenza / filtro |
+|---|---|---|
+| Europeana | `Istituzione via Europeana` (da `dataProvider`) | `reusability=open` nella richiesta + etichetta da `rights` |
+| Internet Archive | autore (`creator`) o "Internet Archive" | solo `licenseurl` Creative Commons con licenza aperta; senza licenza dichiarata, NC e ND esclusi (per Colosseo: 9 su 79 risultati hanno una CC, meno ancora le aperte) |
+| Wikimedia Commons | autore (da `extmetadata.Artist`, ripulito da HTML) | `LicenseShortName`; il link porta alla **pagina del file su Commons** (autore e licenza completi). Richiede un header `User-Agent`: senza risponde 403 (la sorgente non ha mai funzionato fino al 26/12/2026) |
+| OpenVerse | creatore via sito d'origine | etichetta da `license_url`; link alla pagina d'origine (vedi §4.5, P19) |
+| Met Museum | The Metropolitan Museum of Art | CC0 (Open Access) |
+| Smithsonian | `data_source` (museo) | CC0; scartati i file con "Usage conditions apply" |
+| DPLA | `Fornitore via DPLA` | solo licenze aperte dichiarate (vedi §4.3) |
+| YouTube | `Canale <nome>` | nessuna licenza mostrata: il video si guarda su YouTube (link), non si riusa |
+
+**Cosa NON e' coperto:** la striscia di immagini Wikipedia nella scheda Media (`fetchWikiImages` in `InfoPanel.tsx`) mostra le foto senza autore e licenza e collega al file grezzo anziche' alla pagina del file (P18 nel piano). **Verifica rapida:** `/api/entity-media?title=Pompei&locale=it` -> ogni elemento ha `attribution`; nessun elemento con licenza NC/ND. **Cache:** la chiave e' versionata (`/v2/`, in `_mediaCache.ts`): dopo modifiche al formato della risposta alzare il numero per non servire voci vecchie.
 
 ---
 
@@ -903,6 +925,7 @@ _v1.9: G1 — budget globale dei token Groq (`GROQ_BUDGET`, `GROQ_TPM`, `GROQ_MA
 _v1.10: P14 — fallback Workers AI corretto: modelli validi nel piano Free, lista di ripiego, `AI_FALLBACK_MODEL`_
 _v1.11: G2 fase 1 — registro modelli (`_models.ts`), failover con quarantena, `/api/ai-health`, timeout del fallback (P15), `/api/summarize` sul registro (P16)_
 _v1.12: G2 fase 2 — controllo giornaliero (`ai-model-watch.yml`, §5.5): Issue se un modello e' ritirato, Pull Request verso staging per modelli nuovi; `/api/ai-health?catalog=1` e `?probe=`; segreto GitHub `AI_HEALTH_SECRET` (§6.2)_
+_v1.18: A7+A8 — fonte e licenza su ogni media (§4.14); corretti Met (endpoint v1.1), DPLA (400 storico), Wikimedia (User-Agent); OpenVerse 429 (P19)_
 _v1.17: A1 — cache di `/api/entity-media` (Cache API, `MEDIA_CACHE_TTL`, header `X-Cache`; §2.2, §2.3, §4.1)_
 _v1.16: A3b — chiave MapTiler protetta con Allowed HTTP origins (§4.11), limiti del piano gratuito e nota sull'uso commerciale_
 _v1.15: A3a — chiave YouTube limitata alla sola API YouTube Data v3 (§4.1); spiegato perche' referrer/IP non vanno usati con una chiave server-side_

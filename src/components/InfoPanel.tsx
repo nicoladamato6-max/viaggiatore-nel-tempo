@@ -675,7 +675,9 @@ export function InfoPanel({ event, locale, onClose, onRecall, onShowEraGuide, er
                              }[item.source] ?? item.source}
                           </span>
                           {item.year && <span className="media-card__year">{item.year}</span>}
+                          {item.license && <span className="media-card__license" title={locale === 'it' ? 'Licenza' : 'License'}>{item.license}</span>}
                         </div>
+                        {item.attribution && <span className="media-card__attribution">{item.attribution}</span>}
                       </div>
                     </a>
                   ))}
@@ -685,8 +687,8 @@ export function InfoPanel({ event, locale, onClose, onRecall, onShowEraGuide, er
 
             <p className="info-panel__license" style={{ padding: '8px 14px' }}>
               {locale === 'it'
-                ? 'Contenuti da Wikimedia Commons, Archive.org, YouTube, Europeana'
-                : 'Content from Wikimedia Commons, Archive.org, YouTube, Europeana'}
+                ? 'Contenuti da Wikimedia Commons, Archive.org, YouTube, Europeana, Met Museum, Smithsonian, DPLA, OpenVerse. Ogni elemento indica fonte e licenza; per le condizioni d\'uso complete apri la pagina d\'origine.'
+                : 'Content from Wikimedia Commons, Archive.org, YouTube, Europeana, Met Museum, Smithsonian, DPLA, OpenVerse. Each item shows its source and license; open the original page for the full terms of use.'}
             </p>
           </div>
         )}

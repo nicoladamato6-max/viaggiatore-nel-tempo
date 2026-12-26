@@ -251,7 +251,7 @@ await supabase.from('ai_usage')
 
 ### A1 — CF KV cache per entity-media
 
-> **Stato 26/12/2026: A1 realizzato con la Cache API invece di KV (su staging, in attesa di promozione).** Motivo: il KV gratuito ha 1.000 scritture al giorno (condivise con l'aggiornamento eventi) e chiunque potrebbe consumarle cercando titoli casuali; la Cache API non ha quel limite. Verificato su staging (pages.dev): prima richiesta 3,4 s `MISS`, poi 0,25-0,3 s `HIT`, contenuto identico, varianti di maiuscole/spazi = stessa voce, lingua diversa = voce diversa. 15 test (funzioni pure + gestore con cache e sorgenti simulate). Non si memorizzano risposte senza elementi; durata 1 h se YouTube manca. Limite noto: cache per datacenter, non globale.
+> **Stato 26/12/2026: A1 realizzato con la Cache API invece di KV (IN PRODUZIONE dal 26/12/2026, verificato MISS poi HIT).** Motivo: il KV gratuito ha 1.000 scritture al giorno (condivise con l'aggiornamento eventi) e chiunque potrebbe consumarle cercando titoli casuali; la Cache API non ha quel limite. Verificato su staging (pages.dev): prima richiesta 3,4 s `MISS`, poi 0,25-0,3 s `HIT`, contenuto identico, varianti di maiuscole/spazi = stessa voce, lingua diversa = voce diversa. 15 test (funzioni pure + gestore con cache e sorgenti simulate). Non si memorizzano risposte senza elementi; durata 1 h se YouTube manca. Limite noto: cache per datacenter, non globale.
 
 **Problema:** 8 chiamate parallele per ogni apertura InfoPanel, senza cache. YouTube esaurisce in ore.
 
@@ -383,6 +383,8 @@ git push origin main   # nessun force push necessario
 
 ### A7 — Attribution Europeana nei media card
 
+> **Stato 26/12/2026: A7 e A8 FATTI, ampliati a tutte le sorgenti (su staging, in attesa di promozione).** Nuovi campi `attribution` e `license` su ogni elemento, mostrati nella card; Europeana con `reusability=open` e "Istituzione via Europeana"; Archive solo CC aperte; Wikimedia/OpenVerse/Met/Smithsonian/DPLA/YouTube con credito. Vedi Admin Guide §4.14. **Scoperte lungo la strada (pre-esistenti, corrette):** il Met aveva dismesso l'endpoint di ricerca il 01/10/2026 (410), Wikimedia rifiutava (403) le richieste senza User-Agent, DPLA rispondeva sempre 400 per il parametro `fields`: tre sorgenti su otto non hanno mai/piu' funzionato dal server. Titoli YouTube con entita' HTML (`&#39;`) ripuliti. 31 test automatici (cache + licenze). Provato con API reali su staging; card verificate nel browser con i fogli di stile veri.
+
 **Problema:** Termini Europeana richiedono attribution istituzionale visibile (es. "Rijksmuseum via Europeana"), non solo il generico "Europeana".
 
 **Implementazione:** Il campo `dataProvider` è già nella risposta Europeana API.
@@ -405,6 +407,8 @@ items: data.items.map(item => ({
 ---
 
 ### A8 — Filtro licenze Archive.org
+
+> **Stato 26/12/2026: FATTO insieme ad A7** (filtro `licenseurl:*creativecommons.org*` + solo licenze aperte: CC BY, CC BY-SA, CC0, pubblico dominio; NC/ND esclusi).
 
 **Problema:** Archive.org restituisce materiale con licenze eterogenee, alcune non adatte all'uso commerciale.
 
@@ -695,6 +699,8 @@ Sprint 3 — Medi (roadmap 3–6 mesi)
 | P15 | (risolto in G2 fase 1) Fallback Workers AI: limite di tempo | In produzione una risposta del fallback e' arrivata dopo 54 s (le altre 9 s). Aggiungere un timeout (es. 30 s) per passare al modello successivo o rispondere 429 invece di far attendere |
 | P16 | (risolto in G2 fase 1) `/api/summarize` risponde 502 | Usa ancora `@cf/deepseek-ai/deepseek-v4.1-flash-1017` (non disponibile nel piano Free, errore 5035) con `AI_MODEL=groq` che cade nel ramo Workers AI. 502 verificato il 25/12 in produzione e staging. Nessun impatto utente: il client non lo chiama (nessun riferimento in src/). Da decidere: agganciarlo al registro G2 oppure rimuoverlo |
 | P17 | Migrazioni senza GRANT espliciti (differenza produzione/staging) | Il 26/12 il keep-alive ha mostrato che `profiles` e' leggibile dal ruolo anonimo in produzione (200, RLS nasconde le righe) ma non su staging (401, codice 42501: "GRANT SELECT ON public.profiles TO anon"). I progetti Supabase nuovi non concedono piu' in automatico i privilegi, e le migrazioni 001-003 non hanno GRANT sulle tabelle (solo `grant execute` su `consume_ai_quota`). Rischio: un progetto NUOVO (es. progetto UE C3b) potrebbe non funzionare, o funzionare solo in parte, finche' non si aggiungono i GRANT. Da fare prima di C3b: verificare con `\dp`/Supabase i privilegi dei due progetti, scrivere una migrazione 004 con i GRANT minimi necessari (authenticated: quelli che servono alle policy esistenti; anon: nessuno) e applicarla a tutti i progetti. Nessun impatto oggi: staging e produzione funzionano |
+| P18 | Striscia immagini Wikipedia senza crediti | `fetchWikiImages` in `InfoPanel.tsx` mostra le foto della voce Wikipedia senza autore ne' licenza e collega al file grezzo (`upload.wikimedia.org`) invece che alla pagina file di Commons. Stessa logica di A7: servirebbe `extmetadata` (Artist, LicenseShortName) e link alla pagina del file. Da fare prima di commercializzare |
+| P19 | OpenVerse: 429 dal server Cloudflare | Le richieste anonime risultano throttled (quota condivisa tra IP Cloudflare, ~17 ore di attesa). Serve registrazione + token OAuth2 con rinnovo; oggi la sorgente non restituisce nulla (fail-open). Decidere se serve o toglierla. Wikimedia e Met danno risultati intermittenti (Wikimedia: `cirrussearch-too-busy-error` ogni tanto; Met: 5 chiamate in parallelo con timeout 3 s) e una risposta incompleta puo' restare in cache fino a 24 h |
 | P9 | Chat: messaggio di attesa statico | Il testo in chat "Riprova tra N secondi" resta fisso; solo il banner sopra l'input fa il conto alla rovescia (segnalato da Nicola il 23/12). Possibile fix: togliere il numero dal messaggio in chat oppure aggiornarlo, valido per entrambi i 429 (per IP e ai_busy) |
 | P8 | File locale non versionato | `docs/epoch-briefings-reference.html` risulta modificato in locale da prima: non va mai incluso nei commit senza che Nicola lo chieda |
 
