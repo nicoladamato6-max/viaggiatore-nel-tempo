@@ -6,6 +6,10 @@ import './index.css'
 import App from './App.tsx'
 import { LandingPage } from './pages/LandingPage.tsx'
 import { AuthProvider, useAuth } from './hooks/useAuth.tsx'
+import { initMonitoring, Sentry } from './lib/sentry.ts'
+import { ErrorFallback } from './components/ErrorFallback.tsx'
+
+initMonitoring();   // A9: no-op se VITE_SENTRY_DSN non e' impostata
 
 // Suppress THREE.Clock deprecation warning from @react-three/fiber internals
 // (r3f 9.x uses Clock internally; THREE.js r170+ marks it as deprecated)
@@ -29,16 +33,18 @@ function ProtectedApp() {
   return <App />;
 }
 
-createRoot(document.getElementById('root')!).render(
+createRoot(document.getElementById('root')!, { onUncaughtError: Sentry.reactErrorHandler() }).render(
   <StrictMode>
-    <BrowserRouter>
-      <AuthProvider>
-        <Routes>
-          <Route path="/"    element={<LandingPage />} />
-          <Route path="/app" element={<ProtectedApp />} />
-          <Route path="*"    element={<Navigate to="/" replace />} />
-        </Routes>
-      </AuthProvider>
-    </BrowserRouter>
+    <Sentry.ErrorBoundary fallback={<ErrorFallback />}>
+      <BrowserRouter>
+        <AuthProvider>
+          <Routes>
+            <Route path="/"    element={<LandingPage />} />
+            <Route path="/app" element={<ProtectedApp />} />
+            <Route path="*"    element={<Navigate to="/" replace />} />
+          </Routes>
+        </AuthProvider>
+      </BrowserRouter>
+    </Sentry.ErrorBoundary>
   </StrictMode>,
 )

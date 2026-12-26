@@ -383,7 +383,7 @@ git push origin main   # nessun force push necessario
 
 ### A7 — Attribution Europeana nei media card
 
-> **Stato 26/12/2026: A7 e A8 FATTI, ampliati a tutte le sorgenti (su staging, in attesa di promozione).** Nuovi campi `attribution` e `license` su ogni elemento, mostrati nella card; Europeana con `reusability=open` e "Istituzione via Europeana"; Archive solo CC aperte; Wikimedia/OpenVerse/Met/Smithsonian/DPLA/YouTube con credito. Vedi Admin Guide §4.14. **Scoperte lungo la strada (pre-esistenti, corrette):** il Met aveva dismesso l'endpoint di ricerca il 01/10/2026 (410), Wikimedia rifiutava (403) le richieste senza User-Agent, DPLA rispondeva sempre 400 per il parametro `fields`: tre sorgenti su otto non hanno mai/piu' funzionato dal server. Titoli YouTube con entita' HTML (`&#39;`) ripuliti. 31 test automatici (cache + licenze). Provato con API reali su staging; card verificate nel browser con i fogli di stile veri.
+> **Stato 26/12/2026: A7 e A8 FATTI, ampliati a tutte le sorgenti (IN PRODUZIONE dal 26/12/2026, verificato: attribuzione su ogni elemento, nessuna licenza NC/ND, Met di nuovo presente; Wikimedia non compare nei 4 titoli provati, per il suo errore "troppo occupato" intermittente).** Nuovi campi `attribution` e `license` su ogni elemento, mostrati nella card; Europeana con `reusability=open` e "Istituzione via Europeana"; Archive solo CC aperte; Wikimedia/OpenVerse/Met/Smithsonian/DPLA/YouTube con credito. Vedi Admin Guide §4.14. **Scoperte lungo la strada (pre-esistenti, corrette):** il Met aveva dismesso l'endpoint di ricerca il 01/10/2026 (410), Wikimedia rifiutava (403) le richieste senza User-Agent, DPLA rispondeva sempre 400 per il parametro `fields`: tre sorgenti su otto non hanno mai/piu' funzionato dal server. Titoli YouTube con entita' HTML (`&#39;`) ripuliti. 31 test automatici (cache + licenze). Provato con API reali su staging; card verificate nel browser con i fogli di stile veri.
 
 **Problema:** Termini Europeana richiedono attribution istituzionale visibile (es. "Rijksmuseum via Europeana"), non solo il generico "Europeana".
 
@@ -425,6 +425,8 @@ const url = `https://archive.org/advancedsearch.php?q=${q}` +
 ---
 
 ### A9 — Error tracking con Sentry (free tier)
+
+> **Stato 26/12/2026: codice su staging (in attesa di promozione e delle azioni di Nicola su Sentry).** Differenze dal piano: (1) SDK v11, i cui valori predefiniti raccolgono utente/cookie/intestazioni/query -> spenti con `dataCollection` + ripulitore proprio (testato: 8 test unitari e prova nel browser con trasporto finto: payload senza utente, email, token, query); (2) regione UE obbligatoria (si sceglie alla creazione dell'organizzazione); (3) tetto di 20 eventi per sessione, filtro del rumore, ErrorBoundary con schermata di errore (prima schermo bianco); (4) source map caricate con `@sentry/cli` (non il plugin Vite, per non dipendere dalla compatibilita' con Vite 8) e cancellate prima del deploy, solo se c'e' il token. Senza `VITE_SENTRY_DSN` e' tutto un no-op. Admin Guide v1.19 (§4.15).
 
 **Problema:** Errori JS in produzione non vengono catturati centralmente. Per un prodotto commerciale, sapere quando e dove si rompe qualcosa è fondamentale.
 
