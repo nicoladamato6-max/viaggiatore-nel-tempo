@@ -234,6 +234,30 @@ Node version:   20
 > Le variabili `VITE_*` vengono hardcodate nel bundle JS al momento del build.
 > Per cambiarle e' necessario triggerare un nuovo build (push o `gh workflow run deploy.yml --ref main`).
 
+### 2.5 Intestazioni di sicurezza e CSP (M1)
+
+Il file `public/_headers` (copiato in `dist/` dalla build) fa aggiungere a Cloudflare Pages queste intestazioni a pagina e script del sito. Le risposte delle Functions (`/api/*`) non passano da qui.
+
+| Intestazione | Valore | A cosa serve |
+|--------------|--------|--------------|
+| `X-Content-Type-Options` | `nosniff` | Il browser non "indovina" il tipo dei file: niente script travestiti da immagini |
+| `X-Frame-Options` | `DENY` | Il sito non si apre dentro un frame di un altro sito (clickjacking) |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` | Ai siti esterni va solo il dominio, non l'indirizzo completo |
+| `Permissions-Policy` | camera, geolocalizzazione, pagamenti, USB spenti; microfono solo per il sito | Il microfono serve alla ricerca vocale (`SpeechRecognition`) |
+| `Strict-Transport-Security` | `max-age=31536000` | Il browser usa solo HTTPS per un anno |
+| `Content-Security-Policy` | vedi sotto | Elenco di dove il sito puo' caricare script, immagini e dati: **il browser blocca il resto** (dalla fase 2) |
+
+**CSP: stato e metodo.** Fase 1 (28/12/2026): stessa regola come `Content-Security-Policy-Report-Only` (non blocca, scrive nella console): su staging, usando globo, schede con foto e media, chat AI e profilo, nessuna violazione. Fase 2 (attuale su staging): l'intestazione e' `Content-Security-Policy`, quindi **il browser blocca** cio' che non e' in elenco; le violazioni compaiono nella console (F12) come "Refused to ... because it violates the following Content Security Policy directive". **Se si aggiunge un servizio esterno** (nuova API, nuova sorgente media, nuovo CDN): aggiungere il dominio alla direttiva giusta in `public/_headers`, provare su staging con F12 aperto, promuovere. **Emergenza** (funzione rotta in produzione dopo un deploy): rimettere `Content-Security-Policy-Report-Only` nel file e ripromuovere, oppure `git revert` del commit.
+
+**Direttive e motivi** (se si aggiunge un servizio esterno, va aggiunto qui):
+- `script-src 'self' blob: 'wasm-unsafe-eval' 'unsafe-eval'`: solo script del sito. `'unsafe-eval'` serve perche' `/cesium/Cesium.js` incorpora la libreria Knockout, che usa `new Function` (provato: senza, la console segnala una violazione gia' alla pagina iniziale). Nessuno script inline.
+- `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com`: CSS del sito e Google Fonts; `'unsafe-inline'` per gli stili in linea di React/Cesium.
+- `font-src ... https://fonts.gstatic.com`; `img-src 'self' data: blob: https:`: immagini da qualsiasi sito HTTPS (i media arrivano da molti archivi: Wikimedia, Europeana, Met, Smithsonian, ecc.); `media-src` analoga.
+- `connect-src`: il sito stesso, Supabase (`*.supabase.co`), Sentry UE (`*.ingest.de.sentry.io`), Wikipedia e Wikidata, Nominatim, MapTiler (terreno), Esri (immagini satellitari), Wikimedia.
+- `worker-src 'self' blob:` (Cesium usa worker), `frame-src 'none'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`.
+
+**Verifica dall'esterno:** `curl -sI https://viaggiatore-nel-tempo.pages.dev/ | grep -iE "content-security|x-frame|x-content|referrer|permissions|strict-transport"`.
+
 ---
 
 ## 3. Supabase - Auth e Database
@@ -996,6 +1020,8 @@ _v1.9: G1 — budget globale dei token Groq (`GROQ_BUDGET`, `GROQ_TPM`, `GROQ_MA
 _v1.10: P14 — fallback Workers AI corretto: modelli validi nel piano Free, lista di ripiego, `AI_FALLBACK_MODEL`_
 _v1.11: G2 fase 1 — registro modelli (`_models.ts`), failover con quarantena, `/api/ai-health`, timeout del fallback (P15), `/api/summarize` sul registro (P16)_
 _v1.12: G2 fase 2 — controllo giornaliero (`ai-model-watch.yml`, §5.5): Issue se un modello e' ritirato, Pull Request verso staging per modelli nuovi; `/api/ai-health?catalog=1` e `?probe=`; segreto GitHub `AI_HEALTH_SECRET` (§6.2)_
+_v1.24: M1 fase 2 — la CSP e' applicata (non piu' Report-Only) su staging (§2.5)_
+_v1.23: M1 fase 1 — `public/_headers` con intestazioni di sicurezza attive e CSP in modalita' Report-Only (§2.5)_
 _v1.22: C4 — `/api/auth/delete-account` accetta `X-Supabase-Token`; documentati endpoint, `SUPABASE_SERVICE_ROLE_KEY` e il flusso di cancellazione account (§2.3, §3.3)_
 _v1.21: C2 — un solo sistema di login (Supabase): `getAuthUser` verifica il token con Supabase, eliminati `/api/auth/login|register|me` e `JWT_SECRET`: §2.2, §2.3, §3.3, §6, checklist_
 _v1.20: P17 — migrazioni 004 (`health()`) e 005 (GRANT espliciti a privilegi minimi; `role` non piu' modificabile dall'API): §3.2, §6.3, §7.5_

@@ -1676,7 +1676,7 @@ body {
 
 /* ── Auth overlay & console (stessa filosofia della Time Machine) ─────────── */
 .auth-overlay {
-  position: fixed; inset: 0; z-index: 1100;
+  position: fixed; inset: 0; z-index: 10000; /* sopra il pannello AI (9999): login e profilo non devono finire dietro */
   background: rgba(0, 0, 10, 0.72);
   display: flex; align-items: center; justify-content: center;
   backdrop-filter: blur(4px);
@@ -1800,7 +1800,7 @@ body {
 
 /* ── Admin overlay & console ─────────────────────────────────────────────────── */
 .admin-overlay {
-  position: fixed; inset: 0; z-index: 1100;
+  position: fixed; inset: 0; z-index: 10000; /* sopra il pannello AI (9999) */
   background: rgba(0, 0, 10, 0.72);
   display: flex; align-items: center; justify-content: center;
   backdrop-filter: blur(4px);
@@ -2087,7 +2087,7 @@ body {
 .header-auth-wrap { position: relative; flex-shrink: 0; }
 
 .user-menu-backdrop {
-  position: fixed; inset: 0; z-index: 500;
+  position: fixed; inset: 0; z-index: 10001; /* sopra pannello informativo (1000) e pannello AI (9999) */
 }
 
 .user-menu {
@@ -2097,7 +2097,7 @@ body {
 .user-menu--floating {
   position: fixed; bottom: 140px; right: 10px;
   top: auto;
-  z-index: 501;
+  z-index: 10002;
   background: rgba(8, 8, 28, 0.98);
   border: 1px solid rgba(0, 200, 255, 0.35);
   border-radius: 10px; padding: 10px 14px 8px;

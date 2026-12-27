@@ -1,0 +1,17 @@
+# Intestazioni di sicurezza (M1). Cloudflare Pages le applica ai file statici (la pagina e gli script del sito).
+# Le risposte delle Functions (/api/*) non passano da qui. Limiti: 100 regole, 2000 caratteri per riga.
+#
+# FASE 2 (attuale): intestazioni semplici + Content-Security-Policy APPLICATA (il browser blocca cio' che non e' in elenco;
+# le violazioni compaiono nella console, F12, con "Content Security Policy").
+# La fase 1 (stessa regola in modalita' Report-Only, che non blocca) ha dato console pulita su staging il 28/12/2026.
+# Se una funzione si rompe: aggiungere il dominio alla direttiva giusta (vedi Admin Guide §2.5) o, in emergenza,
+# rimettere il nome "Content-Security-Policy-Report-Only" e ripromuovere.
+# Documentazione: docs/ADMIN_GUIDE.md §2.5.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), geolocation=(), microphone=(self), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' blob: data: https://*.supabase.co https://*.ingest.de.sentry.io https://*.wikipedia.org https://www.wikidata.org https://nominatim.openstreetmap.org https://api.maptiler.com https://server.arcgisonline.com https://upload.wikimedia.org; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
