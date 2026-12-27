@@ -255,8 +255,9 @@ Node version:   20
 | `role` | text | DEFAULT 'user' | 'user' o 'admin' |
 
 **RLS policies:**
-- SELECT: utente vede solo il proprio profilo (`auth.uid() = id`)
-- INSERT/UPDATE: solo service role (via workflow GitHub Actions)
+- `profiles_own_rw`: l'utente legge e aggiorna solo la propria riga (`auth.uid() = id`); `profiles_admin_select`: l'admin legge tutte le righe.
+- La riga nasce dal trigger `handle_new_user` al signup (il primo utente diventa admin).
+- **Permessi (GRANT, migrazione 005):** `authenticated` ha SELECT e UPDATE della **sola colonna `deleted_at`** (soft-delete GDPR). Nessuno puo' modificare `role` dall'API: il ruolo si cambia solo dal SQL Editor o con la service role.
 
 #### Tabella `search_logs`
 
@@ -295,6 +296,45 @@ from ai_usage u join profiles p on p.id = u.user_id
 where u.year_month = to_char(now() at time zone 'utc', 'YYYY-MM')
 order by u.chat_count desc limit 50;
 ```
+
+#### Migrazioni e permessi (GRANT) — P17
+
+Le migrazioni stanno in `supabase/migrations/` e si eseguono **a mano, in ordine**, nel SQL Editor di **ogni** progetto Supabase (staging e produzione). Sono tutte idempotenti.
+
+| File | Cosa fa |
+|------|---------|
+| `001_auth_gdpr.sql` | `profiles`, `access_logs`, RLS, trigger di signup |
+| `002_search_logs.sql` | `search_logs` |
+| `003_ai_usage.sql` | `ai_usage` e funzione `consume_ai_quota` (C6) |
+| `004_health.sql` | funzione `public.health()`: risponde `ok` senza leggere dati; la usano UptimeRobot e il keep-alive |
+| `005_grants.sql` | GRANT espliciti con privilegi minimi (tabella sotto) |
+
+**Perche' i GRANT:** la RLS decide *quali righe*, i GRANT decidono *quali operazioni*; servono entrambi. I progetti Supabase vecchi concedevano tutto in automatico, quelli nuovi no (errore `42501` / HTTP 401-403): per questo staging non scriveva i log. Prima della 005 i permessi dipendevano dall'eta' del progetto e, in produzione, erano piu' larghi del necessario. Ora sono scritti nel codice e uguali ovunque.
+
+| Ruolo | Tabella | Permessi |
+|-------|---------|----------|
+| `anon` (chiave pubblica) | tutte | **nessuno** (solo `health()`) |
+| `authenticated` | `profiles` | SELECT; UPDATE solo `deleted_at` |
+| `authenticated` | `access_logs`, `search_logs` | SELECT (l'admin legge i totali), INSERT (+ USAGE sulla sequenza `*_id_seq`) |
+| `authenticated` | `ai_usage` | SELECT (si scrive solo con `consume_ai_quota`) |
+| `service_role` (chiave segreta, solo server) | tutte | tutti |
+
+**Nuovo progetto Supabase (es. C3b):** eseguire 001, 002, 003, 004, 005 in quest'ordine. Se si aggiunge una tabella, la sua migrazione deve contenere i propri GRANT (un nuovo file, non modificare la 005).
+
+**Verifica dei permessi (SQL Editor):** atteso `authenticated` con INSERT+SELECT su `access_logs`/`search_logs`, SELECT su `ai_usage`/`profiles`, **nessuna riga per `anon`**.
+```sql
+select table_name, grantee, string_agg(privilege_type, ', ' order by privilege_type) as privilegi
+from information_schema.role_table_grants
+where table_schema = 'public' and grantee in ('anon', 'authenticated')
+group by 1, 2 order by 1, 2;
+
+-- Colonne aggiornabili: atteso solo profiles.deleted_at / authenticated
+select table_name, column_name, grantee
+from information_schema.column_privileges
+where table_schema = 'public' and grantee in ('anon', 'authenticated') and privilege_type = 'UPDATE'
+order by 1, 2;
+```
+**Prova dall'esterno** (con la chiave pubblica): `GET <SUPABASE_URL>/rest/v1/rpc/health` -> 200 `"ok"`; `GET <SUPABASE_URL>/rest/v1/profiles?select=id` -> 401 con codice `42501`.
 
 ### 3.3 Auth
 
@@ -694,7 +734,7 @@ gh workflow run promote-to-prod.yml --ref staging --field confirm=yes
 
 #### `supabase-keepalive.yml` - Rete di sicurezza Supabase
 
-**Trigger:** cron giornaliero (05:43 UTC) o `workflow_dispatch`. Legge una riga di `profiles` su entrambi i progetti Supabase con la sola chiave pubblica (segreti gia' presenti: `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` e le versioni `_STAGING`). Serve a evitare la **pausa dei progetti gratuiti dopo 7 giorni di inattivita'** anche se il monitor esterno non funzionasse. Run rosso = lettura fallita: controllare lo stato dei progetti su supabase.com (se in pausa: *Restore project*). Il controllo considera il progetto vivo con HTTP 200 oppure con 401 e codice `42501` (il database ha risposto ma il ruolo anonimo non ha il permesso di lettura: e' il caso di staging, vedi P17 del piano). Qualsiasi altra risposta (chiave sbagliata, host irraggiungibile, progetto in pausa) fa fallire il run.
+**Trigger:** cron giornaliero (05:43 UTC) o `workflow_dispatch`. Chiama `/rest/v1/rpc/health` (funzione `health()`, migrazione 004: risponde `ok` senza leggere dati) su entrambi i progetti Supabase con la sola chiave pubblica (segreti gia' presenti: `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` e le versioni `_STAGING`). Serve a evitare la **pausa dei progetti gratuiti dopo 7 giorni di inattivita'** anche se il monitor esterno non funzionasse. Run rosso = lettura fallita: controllare lo stato dei progetti su supabase.com (se in pausa: *Restore project*). Il controllo considera il progetto vivo solo con HTTP 200 (richiede la migrazione 004 su quel progetto). Qualsiasi altra risposta (chiave sbagliata, host irraggiungibile, progetto in pausa) fa fallire il run.
 
 #### `ai-model-watch.yml` - Controllo modelli AI
 
@@ -799,7 +839,7 @@ curl -X POST https://viaggiatore-nel-tempo.pages.dev/api/refresh \
 | Errori CF Pages | dash.cloudflare.com -> Workers & Pages -> Functions | Dopo ogni deploy | Error rate >1% |
 | Build GitHub Actions | github.com -> Repository -> Actions | Dopo ogni push | Build fallito |
 | Uptime Supabase | status.supabase.com | Passivo | Incidents |
-| Sito, API e database in tempo reale | UptimeRobot (uptimerobot.com, piano gratuito, account di Nicola): 3 monitor HTTP(s) ogni 5 min su `https://viaggiatore-nel-tempo.pages.dev`, `/api/events` e una lettura del database Supabase (`/rest/v1/profiles?select=id&limit=1&apikey=<chiave pubblica>`) | Continuo | Email al primo Down; guardare la dashboard dopo ogni deploy |
+| Sito, API e database in tempo reale | UptimeRobot (uptimerobot.com, piano gratuito, account di Nicola): 3 monitor HTTP(s) ogni 5 min su `https://viaggiatore-nel-tempo.pages.dev`, `/api/events` e una lettura del database Supabase (`/rest/v1/rpc/health?apikey=<chiave pubblica>`) | Continuo | Email al primo Down; guardare la dashboard dopo ogni deploy |
 | Errori JavaScript degli utenti | Sentry (regione UE, progetto "viaggiatore", piano gratuito: 5.000 errori/mese, 30 giorni): `https://de.sentry.io` -> Issues, filtro `environment:production` | Dopo ogni deploy e settimanale | Email di Sentry per ogni nuovo errore (regola di default) |
 | Pausa dei progetti Supabase gratuiti | Workflow `supabase-keepalive.yml` (GitHub Actions, ogni giorno 05:43 UTC, produzione e staging) | Automatico | Run rosso = email di GitHub (progetto in pausa, chiave cambiata o Supabase giu') |
 
@@ -949,6 +989,7 @@ _v1.9: G1 — budget globale dei token Groq (`GROQ_BUDGET`, `GROQ_TPM`, `GROQ_MA
 _v1.10: P14 — fallback Workers AI corretto: modelli validi nel piano Free, lista di ripiego, `AI_FALLBACK_MODEL`_
 _v1.11: G2 fase 1 — registro modelli (`_models.ts`), failover con quarantena, `/api/ai-health`, timeout del fallback (P15), `/api/summarize` sul registro (P16)_
 _v1.12: G2 fase 2 — controllo giornaliero (`ai-model-watch.yml`, §5.5): Issue se un modello e' ritirato, Pull Request verso staging per modelli nuovi; `/api/ai-health?catalog=1` e `?probe=`; segreto GitHub `AI_HEALTH_SECRET` (§6.2)_
+_v1.20: P17 — migrazioni 004 (`health()`) e 005 (GRANT espliciti a privilegi minimi; `role` non piu' modificabile dall'API): §3.2, §6.3, §7.5_
 _v1.19: A9 — Sentry (errori JavaScript, regione UE, privacy by default, source map opzionali): §4.15, §6.2, §2.4, §7.5, checklist_
 _v1.18: A7+A8 — fonte e licenza su ogni media (§4.14); corretti Met (endpoint v1.1), DPLA (400 storico), Wikimedia (User-Agent); OpenVerse 429 (P19)_
 _v1.17: A1 — cache di `/api/entity-media` (Cache API, `MEDIA_CACHE_TTL`, header `X-Cache`; §2.2, §2.3, §4.1)_
