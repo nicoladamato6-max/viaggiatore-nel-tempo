@@ -17,8 +17,10 @@ export const onRequestPost = async ({ request, env }: PagesContext): Promise<Res
     return json({ error: 'Supabase non configurato sul server' }, 503);
   }
 
+  // Header X-Supabase-Token come negli altri endpoint (su staging Authorization e' occupato dalla Basic Auth);
+  // in alternativa Authorization: Bearer.
   const auth  = request.headers.get('Authorization') ?? '';
-  const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
+  const token = (request.headers.get('X-Supabase-Token') ?? (auth.startsWith('Bearer ') ? auth.slice(7) : '')).trim();
   if (!token) return json({ error: 'Non autenticato' }, 401);
 
   // Verifica token via Supabase Auth API (funziona con ECC P-256 e HS256)
