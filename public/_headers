@@ -1,0 +1,15 @@
+# Intestazioni di sicurezza (M1). Cloudflare Pages le applica ai file statici (la pagina e gli script del sito).
+# Le risposte delle Functions (/api/*) non passano da qui. Limiti: 100 regole, 2000 caratteri per riga.
+#
+# FASE 1 (questa): intestazioni semplici ATTIVE + Content-Security-Policy in modalita' SOLO SEGNALAZIONE.
+# In "Report-Only" il browser non blocca nulla: scrive le violazioni nella console (F12). Si corregge la lista finche'
+# la console resta pulita, poi la riga diventa Content-Security-Policy (fase 2).
+# Documentazione: docs/ADMIN_GUIDE.md §2.5.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), geolocation=(), microphone=(self), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' blob: data: https://*.supabase.co https://*.ingest.de.sentry.io https://*.wikipedia.org https://www.wikidata.org https://nominatim.openstreetmap.org https://api.maptiler.com https://server.arcgisonline.com https://upload.wikimedia.org; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
