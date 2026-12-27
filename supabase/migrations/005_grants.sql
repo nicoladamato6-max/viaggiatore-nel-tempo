@@ -26,8 +26,9 @@
 -- 1. Azzera i permessi dei ruoli esposti dall'API sulle nostre tabelle
 revoke all on table public.profiles, public.access_logs, public.search_logs, public.ai_usage
   from anon, authenticated;
-revoke all on sequence public.access_logs_id_seq, public.search_logs_id_seq
-  from anon, authenticated;
+-- Sequenze: si usa "all sequences" perche' il nome (e l'esistenza) di *_id_seq dipende da come
+-- e' stata creata la tabella (bigserial o uuid): in produzione search_logs non ha la sequenza.
+revoke all on all sequences in schema public from anon, authenticated;
 
 -- 2. profiles: lettura (la RLS limita alla propria riga, l'admin vede tutto);
 --    aggiornamento solo del soft-delete GDPR (deleted_at)
@@ -36,11 +37,12 @@ grant update (deleted_at) on public.profiles to authenticated;
 
 -- 3. access_logs: l'utente inserisce il proprio accesso; l'admin legge (SELECT)
 grant select, insert on public.access_logs to authenticated;
-grant usage on sequence public.access_logs_id_seq to authenticated;
 
 -- 4. search_logs: come access_logs
 grant select, insert on public.search_logs to authenticated;
-grant usage on sequence public.search_logs_id_seq to authenticated;
+
+-- 4b. sequenze (servono agli INSERT delle tabelle con id progressivo)
+grant usage on all sequences in schema public to authenticated;
 
 -- 5. ai_usage: sola lettura (si scrive solo con consume_ai_quota(), security definer)
 grant select on public.ai_usage to authenticated;
@@ -49,7 +51,7 @@ grant select on public.ai_usage to authenticated;
 --    permessi completi, come nei progetti Supabase standard
 grant all on table public.profiles, public.access_logs, public.search_logs, public.ai_usage
   to service_role;
-grant all on sequence public.access_logs_id_seq, public.search_logs_id_seq to service_role;
+grant all on all sequences in schema public to service_role;
 
 -- =============================================================
 -- Verifica (SQL Editor): una riga per ruolo e tabella con le operazioni concesse.
