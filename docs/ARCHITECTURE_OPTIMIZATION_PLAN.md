@@ -690,7 +690,7 @@ Ordine proposto (tutto a costo zero; C3, C7 e A6 restano rimandati alla commerci
 
 1. ~~**C2 + P23**~~ — **fatto, in produzione il 27/12/2026** (resta solo `JWT_SECRET` da cancellare in Cloudflare).
 2. ~~**C4 (verifica)**~~ — **fatto, in produzione il 28/12/2026.** Provato su staging con un account di prova (registrato, eliminato dal profilo, sparito da `auth.users` e `profiles`; i log restano con `user_id` NULL). Corretto l'header (`X-Supabase-Token`); aggiunto il secret `SUPABASE_SERVICE_ROLE_KEY` su staging. In produzione l'endpoint risponde 401 senza token (il secret c'e'). Resta facoltativo: prova reale in produzione con un account `+prova2` (Nicola). Vedi anche P25 (chiave legacy).
-3. **M1** — **fasi 1 e 2 su STAGING (28/12/2026), provate da Nicola** (`public/_headers`, Admin Guide §2.5, v1.24): intestazioni attive + CSP applicata; console senza blocchi dopo uso completo (globo, schede, media, chat AI, profilo, login/logout, Admin, ricerca, voce, epoche antiche, errore di prova arrivato in Sentry). In attesa dell'approvazione di Nicola per promuovere in produzione.
+3. ~~**M1**~~ — **fatto, in produzione il 28/12/2026** (`public/_headers`, Admin Guide §2.5): `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS e CSP applicata; verificato dall'esterno sul sito pubblico. In piu': menu ACC e finestre login/profilo/admin sopra i pannelli (P22 parziale). Resta: giro di prova di Nicola su produzione con F12.
 4. **C5** — `search_logs`: consenso esplicito alla registrazione e cancellazione automatica dopo 90 giorni (GDPR art. 5).
 5. **A4** — rollback non distruttivo (`git revert`) in runbook, workflow di promozione e skill.
 6. **M2** — MFA (TOTP, gratuito in Supabase) per gli admin e tabella di audit.
