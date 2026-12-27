@@ -142,7 +142,8 @@ Configurare separatamente per **Production** e **Preview**.
 | `DPLA_API_KEY` | Secret | DPLA media | Registrato a nicola.damato6@gmail.com - recupera dalla email di conferma DPLA o ri-registra: `curl -X POST https://api.dp.la/v2/api_key/{email}` |
 | `SMITHSONIAN_API_KEY` | Secret | Smithsonian Open Access | edan.si.edu/openaccess/devs/ -> "Get API Key" - recupera dal CF Pages dashboard attuale |
 | `OPENVERSE_API_KEY` | Secret | OpenVerse CC (opzionale) | api.openverse.org -> registrazione opzionale |
-| `JWT_SECRET` | Secret | Firma JWT per autenticazione admin API | Genera con: `openssl rand -base64 32` |
+| `SUPABASE_URL` / `SUPABASE_ANON_KEY` | Variabile | Le CF Functions verificano i token utente con Supabase (`/api/refresh`) e misurano il consumo AI | Facoltative: se assenti si usano `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`, gia' presenti (stesso progetto del sito dell'ambiente) |
+| ~~`JWT_SECRET`~~ | (eliminata, C2) | Serviva al vecchio login con utenti in KV, rimosso il 27/12/2026 | Se esiste ancora nel pannello Cloudflare (produzione e staging) si puo' cancellare |
 | `AI_MODEL` | Variabile | Seleziona backend AI | Vedi sezione 5.3 - lascia vuoto per default |
 | `RL_ENTITY_CHAT` | Variabile | Soglia rate limit `/api/entity-chat` (req/min per IP) | Default: `20`. Alzare a `60` dopo upgrade Groq paid |
 | `RL_SUMMARIZE` | Variabile | Soglia rate limit `/api/summarize` (req/min per IP) | Default: `10`. Alzare se si aumenta il tier AI |
@@ -198,7 +199,7 @@ Il codice del Durable Object sta in `workers/rate-limiter/` e viene pubblicato d
 | `GET` | `/api/entity-media` | No | `RL_ENTITY_MEDIA` req/min (def. 30) | Media aggregati da 8 sorgenti, con **cache** (Cache API di Cloudflare, 24 h; header `X-Cache: HIT/MISS/BYPASS`, vedi §4.1) | `YOUTUBE_API_KEY`, `EUROPEANA_API_KEY`, `DPLA_API_KEY`, `SMITHSONIAN_API_KEY`, `OPENVERSE_API_KEY`, `VIAGGIATORE_KV`, `RL_ENTITY_MEDIA` |
 | `GET` | `/api/ai-health` | Staging: Basic Auth. Altrove: header `X-Health-Secret` | - | Stato dei modelli AI del registro (ok / gone / busy / error, tempi, quarantena). Con `?catalog=1`: candidati nuovi dai cataloghi Groq e Workers AI. Con `?probe=groq:<id>` o `?probe=workers-ai:<id>`: prova di qualita' di un solo candidato (JSON valido + risposta corretta in italiano), senza toccare la quarantena | `GROQ_API_KEY`, `AI` (binding), `AI_HEALTH_SECRET`, `RATE_LIMITER` |
 | `GET` | `/api/events` | No | `RL_EVENTS` req/min (def. 60) | Eventi da KV cache | `VIAGGIATORE_KV` (binding), `RL_EVENTS` |
-| `POST` | `/api/refresh` | JWT admin | - | Aggiorna eventi da Wikidata in KV | `VIAGGIATORE_KV` (binding), `JWT_SECRET` |
+| `POST` | `/api/refresh` | Token Supabase di un admin (header `X-Supabase-Token: <access_token>` (oppure `Authorization: Bearer`; su staging usare il primo perche' Authorization e' occupato dalla Basic Auth); verificato con Supabase, ruolo da `profiles`) | - | Aggiorna eventi da Wikidata in KV | `VIAGGIATORE_KV` (binding), `SUPABASE_URL`/`SUPABASE_ANON_KEY` (o `VITE_*`) |
 | `GET` | `/tiles/[[path]]` | No | - | Proxy tile DARE (mappe storiche medievali) | - |
 | `GET` | `/awmc/[[path]]` | No | - | Proxy tile AWMC (antichita') | - |
 
@@ -348,6 +349,8 @@ http://localhost:5173/**
 ```
 
 **JWT Expiry:** 3600 secondi (1 ora) - session refresh automatico via Supabase client
+
+**Un solo sistema di autenticazione (C2, 27/12/2026):** Supabase Auth. Le CF Functions che richiedono un utente (`/api/refresh`, `/api/auth/delete-account`, metering AI) verificano il token chiedendolo a Supabase (`getAuthUser` in `functions/api/_shared.ts`: `/auth/v1/user`, poi il ruolo da `profiles` con lo stesso token; account con `deleted_at` rifiutati). Eliminati i vecchi endpoint `/api/auth/login`, `/register`, `/me` (utenti in KV, token proprio di 30 giorni non revocabile): ora non eseguono piu' nulla (rispondono la pagina statica: 405 in POST, HTML in GET).
 
 ### 3.4 Chiavi Supabase - Come recuperarle
 
@@ -817,9 +820,9 @@ Il dataset statico (`src/data/chunks/*.json`) e' separato dal dataset Wikidata i
 
 **Wikidata refresh (admin API):**
 ```bash
-# Richiede JWT admin - ottienilo dalla sessione di login admin nell'app
+# Richiede il token di sessione Supabase (access_token) di un admin, valido 1 ora: si ottiene dalla sessione dell'app
 curl -X POST https://viaggiatore-nel-tempo.pages.dev/api/refresh \
-  -H "Authorization: Bearer {JWT_ADMIN_TOKEN}" \
+  -H "X-Supabase-Token: {ACCESS_TOKEN_ADMIN}" \
   -H "Content-Type: application/json"
 # Risposta attesa: {"message":"Refresh avviato - i nuovi eventi appariranno entro 30 secondi"}
 ```
@@ -947,7 +950,7 @@ Eseguire questa checklist prima del lancio pubblico a pagamento:
 
 ### Sicurezza
 - [ ] Restringere YouTube API key a HTTP referrer `viaggiatore-nel-tempo.pages.dev/*` (attualmente non ristretta)
-- [ ] Verificare che `JWT_SECRET` sia almeno 32 bytes random (`openssl rand -base64 32`)
+- [ ] Verificare che `JWT_SECRET` sia stata cancellata dal pannello Cloudflare (produzione e staging): dopo C2 non serve piu'
 - [ ] Verificare RLS attiva su tutte le tabelle Supabase (sezione 8.3 query diagnostica)
 - [ ] Assicurarsi che nessuna chiave API sia hardcodata nel codice
 - [ ] Ruotare `GROQ_API_KEY` se condivisa durante sviluppo
@@ -989,6 +992,7 @@ _v1.9: G1 — budget globale dei token Groq (`GROQ_BUDGET`, `GROQ_TPM`, `GROQ_MA
 _v1.10: P14 — fallback Workers AI corretto: modelli validi nel piano Free, lista di ripiego, `AI_FALLBACK_MODEL`_
 _v1.11: G2 fase 1 — registro modelli (`_models.ts`), failover con quarantena, `/api/ai-health`, timeout del fallback (P15), `/api/summarize` sul registro (P16)_
 _v1.12: G2 fase 2 — controllo giornaliero (`ai-model-watch.yml`, §5.5): Issue se un modello e' ritirato, Pull Request verso staging per modelli nuovi; `/api/ai-health?catalog=1` e `?probe=`; segreto GitHub `AI_HEALTH_SECRET` (§6.2)_
+_v1.21: C2 — un solo sistema di login (Supabase): `getAuthUser` verifica il token con Supabase, eliminati `/api/auth/login|register|me` e `JWT_SECRET`: §2.2, §2.3, §3.3, §6, checklist_
 _v1.20: P17 — migrazioni 004 (`health()`) e 005 (GRANT espliciti a privilegi minimi; `role` non piu' modificabile dall'API): §3.2, §6.3, §7.5_
 _v1.19: A9 — Sentry (errori JavaScript, regione UE, privacy by default, source map opzionali): §4.15, §6.2, §2.4, §7.5, checklist_
 _v1.18: A7+A8 — fonte e licenza su ogni media (§4.14); corretti Met (endpoint v1.1), DPLA (400 storico), Wikimedia (User-Agent); OpenVerse 429 (P19)_
