@@ -143,6 +143,7 @@ Configurare separatamente per **Production** e **Preview**.
 | `SMITHSONIAN_API_KEY` | Secret | Smithsonian Open Access | edan.si.edu/openaccess/devs/ -> "Get API Key" - recupera dal CF Pages dashboard attuale |
 | `OPENVERSE_API_KEY` | Secret | OpenVerse CC (opzionale) | api.openverse.org -> registrazione opzionale |
 | `SUPABASE_URL` / `SUPABASE_ANON_KEY` | Variabile | Le CF Functions verificano i token utente con Supabase (`/api/refresh`) e misurano il consumo AI | Facoltative: se assenti si usano `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`, gia' presenti (stesso progetto del sito dell'ambiente) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Secret | Cancellazione account (`/api/auth/delete-account`, Admin API di Supabase) | Supabase -> Settings -> API -> service_role, formato JWT `eyJhbGci...` (non la `sb_secret_...`). **Solo lato server, mai nel codice o nel client.** Su ogni progetto Pages (produzione e staging) con la chiave del SUO progetto Supabase |
 | ~~`JWT_SECRET`~~ | (eliminata, C2) | Serviva al vecchio login con utenti in KV, rimosso il 27/12/2026 | Se esiste ancora nel pannello Cloudflare (produzione e staging) si puo' cancellare |
 | `AI_MODEL` | Variabile | Seleziona backend AI | Vedi sezione 5.3 - lascia vuoto per default |
 | `RL_ENTITY_CHAT` | Variabile | Soglia rate limit `/api/entity-chat` (req/min per IP) | Default: `20`. Alzare a `60` dopo upgrade Groq paid |
@@ -200,6 +201,7 @@ Il codice del Durable Object sta in `workers/rate-limiter/` e viene pubblicato d
 | `GET` | `/api/ai-health` | Staging: Basic Auth. Altrove: header `X-Health-Secret` | - | Stato dei modelli AI del registro (ok / gone / busy / error, tempi, quarantena). Con `?catalog=1`: candidati nuovi dai cataloghi Groq e Workers AI. Con `?probe=groq:<id>` o `?probe=workers-ai:<id>`: prova di qualita' di un solo candidato (JSON valido + risposta corretta in italiano), senza toccare la quarantena | `GROQ_API_KEY`, `AI` (binding), `AI_HEALTH_SECRET`, `RATE_LIMITER` |
 | `GET` | `/api/events` | No | `RL_EVENTS` req/min (def. 60) | Eventi da KV cache | `VIAGGIATORE_KV` (binding), `RL_EVENTS` |
 | `POST` | `/api/refresh` | Token Supabase di un admin (header `X-Supabase-Token: <access_token>` (oppure `Authorization: Bearer`; su staging usare il primo perche' Authorization e' occupato dalla Basic Auth); verificato con Supabase, ruolo da `profiles`) | - | Aggiorna eventi da Wikidata in KV | `VIAGGIATORE_KV` (binding), `SUPABASE_URL`/`SUPABASE_ANON_KEY` (o `VITE_*`) |
+| `POST` | `/api/auth/delete-account` | Token Supabase dell'utente (header `X-Supabase-Token`, o `Authorization: Bearer`) | - | Cancella DEFINITIVAMENTE l'account di chi chiama (GDPR art. 17), vedi §3.3 | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (secret) |
 | `GET` | `/tiles/[[path]]` | No | - | Proxy tile DARE (mappe storiche medievali) | - |
 | `GET` | `/awmc/[[path]]` | No | - | Proxy tile AWMC (antichita') | - |
 
@@ -351,6 +353,8 @@ http://localhost:5173/**
 **JWT Expiry:** 3600 secondi (1 ora) - session refresh automatico via Supabase client
 
 **Un solo sistema di autenticazione (C2, 27/12/2026):** Supabase Auth. Le CF Functions che richiedono un utente (`/api/refresh`, `/api/auth/delete-account`, metering AI) verificano il token chiedendolo a Supabase (`getAuthUser` in `functions/api/_shared.ts`: `/auth/v1/user`, poi il ruolo da `profiles` con lo stesso token; account con `deleted_at` rifiutati). Eliminati i vecchi endpoint `/api/auth/login`, `/register`, `/me` (utenti in KV, token proprio di 30 giorni non revocabile): ora non eseguono piu' nulla (rispondono la pagina statica: 405 in POST, HTML in GET).
+
+**Cancellazione account (C4, GDPR art. 17):** dal profilo, "Elimina account", conferma digitando `ELIMINA`. Il client marca `profiles.deleted_at` (annullato se il passo seguente fallisce) e chiama `POST /api/auth/delete-account`, che verifica il token con Supabase e cancella l'utente con l'Admin API (service role). Cancellazione a cascata (`on delete cascade`): `auth.users` -> `profiles` -> `ai_usage`. I log (`access_logs`, `search_logs`) restano senza legame con la persona (`user_id` diventa NULL, `on delete set null`): l'hash dell'IP e lo user agent non permettono di risalire a lei; il testo delle ricerche si cancella con la retention di C5. Se manca `SUPABASE_SERVICE_ROLE_KEY` l'endpoint risponde 503 e l'utente vede "Errore durante la cancellazione".
 
 ### 3.4 Chiavi Supabase - Come recuperarle
 
@@ -992,6 +996,7 @@ _v1.9: G1 — budget globale dei token Groq (`GROQ_BUDGET`, `GROQ_TPM`, `GROQ_MA
 _v1.10: P14 — fallback Workers AI corretto: modelli validi nel piano Free, lista di ripiego, `AI_FALLBACK_MODEL`_
 _v1.11: G2 fase 1 — registro modelli (`_models.ts`), failover con quarantena, `/api/ai-health`, timeout del fallback (P15), `/api/summarize` sul registro (P16)_
 _v1.12: G2 fase 2 — controllo giornaliero (`ai-model-watch.yml`, §5.5): Issue se un modello e' ritirato, Pull Request verso staging per modelli nuovi; `/api/ai-health?catalog=1` e `?probe=`; segreto GitHub `AI_HEALTH_SECRET` (§6.2)_
+_v1.22: C4 — `/api/auth/delete-account` accetta `X-Supabase-Token`; documentati endpoint, `SUPABASE_SERVICE_ROLE_KEY` e il flusso di cancellazione account (§2.3, §3.3)_
 _v1.21: C2 — un solo sistema di login (Supabase): `getAuthUser` verifica il token con Supabase, eliminati `/api/auth/login|register|me` e `JWT_SECRET`: §2.2, §2.3, §3.3, §6, checklist_
 _v1.20: P17 — migrazioni 004 (`health()`) e 005 (GRANT espliciti a privilegi minimi; `role` non piu' modificabile dall'API): §3.2, §6.3, §7.5_
 _v1.19: A9 — Sentry (errori JavaScript, regione UE, privacy by default, source map opzionali): §4.15, §6.2, §2.4, §7.5, checklist_
