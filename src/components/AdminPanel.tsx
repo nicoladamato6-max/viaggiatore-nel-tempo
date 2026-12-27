@@ -127,7 +127,7 @@ export function AdminPanel({ locale, open, setOpen, wikidataCount, staticCount, 
     try {
       const res  = await fetch('/api/refresh', {
         method:  'POST',
-        headers: { Authorization: `Bearer ${token}` },
+        headers: { 'X-Supabase-Token': token },
       });
       const data = await res.json() as { message?: string; error?: string };
 

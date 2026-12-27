@@ -199,7 +199,7 @@ Il codice del Durable Object sta in `workers/rate-limiter/` e viene pubblicato d
 | `GET` | `/api/entity-media` | No | `RL_ENTITY_MEDIA` req/min (def. 30) | Media aggregati da 8 sorgenti, con **cache** (Cache API di Cloudflare, 24 h; header `X-Cache: HIT/MISS/BYPASS`, vedi §4.1) | `YOUTUBE_API_KEY`, `EUROPEANA_API_KEY`, `DPLA_API_KEY`, `SMITHSONIAN_API_KEY`, `OPENVERSE_API_KEY`, `VIAGGIATORE_KV`, `RL_ENTITY_MEDIA` |
 | `GET` | `/api/ai-health` | Staging: Basic Auth. Altrove: header `X-Health-Secret` | - | Stato dei modelli AI del registro (ok / gone / busy / error, tempi, quarantena). Con `?catalog=1`: candidati nuovi dai cataloghi Groq e Workers AI. Con `?probe=groq:<id>` o `?probe=workers-ai:<id>`: prova di qualita' di un solo candidato (JSON valido + risposta corretta in italiano), senza toccare la quarantena | `GROQ_API_KEY`, `AI` (binding), `AI_HEALTH_SECRET`, `RATE_LIMITER` |
 | `GET` | `/api/events` | No | `RL_EVENTS` req/min (def. 60) | Eventi da KV cache | `VIAGGIATORE_KV` (binding), `RL_EVENTS` |
-| `POST` | `/api/refresh` | Token Supabase di un admin (`Authorization: Bearer <access_token>`; verificato con Supabase, ruolo da `profiles`) | - | Aggiorna eventi da Wikidata in KV | `VIAGGIATORE_KV` (binding), `SUPABASE_URL`/`SUPABASE_ANON_KEY` (o `VITE_*`) |
+| `POST` | `/api/refresh` | Token Supabase di un admin (header `X-Supabase-Token: <access_token>` (oppure `Authorization: Bearer`; su staging usare il primo perche' Authorization e' occupato dalla Basic Auth); verificato con Supabase, ruolo da `profiles`) | - | Aggiorna eventi da Wikidata in KV | `VIAGGIATORE_KV` (binding), `SUPABASE_URL`/`SUPABASE_ANON_KEY` (o `VITE_*`) |
 | `GET` | `/tiles/[[path]]` | No | - | Proxy tile DARE (mappe storiche medievali) | - |
 | `GET` | `/awmc/[[path]]` | No | - | Proxy tile AWMC (antichita') | - |
 
@@ -350,7 +350,7 @@ http://localhost:5173/**
 
 **JWT Expiry:** 3600 secondi (1 ora) - session refresh automatico via Supabase client
 
-**Un solo sistema di autenticazione (C2, 27/12/2026):** Supabase Auth. Le CF Functions che richiedono un utente (`/api/refresh`, `/api/auth/delete-account`, metering AI) verificano il token chiedendolo a Supabase (`getAuthUser` in `functions/api/_shared.ts`: `/auth/v1/user`, poi il ruolo da `profiles` con lo stesso token; account con `deleted_at` rifiutati). Eliminati i vecchi endpoint `/api/auth/login`, `/register`, `/me` (utenti in KV, token proprio di 30 giorni non revocabile): ora rispondono 404.
+**Un solo sistema di autenticazione (C2, 27/12/2026):** Supabase Auth. Le CF Functions che richiedono un utente (`/api/refresh`, `/api/auth/delete-account`, metering AI) verificano il token chiedendolo a Supabase (`getAuthUser` in `functions/api/_shared.ts`: `/auth/v1/user`, poi il ruolo da `profiles` con lo stesso token; account con `deleted_at` rifiutati). Eliminati i vecchi endpoint `/api/auth/login`, `/register`, `/me` (utenti in KV, token proprio di 30 giorni non revocabile): ora non eseguono piu' nulla (rispondono la pagina statica: 405 in POST, HTML in GET).
 
 ### 3.4 Chiavi Supabase - Come recuperarle
 
@@ -822,7 +822,7 @@ Il dataset statico (`src/data/chunks/*.json`) e' separato dal dataset Wikidata i
 ```bash
 # Richiede il token di sessione Supabase (access_token) di un admin, valido 1 ora: si ottiene dalla sessione dell'app
 curl -X POST https://viaggiatore-nel-tempo.pages.dev/api/refresh \
-  -H "Authorization: Bearer {ACCESS_TOKEN_ADMIN}" \
+  -H "X-Supabase-Token: {ACCESS_TOKEN_ADMIN}" \
   -H "Content-Type: application/json"
 # Risposta attesa: {"message":"Refresh avviato - i nuovi eventi appariranno entro 30 secondi"}
 ```

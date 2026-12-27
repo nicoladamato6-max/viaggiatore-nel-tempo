@@ -33,8 +33,10 @@ export interface AuthUser {
 }
 
 export async function getAuthUser(request: Request, env: Env): Promise<AuthUser | null> {
+  // Header X-Supabase-Token come negli altri endpoint (su staging Authorization e' occupato dalla Basic Auth);
+  // in alternativa Authorization: Bearer.
   const auth  = request.headers.get('Authorization') ?? '';
-  const token = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
+  const token = (request.headers.get('X-Supabase-Token') ?? (auth.startsWith('Bearer ') ? auth.slice(7) : '')).trim();
   const url   = (env.SUPABASE_URL ?? env.VITE_SUPABASE_URL ?? '').trim();
   const anon  = (env.SUPABASE_ANON_KEY ?? env.VITE_SUPABASE_ANON_KEY ?? '').trim();
   if (!token) return null;
