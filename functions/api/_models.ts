@@ -22,6 +22,7 @@ export const MODELS = {
     '@cf/openai/gpt-oss-120b',
     '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
     '@cf/mistralai/mistral-small-3.1-24b-instruct',
+    '@cf/daily-co/phonellm-mini-alpha-2',
   ],
   anthropic: ['claude-haiku-5-5'],
   openai: ['gpt-4o-mini'],
