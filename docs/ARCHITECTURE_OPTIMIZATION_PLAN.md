@@ -689,7 +689,7 @@ Sprint 3 — Medi (roadmap 3–6 mesi)
 Ordine proposto (tutto a costo zero; C3, C7 e A6 restano rimandati alla commercializzazione):
 
 1. ~~**C2 + P23**~~ — **fatto, in produzione il 27/12/2026** (resta solo `JWT_SECRET` da cancellare in Cloudflare).
-2. **C4 (verifica)** — `delete-account.ts` esiste: controllare il flusso completo (UI, cancellazione dati collegati) e dichiararlo chiuso o completarlo.
+2. ~~**C4 (verifica)**~~ — **fatto, in produzione il 28/12/2026.** Provato su staging con un account di prova (registrato, eliminato dal profilo, sparito da `auth.users` e `profiles`; i log restano con `user_id` NULL). Corretto l'header (`X-Supabase-Token`); aggiunto il secret `SUPABASE_SERVICE_ROLE_KEY` su staging. In produzione l'endpoint risponde 401 senza token (il secret c'e'). Resta facoltativo: prova reale in produzione con un account `+prova2` (Nicola). Vedi anche P25 (chiave legacy).
 3. **M1 (parte 1)** — intestazioni di sicurezza (oggi `public/_headers` non esiste): `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`; poi CSP prima in modalita' *Report-Only*, infine attiva.
 4. **C5** — `search_logs`: consenso esplicito alla registrazione e cancellazione automatica dopo 90 giorni (GDPR art. 5).
 5. **A4** — rollback non distruttivo (`git revert`) in runbook, workflow di promozione e skill.
