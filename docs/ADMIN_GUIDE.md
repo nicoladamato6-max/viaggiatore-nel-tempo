@@ -245,9 +245,9 @@ Il file `public/_headers` (copiato in `dist/` dalla build) fa aggiungere a Cloud
 | `Referrer-Policy` | `strict-origin-when-cross-origin` | Ai siti esterni va solo il dominio, non l'indirizzo completo |
 | `Permissions-Policy` | camera, geolocalizzazione, pagamenti, USB spenti; microfono solo per il sito | Il microfono serve alla ricerca vocale (`SpeechRecognition`) |
 | `Strict-Transport-Security` | `max-age=31536000` | Il browser usa solo HTTPS per un anno |
-| `Content-Security-Policy-Report-Only` | vedi sotto | Elenco di dove il sito puo' caricare script, immagini e dati: **per ora solo segnalazione** |
+| `Content-Security-Policy` | vedi sotto | Elenco di dove il sito puo' caricare script, immagini e dati: **il browser blocca il resto** (dalla fase 2) |
 
-**CSP: stato e metodo.** Fase 1 (dal 28/12/2026): la riga e' `Content-Security-Policy-Report-Only`, il browser **non blocca niente** e scrive le violazioni nella console (F12, righe con "[Report Only]"). Si usa il sito (globo, ricerca, schede, chat AI, login, admin), si aggiungono alla lista i domini legittimi che compaiono, finche' la console resta pulita. Fase 2: si cambia il nome dell'intestazione in `Content-Security-Policy` (applicata), con promozione staging -> produzione come sempre.
+**CSP: stato e metodo.** Fase 1 (28/12/2026): stessa regola come `Content-Security-Policy-Report-Only` (non blocca, scrive nella console): su staging, usando globo, schede con foto e media, chat AI e profilo, nessuna violazione. Fase 2 (attuale su staging): l'intestazione e' `Content-Security-Policy`, quindi **il browser blocca** cio' che non e' in elenco; le violazioni compaiono nella console (F12) come "Refused to ... because it violates the following Content Security Policy directive". **Se si aggiunge un servizio esterno** (nuova API, nuova sorgente media, nuovo CDN): aggiungere il dominio alla direttiva giusta in `public/_headers`, provare su staging con F12 aperto, promuovere. **Emergenza** (funzione rotta in produzione dopo un deploy): rimettere `Content-Security-Policy-Report-Only` nel file e ripromuovere, oppure `git revert` del commit.
 
 **Direttive e motivi** (se si aggiunge un servizio esterno, va aggiunto qui):
 - `script-src 'self' blob: 'wasm-unsafe-eval' 'unsafe-eval'`: solo script del sito. `'unsafe-eval'` serve perche' `/cesium/Cesium.js` incorpora la libreria Knockout, che usa `new Function` (provato: senza, la console segnala una violazione gia' alla pagina iniziale). Nessuno script inline.
@@ -1020,6 +1020,7 @@ _v1.9: G1 — budget globale dei token Groq (`GROQ_BUDGET`, `GROQ_TPM`, `GROQ_MA
 _v1.10: P14 — fallback Workers AI corretto: modelli validi nel piano Free, lista di ripiego, `AI_FALLBACK_MODEL`_
 _v1.11: G2 fase 1 — registro modelli (`_models.ts`), failover con quarantena, `/api/ai-health`, timeout del fallback (P15), `/api/summarize` sul registro (P16)_
 _v1.12: G2 fase 2 — controllo giornaliero (`ai-model-watch.yml`, §5.5): Issue se un modello e' ritirato, Pull Request verso staging per modelli nuovi; `/api/ai-health?catalog=1` e `?probe=`; segreto GitHub `AI_HEALTH_SECRET` (§6.2)_
+_v1.24: M1 fase 2 — la CSP e' applicata (non piu' Report-Only) su staging (§2.5)_
 _v1.23: M1 fase 1 — `public/_headers` con intestazioni di sicurezza attive e CSP in modalita' Report-Only (§2.5)_
 _v1.22: C4 — `/api/auth/delete-account` accetta `X-Supabase-Token`; documentati endpoint, `SUPABASE_SERVICE_ROLE_KEY` e il flusso di cancellazione account (§2.3, §3.3)_
 _v1.21: C2 — un solo sistema di login (Supabase): `getAuthUser` verifica il token con Supabase, eliminati `/api/auth/login|register|me` e `JWT_SECRET`: §2.2, §2.3, §3.3, §6, checklist_
