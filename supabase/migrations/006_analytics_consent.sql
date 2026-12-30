@@ -65,18 +65,29 @@ $$;
 revoke all on function public.has_analytics_consent() from public, anon;
 grant execute on function public.has_analytics_consent() to authenticated;
 
-drop policy if exists "search_logs_own_insert" on public.search_logs;
+-- Le policy si SOMMANO (basta che una consenta): una vecchia policy di INSERT creata a mano con un altro nome
+-- (es. "insert own search log", trovata su staging) annullerebbe il controllo sul consenso. Si eliminano quindi TUTTE
+-- le policy presenti su search_logs, qualunque nome abbiano, e si ricreano solo quelle volute.
+do $$
+declare r record;
+begin
+  for r in select policyname from pg_policies where schemaname = 'public' and tablename = 'search_logs' loop
+    execute format('drop policy if exists %I on public.search_logs', r.policyname);
+  end loop;
+end $$;
+
 create policy "search_logs_own_insert" on public.search_logs
   for insert with check (user_id = auth.uid() and public.has_analytics_consent());
 
--- 4. L'utente legge e cancella le proprie ricerche; cambia il proprio consenso
-drop policy if exists "search_logs_own_select" on public.search_logs;
+-- 4. L'utente legge e cancella le proprie ricerche; l'admin legge tutto; cambia il proprio consenso
 create policy "search_logs_own_select" on public.search_logs
   for select using (user_id = auth.uid());
 
-drop policy if exists "search_logs_own_delete" on public.search_logs;
 create policy "search_logs_own_delete" on public.search_logs
   for delete using (user_id = auth.uid());
+
+create policy "search_logs_admin_select" on public.search_logs
+  for select using (public.get_my_role() = 'admin');
 
 grant delete on public.search_logs to authenticated;
 grant update (analytics_consent, analytics_consent_at) on public.profiles to authenticated;
@@ -101,7 +112,8 @@ where user_id is null
 --   select column_name, data_type, column_default from information_schema.columns
 --     where table_schema='public' and table_name='profiles' and column_name like 'analytics%';
 --   select jobname, schedule, command from cron.job;       -- atteso: delete-old-search-logs, 0 3 * * 0
---   select policyname, cmd from pg_policies where tablename='search_logs';  -- insert/select/delete (own) + admin select
+--   select policyname, cmd, with_check from pg_policies where tablename='search_logs' order by 1;
+--     -- atteso ESATTAMENTE 4 righe: search_logs_admin_select, search_logs_own_delete, search_logs_own_insert (con has_analytics_consent), search_logs_own_select
 --   select table_name, column_name, grantee from information_schema.column_privileges
 --     where table_schema='public' and grantee='authenticated' and privilege_type='UPDATE' order by 1,2;
 --     -- atteso: profiles.analytics_consent, profiles.analytics_consent_at, profiles.deleted_at
