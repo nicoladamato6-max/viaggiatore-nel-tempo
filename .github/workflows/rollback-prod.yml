@@ -1,0 +1,103 @@
+name: Rollback produzione (non distruttivo)
+
+# Riporta il contenuto di main allo stato di un tag di backup "prod-backup-*" con un NUOVO commit:
+# la storia non viene riscritta, non serve il push forzato. Si avvia solo a mano.
+#
+#   confirm = no   -> PROVA: mostra cosa cambierebbe, non modifica nulla (valore predefinito)
+#   confirm = yes  -> esegue: tag di sicurezza, commit di rollback su main, nuovo deploy di produzione
+#
+# Dopo un rollback vedi docs/ADMIN_GUIDE.md §7.2 (riallineare staging e come rimettere le modifiche annullate).
+# Le migrazioni del database NON vengono annullate: sono aggiuntive e il codice precedente le tollera.
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Tag di backup a cui tornare (es. prod-backup-20261230-103334)'
+        required: true
+        type: string
+      confirm:
+        description: '"no" = prova senza modificare nulla; "yes" = esegui il rollback'
+        required: true
+        type: string
+        default: 'no'
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Valida i parametri
+        env:
+          TARGET: ${{ github.event.inputs.target }}
+          CONFIRM: ${{ github.event.inputs.confirm }}
+        run: |
+          if ! echo "$TARGET" | grep -Eq '^prod-backup-[0-9]{8}-[0-9]{6}$'; then
+            echo "❌ target non valido: deve essere un tag prod-backup-AAAAMMGG-HHMMSS"; exit 1
+          fi
+          if [ "$CONFIRM" != "yes" ] && [ "$CONFIRM" != "no" ]; then
+            echo "❌ confirm deve essere 'yes' (esegui) o 'no' (prova)"; exit 1
+          fi
+
+      - name: Checkout main con tutti i tag
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configura git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch --tags --force
+
+      - name: Verifica il tag e mostra cosa cambierebbe
+        id: plan
+        env:
+          TARGET: ${{ github.event.inputs.target }}
+        run: |
+          if ! git rev-parse -q --verify "refs/tags/${TARGET}^{commit}" >/dev/null; then
+            echo "❌ Il tag $TARGET non esiste. Elenco: git tag -l 'prod-backup-*'"; exit 1
+          fi
+          if [ "$(git rev-parse "HEAD^{tree}")" = "$(git rev-parse "${TARGET}^{tree}")" ]; then
+            echo "✅ main ha gia' lo stesso contenuto di $TARGET: niente da fare."
+            echo "nothing=yes" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "nothing=no" >> "$GITHUB_OUTPUT"
+          echo "Commit su main dopo $TARGET che verrebbero annullati nel contenuto:"
+          git log --oneline "${TARGET}..HEAD" | head -30
+          echo ""; echo "File che cambierebbero:"
+          git diff --stat "HEAD" "${TARGET}" | tail -40
+
+      - name: Esegui il rollback (solo con confirm = yes)
+        if: ${{ github.event.inputs.confirm == 'yes' && steps.plan.outputs.nothing == 'no' }}
+        env:
+          TARGET: ${{ github.event.inputs.target }}
+        run: |
+          SAFETY="prod-pre-rollback-$(date -u +%Y%m%d-%H%M%S)"
+          git tag "$SAFETY" HEAD
+          git push origin "$SAFETY"
+          echo "✅ Tag di sicurezza: $SAFETY (stato di main prima del rollback)"
+          # Porta indice e cartella di lavoro esattamente al contenuto del tag (anche cancellando i file aggiunti dopo)
+          git read-tree -u --reset "${TARGET}^{tree}"
+          git commit -m "revert: rollback produzione allo stato di ${TARGET}" \
+                     -m "Contenuto di main riportato a ${TARGET}. Stato precedente salvato nel tag ${SAFETY}. Storia non riscritta."
+          git push origin main
+          echo "✅ main aggiornato con un nuovo commit (nessun push forzato)."
+
+      - name: Avvia il deploy di produzione
+        if: ${{ github.event.inputs.confirm == 'yes' && steps.plan.outputs.nothing == 'no' }}
+        # Il push fatto da github-actions[bot] non avvia i workflow da solo: si lancia deploy.yml via API.
+        run: |
+          gh workflow run deploy.yml --ref main
+          echo "✅ Deploy produzione avviato (deploy.yml su main)"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Riepilogo prova
+        if: ${{ github.event.inputs.confirm == 'no' }}
+        run: |
+          echo "ℹ️ Era una PROVA: non e' stato modificato nulla. Per eseguire rilancia con confirm = yes."

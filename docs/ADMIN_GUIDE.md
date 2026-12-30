@@ -813,19 +813,31 @@ git push origin staging
 gh workflow run promote-to-prod.yml --ref staging --field confirm=yes
 ```
 
-### 7.2 Rollback produzione
+### 7.2 Rollback produzione (non distruttivo, A4)
+
+Il rollback **non riscrive la storia di git e non usa il push forzato**: il workflow `rollback-prod.yml` crea un **nuovo commit** su `main` che riporta il contenuto allo stato di un tag di backup (`prod-backup-*`, creato a ogni promozione) e avvia il deploy di produzione.
 
 ```bash
-# Elenca i backup disponibili
-git tag -l "prod-backup-*" | sort -r
+# 1. Elenca i backup disponibili (il piu' recente in alto)
+git fetch --tags && git tag -l "prod-backup-*" | sort -r | head -5
 
-# Esegui rollback al tag desiderato
-git checkout main
-git reset --hard prod-backup-YYYYMMDD-HHmmss
-git push --force origin main    # richiede conferma esplicita
+# 2. PROVA (non modifica nulla): mostra i commit e i file che verrebbero annullati
+gh workflow run rollback-prod.yml --ref main --field target=prod-backup-AAAAMMGG-HHMMSS --field confirm=no
+
+# 3. Esegui (richiede conferma esplicita del proprietario)
+gh workflow run rollback-prod.yml --ref main --field target=prod-backup-AAAAMMGG-HHMMSS --field confirm=yes
 ```
 
-> Il push force su main e' distruttivo. Usare solo con conferma esplicita dell'utente.
+Cosa fa con `confirm=yes`: crea il tag `prod-pre-rollback-AAAAMMGG-HHMMSS` (lo stato di `main` prima del rollback, per poter tornare avanti), porta il contenuto di `main` a quello del tag con un commit "revert: rollback produzione allo stato di ...", fa un push normale e lancia `deploy.yml`. Se `main` ha gia' il contenuto del tag, non fa nulla.
+
+**Dopo il rollback (importante):**
+1. **Riallinea staging**: `git fetch origin && git checkout staging && git merge origin/main && git push origin staging`. Se staging non ha commit nuovi rispetto all'ultima promozione, e' un fast-forward; staging torna allo stato annullato.
+2. Il commit di rollback e' un normale commit: per **rimettere le modifiche annullate** (dopo averle corrette) su staging si usa `git revert <sha-del-commit-di-rollback>` e poi si correggono; senza questo passo, una nuova promozione non le riporterebbe (git le considera gia' incluse).
+3. Verifica il sito (§7.5) e annota l'incidente nel registro del piano.
+
+**Limiti:** le migrazioni del database NON vengono annullate (sono additive e il codice precedente le tollera: colonne e funzioni in piu' non danno errore). Se un rollback richiede di annullare anche una migrazione, va fatto a mano nel SQL Editor, con una migrazione di annullamento scritta apposta. Il rollback non ripristina variabili e segreti di Cloudflare.
+
+**Metodo storico (sconsigliato):** `git reset --hard <tag> && git push --force origin main` riscrive la storia di `main` e rende la cronologia inaffidabile; usare solo se il workflow non e' disponibile e con conferma esplicita.
 
 ### 7.3 Rotazione chiavi API
 
@@ -1028,6 +1040,7 @@ _v1.9: G1 — budget globale dei token Groq (`GROQ_BUDGET`, `GROQ_TPM`, `GROQ_MA
 _v1.10: P14 — fallback Workers AI corretto: modelli validi nel piano Free, lista di ripiego, `AI_FALLBACK_MODEL`_
 _v1.11: G2 fase 1 — registro modelli (`_models.ts`), failover con quarantena, `/api/ai-health`, timeout del fallback (P15), `/api/summarize` sul registro (P16)_
 _v1.12: G2 fase 2 — controllo giornaliero (`ai-model-watch.yml`, §5.5): Issue se un modello e' ritirato, Pull Request verso staging per modelli nuovi; `/api/ai-health?catalog=1` e `?probe=`; segreto GitHub `AI_HEALTH_SECRET` (§6.2)_
+_v1.26: A4 — rollback non distruttivo con `rollback-prod.yml` (nuovo commit, nessun push forzato, tag di sicurezza, prova con confirm=no): §7.2_
 _v1.25: C5 — consenso facoltativo alle ricerche (`analytics_consent`), policy su `search_logs`, retention 90 giorni (`pg_cron`), migrazione 006: §3.2 (e permessi)_
 _v1.24: M1 fase 2 — la CSP e' applicata (non piu' Report-Only) su staging (§2.5)_
 _v1.23: M1 fase 1 — `public/_headers` con intestazioni di sicurezza attive e CSP in modalita' Report-Only (§2.5)_
