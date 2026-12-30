@@ -373,6 +373,8 @@ order by 1, 2;
 
 **Provider abilitati:** Email/password (con conferma email)
 
+**Site URL (obbligatorio, per progetto):** produzione `https://viaggiatore-nel-tempo.pages.dev`, staging `https://test-viaggiatore-nel-tempo.pages.dev`. Se resta il valore predefinito `http://localhost:3000`, il link nella mail di conferma registrazione e in quella di reset password porta a una pagina di errore (P31). Il codice passa `emailRedirectTo`/`redirectTo` dell'indirizzo corrente, ma Supabase lo accetta solo se e' nell'elenco qui sotto.
+
 **Redirect URLs configurate** (Supabase Dashboard -> Auth -> URL Configuration):
 ```
 https://viaggiatore-nel-tempo.pages.dev/**
