@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { type HistoricalEvent, type WikiSearchResult } from '../types';
 import { type Period } from '../data/historicalPeriods';
 import { supabase } from '../lib/supabase';
+import { useAuth } from '../hooks/useAuth';
 
 declare global {
   interface Window {
@@ -77,6 +78,7 @@ function allWordsIn(words: string[], text: string): boolean {
 }
 
 export function SearchBar({ events, onSelect, onWikiSelect, onEpochSelect, epochs = [], locale = 'it' }: Props) {
+  const { user } = useAuth();
   const [query,       setQuery]       = useState('');
   const [open,        setOpen]        = useState(false);
   const [listening,   setListening]   = useState(false);
@@ -167,8 +169,8 @@ export function SearchBar({ events, onSelect, onWikiSelect, onEpochSelect, epoch
   }, []);
 
   async function logSearch(q: string, resultId: string | null, resultType: string) {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return;
+    // C5: si registra solo con il consenso esplicito dell'utente (il database rifiuta comunque l'insert senza consenso)
+    if (!user?.analyticsConsent) return;
     supabase.from('search_logs').insert({
       user_id: user.id, query: q, result_id: resultId, result_type: resultType,
     }).then(() => {});

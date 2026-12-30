@@ -280,11 +280,13 @@ Il file `public/_headers` (copiato in `dist/` dalla build) fa aggiungere a Cloud
 | `id` | uuid | PK, FK -> `auth.users.id` | UUID utente Supabase |
 | `email` | text | NOT NULL | Email dell'utente |
 | `role` | text | DEFAULT 'user' | 'user' o 'admin' |
+| `analytics_consent` | boolean | NOT NULL, DEFAULT false | Consenso facoltativo alla registrazione delle ricerche (C5, migrazione 006) |
+| `analytics_consent_at` | timestamptz | NULLABLE | Quando e' stato dato (NULL se revocato o mai dato) |
 
 **RLS policies:**
 - `profiles_own_rw`: l'utente legge e aggiorna solo la propria riga (`auth.uid() = id`); `profiles_admin_select`: l'admin legge tutte le righe.
 - La riga nasce dal trigger `handle_new_user` al signup (il primo utente diventa admin).
-- **Permessi (GRANT, migrazione 005):** `authenticated` ha SELECT e UPDATE della **sola colonna `deleted_at`** (soft-delete GDPR). Nessuno puo' modificare `role` dall'API: il ruolo si cambia solo dal SQL Editor o con la service role.
+- **Permessi (GRANT, migrazioni 005 e 006):** `authenticated` ha SELECT e UPDATE delle **sole colonne `deleted_at`** (soft-delete GDPR), **`analytics_consent`** e **`analytics_consent_at`** (consenso). Nessuno puo' modificare `role` dall'API: il ruolo si cambia solo dal SQL Editor o con la service role.
 
 #### Tabella `search_logs`
 
@@ -298,8 +300,9 @@ Il file `public/_headers` (copiato in `dist/` dalla build) fa aggiungere a Cloud
 | `created_at` | timestamptz | DEFAULT now() | Timestamp |
 
 **RLS policies:**
-- INSERT: `auth.uid() = user_id` (utenti autenticati loggano solo le proprie ricerche)
-- SELECT: solo admin (`profiles.role = 'admin'` via join)
+- INSERT: `user_id = auth.uid()` **e** `has_analytics_consent()` (migrazione 006): il database rifiuta le ricerche di chi non ha dato il consenso
+- SELECT: le proprie righe (`search_logs_own_select`) e, per gli admin, tutte (`search_logs_admin_select`)
+- DELETE: le proprie righe (`search_logs_own_delete`)
 
 #### Tabella `ai_usage` (C6 — metering consumo AI)
 
@@ -335,18 +338,21 @@ Le migrazioni stanno in `supabase/migrations/` e si eseguono **a mano, in ordine
 | `003_ai_usage.sql` | `ai_usage` e funzione `consume_ai_quota` (C6) |
 | `004_health.sql` | funzione `public.health()`: risponde `ok` senza leggere dati; la usano UptimeRobot e il keep-alive |
 | `005_grants.sql` | GRANT espliciti con privilegi minimi (tabella sotto) |
+| `006_analytics_consent.sql` | Consenso alle ricerche (`profiles.analytics_consent`), policy di INSERT/SELECT/DELETE su `search_logs`, retention 90 giorni con `pg_cron`; **cancella le ricerche raccolte senza consenso** (C5) |
 
 **Perche' i GRANT:** la RLS decide *quali righe*, i GRANT decidono *quali operazioni*; servono entrambi. I progetti Supabase vecchi concedevano tutto in automatico, quelli nuovi no (errore `42501` / HTTP 401-403): per questo staging non scriveva i log. Prima della 005 i permessi dipendevano dall'eta' del progetto e, in produzione, erano piu' larghi del necessario. Ora sono scritti nel codice e uguali ovunque.
 
 | Ruolo | Tabella | Permessi |
 |-------|---------|----------|
 | `anon` (chiave pubblica) | tutte | **nessuno** (solo `health()`) |
-| `authenticated` | `profiles` | SELECT; UPDATE solo `deleted_at` |
-| `authenticated` | `access_logs`, `search_logs` | SELECT (l'admin legge i totali), INSERT (+ USAGE sulla sequenza `*_id_seq`) |
+| `authenticated` | `profiles` | SELECT; UPDATE solo `deleted_at`, `analytics_consent`, `analytics_consent_at` |
+| `authenticated` | `access_logs`, `search_logs` | SELECT (l'admin legge i totali), INSERT (+ USAGE sulle sequenze); su `search_logs` anche DELETE (le proprie righe, vedi 006) |
 | `authenticated` | `ai_usage` | SELECT (si scrive solo con `consume_ai_quota`) |
 | `service_role` (chiave segreta, solo server) | tutte | tutti |
 
-**Nuovo progetto Supabase (es. C3b):** eseguire 001, 002, 003, 004, 005 in quest'ordine. Se si aggiunge una tabella, la sua migrazione deve contenere i propri GRANT (un nuovo file, non modificare la 005).
+**Nuovo progetto Supabase (es. C3b):** eseguire 001, 002, 003, 004, 005, 006 in quest'ordine. Se si aggiunge una tabella, la sua migrazione deve contenere i propri GRANT (un nuovo file, non modificare la 005).
+
+**Consenso alle ricerche e retention (C5, GDPR art. 5-7):** alla registrazione c'e' una casella *facoltativa* (spenta di default); dal profilo l'utente puo' dare o ritirare il consenso e cancellare le proprie ricerche. L'app registra una ricerca solo con consenso e il database lo impone (`has_analytics_consent()` nella policy di INSERT). Le ricerche piu' vecchie di 90 giorni si cancellano ogni domenica alle 03:00 UTC (`cron.schedule('delete-old-search-logs', ...)`, verificare con `select * from cron.job;`; storico: `select * from cron.job_run_details order by start_time desc limit 5;`). Se `create extension pg_cron` fallisce: Supabase -> Database -> Extensions -> abilitare `pg_cron` e rieseguire la 006. Gli utenti gia' registrati partono con consenso **no**.
 
 **Verifica dei permessi (SQL Editor):** atteso `authenticated` con INSERT+SELECT su `access_logs`/`search_logs`, SELECT su `ai_usage`/`profiles`, **nessuna riga per `anon`**.
 ```sql
@@ -366,6 +372,8 @@ order by 1, 2;
 ### 3.3 Auth
 
 **Provider abilitati:** Email/password (con conferma email)
+
+**Site URL (obbligatorio, per progetto):** produzione `https://viaggiatore-nel-tempo.pages.dev`, staging `https://test-viaggiatore-nel-tempo.pages.dev`. Se resta il valore predefinito `http://localhost:3000`, il link nella mail di conferma registrazione e in quella di reset password porta a una pagina di errore (P31). Il codice passa `emailRedirectTo`/`redirectTo` dell'indirizzo corrente, ma Supabase lo accetta solo se e' nell'elenco qui sotto.
 
 **Redirect URLs configurate** (Supabase Dashboard -> Auth -> URL Configuration):
 ```
@@ -1020,6 +1028,7 @@ _v1.9: G1 — budget globale dei token Groq (`GROQ_BUDGET`, `GROQ_TPM`, `GROQ_MA
 _v1.10: P14 — fallback Workers AI corretto: modelli validi nel piano Free, lista di ripiego, `AI_FALLBACK_MODEL`_
 _v1.11: G2 fase 1 — registro modelli (`_models.ts`), failover con quarantena, `/api/ai-health`, timeout del fallback (P15), `/api/summarize` sul registro (P16)_
 _v1.12: G2 fase 2 — controllo giornaliero (`ai-model-watch.yml`, §5.5): Issue se un modello e' ritirato, Pull Request verso staging per modelli nuovi; `/api/ai-health?catalog=1` e `?probe=`; segreto GitHub `AI_HEALTH_SECRET` (§6.2)_
+_v1.25: C5 — consenso facoltativo alle ricerche (`analytics_consent`), policy su `search_logs`, retention 90 giorni (`pg_cron`), migrazione 006: §3.2 (e permessi)_
 _v1.24: M1 fase 2 — la CSP e' applicata (non piu' Report-Only) su staging (§2.5)_
 _v1.23: M1 fase 1 — `public/_headers` con intestazioni di sicurezza attive e CSP in modalita' Report-Only (§2.5)_
 _v1.22: C4 — `/api/auth/delete-account` accetta `X-Supabase-Token`; documentati endpoint, `SUPABASE_SERVICE_ROLE_KEY` e il flusso di cancellazione account (§2.3, §3.3)_

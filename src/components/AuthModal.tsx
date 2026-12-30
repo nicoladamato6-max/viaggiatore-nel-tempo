@@ -17,6 +17,7 @@ export function AuthModal({ onClose, locale, onLoginSuccess }: Props) {
   const [password,     setPassword]    = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [gdprConsent,  setGdprConsent] = useState(false);
+  const [analyticsConsent, setAnalyticsConsent] = useState(false);
   const [error,        setError]       = useState<string | null>(null);
   const [done,         setDone]        = useState(false);
   const [doneMsg,      setDoneMsg]     = useState('');
@@ -55,7 +56,7 @@ export function AuthModal({ onClose, locale, onLoginSuccess }: Props) {
     }
 
     // register
-    const err = await register(email, password, gdprConsent);
+    const err = await register(email, password, gdprConsent, analyticsConsent);
     if (err) { setError(err); return; }
     setDone(true);
     setDoneMsg(it
@@ -140,6 +141,22 @@ export function AuthModal({ onClose, locale, onLoginSuccess }: Props) {
                 {it
                   ? <>Ho letto e accetto la <a className="auth-link" href="/privacy" target="_blank" rel="noreferrer">Privacy Policy</a> (GDPR Art. 6)</>
                   : <>I have read and accept the <a className="auth-link" href="/privacy" target="_blank" rel="noreferrer">Privacy Policy</a> (GDPR Art. 6)</>}
+              </span>
+            </label>
+          )}
+
+          {tab === 'register' && (
+            <label className="auth-gdpr-label">
+              <input
+                type="checkbox"
+                className="auth-gdpr-checkbox"
+                checked={analyticsConsent}
+                onChange={e => setAnalyticsConsent(e.target.checked)}
+              />
+              <span className="auth-gdpr-text">
+                {it
+                  ? <>Consento alla registrazione delle mie ricerche per migliorare il servizio <em>(facoltativo, revocabile dal profilo; cancellate dopo 90 giorni)</em></>
+                  : <>I consent to my searches being recorded to improve the service <em>(optional, revocable from your profile; deleted after 90 days)</em></>}
               </span>
             </label>
           )}

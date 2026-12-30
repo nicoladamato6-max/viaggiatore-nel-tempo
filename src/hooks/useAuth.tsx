@@ -1,14 +1,16 @@
 import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from 'react';
 import { supabase } from '../lib/supabase';
 
-export interface AuthUser { id: string; email: string; role: 'admin' | 'user' }
+export interface AuthUser { id: string; email: string; role: 'admin' | 'user'; analyticsConsent: boolean }
 
 interface AuthState {
   user:          AuthUser | null;
   token:         string | null;
   loading:       boolean;
   login:         (email: string, password: string) => Promise<string | null>;
-  register:      (email: string, password: string, gdprConsent: boolean) => Promise<string | null>;
+  register:      (email: string, password: string, gdprConsent: boolean, analyticsConsent?: boolean) => Promise<string | null>;
+  setAnalyticsConsent: (value: boolean) => Promise<string | null>;
+  deleteMySearches:    () => Promise<string | null>;
   logout:        () => void;
   resetPassword: (email: string) => Promise<string | null>;
   deleteAccount: () => Promise<string | null>;
@@ -16,13 +18,20 @@ interface AuthState {
 
 const AuthCtx = createContext<AuthState | null>(null);
 
-async function fetchRole(userId: string): Promise<'admin' | 'user'> {
-  const { data } = await supabase
+async function fetchProfile(userId: string): Promise<{ role: 'admin' | 'user'; analyticsConsent: boolean }> {
+  const full = await supabase
     .from('profiles')
-    .select('role')
+    .select('role, analytics_consent')
     .eq('id', userId)
     .maybeSingle();
-  return (data as { role?: string } | null)?.role === 'admin' ? 'admin' : 'user';
+  if (!full.error) {
+    const d = full.data as { role?: string; analytics_consent?: boolean } | null;
+    return { role: d?.role === 'admin' ? 'admin' : 'user', analyticsConsent: d?.analytics_consent === true };
+  }
+  // Migrazione 006 non ancora applicata su questo progetto: la colonna non esiste. Il ruolo si legge comunque
+  // (senza questo ripiego un admin perderebbe i privilegi in interfaccia) e il consenso resta "no".
+  const base = await supabase.from('profiles').select('role').eq('id', userId).maybeSingle();
+  return { role: (base.data as { role?: string } | null)?.role === 'admin' ? 'admin' : 'user', analyticsConsent: false };
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -34,8 +43,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Ripristina sessione esistente
     supabase.auth.getSession().then(async ({ data: { session } }) => {
       if (session?.user) {
-        const role = await fetchRole(session.user.id);
-        setUser({ id: session.user.id, email: session.user.email ?? '', role });
+        const p = await fetchProfile(session.user.id);
+        setUser({ id: session.user.id, email: session.user.email ?? '', role: p.role, analyticsConsent: p.analyticsConsent });
         setToken(session.access_token);
       }
       setLoading(false);
@@ -46,8 +55,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!session?.user) {
         setUser(null); setToken(null);
       } else {
-        const role = await fetchRole(session.user.id);
-        setUser({ id: session.user.id, email: session.user.email ?? '', role });
+        const p = await fetchProfile(session.user.id);
+        setUser({ id: session.user.id, email: session.user.email ?? '', role: p.role, analyticsConsent: p.analyticsConsent });
         setToken(session.access_token);
       }
       if (event === 'INITIAL_SESSION') setLoading(false);
@@ -70,20 +79,39 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const register = useCallback(async (
-    email: string, password: string, gdprConsent: boolean
+    email: string, password: string, gdprConsent: boolean, analyticsConsent = false
   ): Promise<string | null> => {
     if (!gdprConsent) return 'Devi accettare la privacy policy per registrarti';
     const { error } = await supabase.auth.signUp({
       email,
       password,
       options: {
-        data: { gdpr_consent_at: new Date().toISOString() },
+        data: { gdpr_consent_at: new Date().toISOString(), analytics_consent: analyticsConsent },
         emailRedirectTo: `${window.location.origin}/`,
       },
     });
     if (error) return localizeError(error.message);
     return null;
   }, []);
+
+  // Consenso facoltativo alla registrazione delle ricerche (C5). Il database rifiuta comunque gli insert senza consenso.
+  const setAnalyticsConsent = useCallback(async (value: boolean): Promise<string | null> => {
+    if (!user) return 'Non sei autenticato';
+    const { error } = await supabase
+      .from('profiles')
+      .update({ analytics_consent: value, analytics_consent_at: value ? new Date().toISOString() : null })
+      .eq('id', user.id);
+    if (error) return 'Impossibile salvare la preferenza — riprova';
+    setUser(u => (u ? { ...u, analyticsConsent: value } : u));
+    return null;
+  }, [user]);
+
+  // Cancella tutte le ricerche registrate dell'utente (diritto alla cancellazione, GDPR art. 17)
+  const deleteMySearches = useCallback(async (): Promise<string | null> => {
+    if (!user) return 'Non sei autenticato';
+    const { error } = await supabase.from('search_logs').delete().eq('user_id', user.id);
+    return error ? 'Impossibile cancellare le ricerche — riprova' : null;
+  }, [user]);
 
   const logout = useCallback(() => {
     supabase.auth.signOut();
@@ -121,7 +149,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [user, token]);
 
   return (
-    <AuthCtx.Provider value={{ user, token, loading, login, register, logout, resetPassword, deleteAccount }}>
+    <AuthCtx.Provider value={{ user, token, loading, login, register, setAnalyticsConsent, deleteMySearches, logout, resetPassword, deleteAccount }}>
       {children}
     </AuthCtx.Provider>
   );

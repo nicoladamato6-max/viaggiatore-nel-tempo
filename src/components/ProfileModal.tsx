@@ -9,7 +9,7 @@ interface Props {
 }
 
 export function ProfileModal({ onClose, locale }: Props) {
-  const { user, logout, deleteAccount } = useAuth();
+  const { user, logout, deleteAccount, setAnalyticsConsent, deleteMySearches } = useAuth();
   const [section, setSection] = useState<'main' | 'password' | 'delete'>('main');
 
   const [newPassword,    setNewPassword]    = useState('');
@@ -22,7 +22,26 @@ export function ProfileModal({ onClose, locale }: Props) {
   const [delError,  setDelError]  = useState<string | null>(null);
   const [delLoading, setDelLoading] = useState(false);
 
+  const [consentBusy, setConsentBusy] = useState(false);
+  const [privacyMsg,  setPrivacyMsg]  = useState<string | null>(null);
+
   const it = locale === 'it';
+
+  async function handleConsent(value: boolean) {
+    setConsentBusy(true); setPrivacyMsg(null);
+    const err = await setAnalyticsConsent(value);
+    setConsentBusy(false);
+    setPrivacyMsg(err ?? (value
+      ? (it ? '✓ Consenso salvato: le tue ricerche verranno registrate' : '✓ Consent saved: your searches will be recorded')
+      : (it ? '✓ Consenso revocato: le ricerche non vengono piu\' registrate' : '✓ Consent withdrawn: searches are no longer recorded')));
+  }
+
+  async function handleDeleteSearches() {
+    setConsentBusy(true); setPrivacyMsg(null);
+    const err = await deleteMySearches();
+    setConsentBusy(false);
+    setPrivacyMsg(err ?? (it ? '✓ Ricerche registrate cancellate' : '✓ Recorded searches deleted'));
+  }
 
   async function handleChangePassword(e: React.FormEvent) {
     e.preventDefault();
@@ -90,6 +109,27 @@ export function ProfileModal({ onClose, locale }: Props) {
             <div className="profile-info-row">
               <span className="profile-info-label">GDPR</span>
               <span className="profile-gdpr-ok">✓ {it ? 'Consenso registrato' : 'Consent recorded'}</span>
+            </div>
+
+            <div className="profile-privacy">
+              <label className="auth-gdpr-label">
+                <input
+                  type="checkbox"
+                  className="auth-gdpr-checkbox"
+                  checked={user.analyticsConsent}
+                  disabled={consentBusy}
+                  onChange={e => handleConsent(e.target.checked)}
+                />
+                <span className="auth-gdpr-text">
+                  {it
+                    ? 'Consento alla registrazione delle mie ricerche per migliorare il servizio (facoltativo). Si cancellano da sole dopo 90 giorni.'
+                    : 'I consent to my searches being recorded to improve the service (optional). They are deleted automatically after 90 days.'}
+                </span>
+              </label>
+              <button className="profile-delete-link" disabled={consentBusy} onClick={handleDeleteSearches}>
+                {it ? 'Cancella le mie ricerche registrate' : 'Delete my recorded searches'}
+              </button>
+              {privacyMsg && <div className="profile-privacy-msg">{privacyMsg}</div>}
             </div>
 
             <div className="profile-actions">
