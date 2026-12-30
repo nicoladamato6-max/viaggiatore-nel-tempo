@@ -5,6 +5,8 @@ import 'cesium/Build/Cesium/Widgets/widgets.css'
 import './index.css'
 import App from './App.tsx'
 import { LandingPage } from './pages/LandingPage.tsx'
+import { PrivacyPage } from './pages/PrivacyPage.tsx'
+import { isPrivacyPageVisible } from './data/privacyController.ts'
 import { AuthProvider, useAuth } from './hooks/useAuth.tsx'
 import { initMonitoring, Sentry } from './lib/sentry.ts'
 import { ErrorFallback } from './components/ErrorFallback.tsx'
@@ -41,6 +43,8 @@ createRoot(document.getElementById('root')!, { onUncaughtError: Sentry.reactErro
           <Routes>
             <Route path="/"    element={<LandingPage />} />
             <Route path="/app" element={<ProtectedApp />} />
+            {/* P30: in produzione la pagina e' visibile solo con i dati del titolare completi (src/data/privacyController.ts) */}
+            <Route path="/privacy" element={isPrivacyPageVisible(window.location.hostname) ? <PrivacyPage /> : <Navigate to="/" replace />} />
             <Route path="*"    element={<Navigate to="/" replace />} />
           </Routes>
         </AuthProvider>

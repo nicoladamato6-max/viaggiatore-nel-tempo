@@ -403,6 +403,26 @@ http://localhost:5173/**
 1. github.com -> Repository -> Settings -> Secrets and variables -> Actions
 2. Click sul secret -> Update
 
+### 3.5 Informativa privacy (P30) e registro dei trattamenti
+
+La pagina `/privacy` (IT/EN, `src/pages/PrivacyPage.tsx`) e' l'informativa GDPR art. 13 e **descrive i trattamenti reali**. Il testo va aggiornato (e riletto da un legale) ogni volta che il codice cambia cio' che raccoglie o conserva: nuovo fornitore, nuovo dato, nuova durata.
+
+**Dati del titolare:** `src/data/privacyController.ts` (nome o ragione sociale, indirizzo, email privacy, partita IVA, data di aggiornamento). Oggi sono **segnaposto** (`[DA COMPLETARE: ...]`). Finche' nome, indirizzo o email contengono un segnaposto, la pagina e' **nascosta in produzione** (`/privacy` rimanda alla home) e visibile solo su staging e in locale, con un avviso rosso di bozza; la regola e' `isPrivacyPageVisible()`. Per pubblicarla: compilare i dati, aggiornare `updatedAt`, provare su staging, promuovere. Una volta in produzione la regola vale anche per un futuro dominio proprio (e' trattato come produzione).
+
+**Registro dei trattamenti (sintesi, deve coincidere con la tabella della pagina):**
+
+| Trattamento | Dove | Base giuridica | Conservazione |
+|-------------|------|----------------|---------------|
+| Account (email, password cifrata, consenso privacy, ruolo) | Supabase `auth.users`, `profiles` | Contratto | Fino alla cancellazione dell'account |
+| Registro accessi | `access_logs` (user_id, user agent, data) | Legittimo interesse | **Da definire** (oggi nessuna cancellazione automatica: P33) |
+| Ricerche | `search_logs` | Consenso facoltativo | 90 giorni (`pg_cron`) |
+| Consumo AI | `ai_usage` | Legittimo interesse | Finche' esiste l'account |
+| Domande alla chat AI | Non salvate; inviate a Groq / Anthropic / Cloudflare Workers AI | Esecuzione del servizio | Secondo i fornitori |
+| Dati di connessione (IP) | Durable Object (contatori) e KV `rl:abuse_events` (ultimi 100 blocchi) | Legittimo interesse | Contatori temporanei; elenco a rotazione |
+| Errori JavaScript | Sentry UE, senza utente ne' IP | Legittimo interesse | 30 giorni |
+
+**Da verificare con un legale prima di pubblicare:** titolare e sede; regione di Supabase (oggi Stati Uniti, migrazione in UE prevista, C3) e basi dei trasferimenti extra-UE; elenco dei fornitori e relativi contratti di trattamento dei dati (DPA); conservazione di `access_logs`; eta' minima (proposta 14 anni); Google Fonts (trasmette l'IP a Google: valutare di ospitare i caratteri in proprio, P33).
+
 ---
 
 ## 4. API esterne
@@ -1040,6 +1060,7 @@ _v1.9: G1 — budget globale dei token Groq (`GROQ_BUDGET`, `GROQ_TPM`, `GROQ_MA
 _v1.10: P14 — fallback Workers AI corretto: modelli validi nel piano Free, lista di ripiego, `AI_FALLBACK_MODEL`_
 _v1.11: G2 fase 1 — registro modelli (`_models.ts`), failover con quarantena, `/api/ai-health`, timeout del fallback (P15), `/api/summarize` sul registro (P16)_
 _v1.12: G2 fase 2 — controllo giornaliero (`ai-model-watch.yml`, §5.5): Issue se un modello e' ritirato, Pull Request verso staging per modelli nuovi; `/api/ai-health?catalog=1` e `?probe=`; segreto GitHub `AI_HEALTH_SECRET` (§6.2)_
+_v1.27: P30 — pagina `/privacy` (IT/EN) con dati del titolare segnaposto, nascosta in produzione finche' non completati; registro dei trattamenti: §3.5_
 _v1.26: A4 — rollback non distruttivo con `rollback-prod.yml` (nuovo commit, nessun push forzato, tag di sicurezza, prova con confirm=no): §7.2_
 _v1.25: C5 — consenso facoltativo alle ricerche (`analytics_consent`), policy su `search_logs`, retention 90 giorni (`pg_cron`), migrazione 006: §3.2 (e permessi)_
 _v1.24: M1 fase 2 — la CSP e' applicata (non piu' Report-Only) su staging (§2.5)_
