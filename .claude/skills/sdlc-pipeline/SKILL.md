@@ -119,11 +119,15 @@ Il workflow: crea tag backup → merge staging→main → build → deploy → s
 
 ## Rollback produzione
 
+Non distruttivo (nessun push forzato, la storia non si riscrive): workflow `rollback-prod.yml`.
+
 ```bash
-git tag -l "prod-backup-*" | sort -r | head -5
-git reset --hard prod-backup-YYYYMMDD-HHmmss
-git push --force origin main   # solo con conferma esplicita dell'utente
+git fetch --tags && git tag -l "prod-backup-*" | sort -r | head -5
+gh workflow run rollback-prod.yml --ref main --field target=prod-backup-YYYYMMDD-HHmmss --field confirm=no    # PROVA, non modifica nulla
+gh workflow run rollback-prod.yml --ref main --field target=prod-backup-YYYYMMDD-HHmmss --field confirm=yes   # solo con conferma esplicita dell'utente
 ```
+
+Dopo il rollback: `git checkout staging && git merge origin/main && git push origin staging`; per rimettere le modifiche annullate: `git revert <commit di rollback>` su staging, poi correggere. Dettagli: `docs/ADMIN_GUIDE.md` §7.2.
 
 ---
 

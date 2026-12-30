@@ -47,7 +47,7 @@ jobs:
           git push origin "$TAG"
           echo "tag=$TAG" >> $GITHUB_OUTPUT
           echo "✅ Backup tag creato: $TAG"
-          echo "   Per ripristinare eseguire: git reset --hard $TAG && git push --force origin main"
+          echo "   Per tornare indietro SENZA riscrivere la storia: gh workflow run rollback-prod.yml --ref main --field target=$TAG --field confirm=yes"
 
       - name: ⚠️  AVVISO — Produzione in sostituzione
         run: |
