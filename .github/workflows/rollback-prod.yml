@@ -7,6 +7,8 @@ name: Rollback produzione (non distruttivo)
 #   confirm = yes  -> esegue: tag di sicurezza, commit di rollback su main, nuovo deploy di produzione
 #
 # Dopo un rollback vedi docs/ADMIN_GUIDE.md §7.2 (riallineare staging e come rimettere le modifiche annullate).
+# La cartella .github (workflow) NON viene riportata indietro: i workflow restano quelli attuali, cosi' il rollback
+# non cancella se stesso ne' riporta vecchie versioni del deploy.
 # Le migrazioni del database NON vengono annullate: sono aggiuntive e il codice precedente le tollera.
 
 on:
@@ -62,15 +64,15 @@ jobs:
           if ! git rev-parse -q --verify "refs/tags/${TARGET}^{commit}" >/dev/null; then
             echo "❌ Il tag $TARGET non esiste. Elenco: git tag -l 'prod-backup-*'"; exit 1
           fi
-          if [ "$(git rev-parse "HEAD^{tree}")" = "$(git rev-parse "${TARGET}^{tree}")" ]; then
-            echo "✅ main ha gia' lo stesso contenuto di $TARGET: niente da fare."
+          if git diff --quiet HEAD "${TARGET}" -- . ':(exclude).github'; then
+            echo "✅ Il codice di main (escluso .github) e' gia' uguale a $TARGET: niente da fare."
             echo "nothing=yes" >> "$GITHUB_OUTPUT"; exit 0
           fi
           echo "nothing=no" >> "$GITHUB_OUTPUT"
           echo "Commit su main dopo $TARGET che verrebbero annullati nel contenuto:"
           git log --oneline "${TARGET}..HEAD" | head -30
           echo ""; echo "File che cambierebbero:"
-          git diff --stat "HEAD" "${TARGET}" | tail -40
+          git diff --stat "HEAD" "${TARGET}" -- . ':(exclude).github' | tail -40
 
       - name: Esegui il rollback (solo con confirm = yes)
         if: ${{ github.event.inputs.confirm == 'yes' && steps.plan.outputs.nothing == 'no' }}
@@ -83,8 +85,11 @@ jobs:
           echo "✅ Tag di sicurezza: $SAFETY (stato di main prima del rollback)"
           # Porta indice e cartella di lavoro esattamente al contenuto del tag (anche cancellando i file aggiunti dopo)
           git read-tree -u --reset "${TARGET}^{tree}"
+          # ...ma la cartella .github resta com'e' ora (workflow attuali)
+          git rm -rfq --ignore-unmatch .github
+          git checkout "$SAFETY" -- .github
           git commit -m "revert: rollback produzione allo stato di ${TARGET}" \
-                     -m "Contenuto di main riportato a ${TARGET}. Stato precedente salvato nel tag ${SAFETY}. Storia non riscritta."
+                     -m "Codice di main riportato a ${TARGET} (cartella .github esclusa). Stato precedente salvato nel tag ${SAFETY}. Storia non riscritta."
           git push origin main
           echo "✅ main aggiornato con un nuovo commit (nessun push forzato)."
 

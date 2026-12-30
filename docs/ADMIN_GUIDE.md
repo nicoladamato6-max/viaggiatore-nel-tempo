@@ -848,7 +848,7 @@ gh workflow run rollback-prod.yml --ref main --field target=prod-backup-AAAAMMGG
 gh workflow run rollback-prod.yml --ref main --field target=prod-backup-AAAAMMGG-HHMMSS --field confirm=yes
 ```
 
-Cosa fa con `confirm=yes`: crea il tag `prod-pre-rollback-AAAAMMGG-HHMMSS` (lo stato di `main` prima del rollback, per poter tornare avanti), porta il contenuto di `main` a quello del tag con un commit "revert: rollback produzione allo stato di ...", fa un push normale e lancia `deploy.yml`. Se `main` ha gia' il contenuto del tag, non fa nulla.
+Cosa fa con `confirm=yes`: crea il tag `prod-pre-rollback-AAAAMMGG-HHMMSS` (lo stato di `main` prima del rollback, per poter tornare avanti), porta il codice di `main` a quello del tag con un commit "revert: rollback produzione allo stato di ..." (la cartella `.github` con i workflow resta com'e': il rollback non cancella se stesso ne' riporta indietro il deploy), fa un push normale e lancia `deploy.yml`. Se il codice di `main` (escluso `.github`) e' gia' uguale al tag, non fa nulla.
 
 **Dopo il rollback (importante):**
 1. **Riallinea staging**: `git fetch origin && git checkout staging && git merge origin/main && git push origin staging`. Se staging non ha commit nuovi rispetto all'ultima promozione, e' un fast-forward; staging torna allo stato annullato.
