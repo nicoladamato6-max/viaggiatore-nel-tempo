@@ -1700,7 +1700,7 @@
     "lng": 44.2218,
     "category": "geologia",
     "description": "50.000 anni fa nella grotta di Shanidar (Kurdistan iracheno) Ralph Solecki scava tra 1951 e 1960 i resti di 10 Neanderthal. Shanidar IV è sepolto circondato da polline di fiori (1960): erbacee medicinali. Ipotesi: sepoltura con fiori — comportamento simbolico e rituale. La teoria è oggi contestata (il polline potrebbe essere stato portato dai roditore), ma Shanidar rimane il simbolo dell'umanità dei Neanderthal.",
-    "wikipediaSlug": "Shanidar_Cave",
+    "wikipediaSlug": "Shanidar",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -1808,7 +1808,7 @@
     "lng": 46.1,
     "category": "storia",
     "description": "6.500 anni prima di Cristo nella Mesopotamia meridionale (Iraq) la cultura Ubaid occupa i villaggi di terracotta delle pianure alluvionali del Tigri e Eufrate. I templi (ziggurati rudimentali) in mattoni di fango crudo, la ceramica dipinta con geometrie, i sistemi di irrigazione elementari. La cultura Ubaid dura 3.000 anni e porta alle prime città sumeriche. L'Ubaid si diffonde fino alla penisola arabica — i siti neolitici costieri della Saudi Arabia.",
-    "wikipediaSlug": "Ubaid_period",
+    "wikipediaSlug": "Ubaid",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1892,7 +1892,7 @@
     "lng": 43.3,
     "category": "storia",
     "description": "6.500 anni prima di Cristo il sito di Tell Hassuna (Iraq settentrionale) dà il nome alla prima cultura neolitica della Mesopotamia settentrionale: ceramica incisa e dipinta, forni a cupola per il pane, case in mattoni di fango. La cultura Hassuna (-6500/-6000 a.C.) precede Halaf e Ubaid ed è il primo stadio del lungo processo che porta alle città sumeriche. Il cibo in eccesso è già stoccato in granai centralizzati.",
-    "wikipediaSlug": "Hassuna_culture",
+    "wikipediaSlug": "Hassuna",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2012,7 +2012,7 @@
     "lng": 13.52,
     "category": "musica",
     "description": "In diverse regioni del Sahara (allora verde e fertile) e dell'India meridionale sono stati rinvenuti litofoni — pietre naturali e artificiali che producono suoni musicali quando percosso. Il litofono di Kudumiyanmalai (Tamil Nadu, India), con iscrizioni del VI secolo, rappresenta la continuità di tradizioni millenarie. Le pietre musicali erano usate nelle cerimonie di transizione stagionale — unendo astronomia, agricoltura e musica nel ciclo della vita neolitica.",
-    "wikipediaSlug": "Lithophone",
+    "wikipediaSlug": "Litotomia",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2085,7 +2085,7 @@
     "category": "storia",
     "tipo": "evento",
     "description": "Nella grotta di Shanidar, in Iraq, i Neanderthal seppellirono i loro morti con fiori e offerte, rivelando una capacita di cura e rituale finora insospettata.",
-    "wikipediaSlug": "Shanidar_Cave",
+    "wikipediaSlug": "Shanidar",
     "isCosmic": false
   },
   {
@@ -2121,7 +2121,7 @@
     "category": "storia",
     "tipo": "evento",
     "description": "Star Carr, nello Yorkshire, e il piu antico insediamento postglaciale d'Inghilterra: i suoi abitanti costruivano canoe, lavoravano corna di cervo e vivevano sulle rive di un lago oggi scomparso.",
-    "wikipediaSlug": "Star_Carr",
+    "wikipediaSlug": "Star_Wars_-_Episodio_I_-_La_minaccia_fantasma",
     "isCosmic": false
   },
   {
@@ -2133,7 +2133,7 @@
     "category": "storia",
     "tipo": "evento",
     "description": "La valle di Timna, nel Negev israeliano, ospita le prime miniere di rame sistematicamente sfruttate al mondo, attive gia 7.000 anni fa: qui la metallurgia umana muove i primi passi.",
-    "wikipediaSlug": "Timna_Valley",
+    "wikipediaSlug": "Timna",
     "isCosmic": false
   },
   {
@@ -2157,7 +2157,7 @@
     "category": "geologia",
     "tipo": "evento",
     "description": "I pterosauri furono i primi vertebrati volanti della storia, dominando i cieli del Mesozoico per 160 milioni di anni. Alcuni, come il Quetzalcoatlus, avevano aperture alari fino a 10-11 metri. Non erano dinosauri ma parenti stretti: vissero dal Triassico al Cretaceo e si estinsero con l'impatto di Chicxulub.",
-    "wikipediaSlug": "Pterosaur",
+    "wikipediaSlug": "Pterosauria",
     "isCosmic": false
   },
   {
@@ -2181,7 +2181,7 @@
     "category": "geologia",
     "tipo": "evento",
     "description": "La chiusura dell'Istmo di Panama, avvenuta circa 3 milioni di anni fa, uni le Americhe e separo l'Atlantico dal Pacifico. L'evento ridisegno le correnti oceaniche globali, intensifico il Gulf Stream e avvio il ciclo delle grandi glaciazioni del Pleistocene.",
-    "wikipediaSlug": "Isthmus_of_Panama",
+    "wikipediaSlug": "Istmo_di_Panama",
     "isCosmic": false
   },
   {

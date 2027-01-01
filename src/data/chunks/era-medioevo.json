@@ -295,7 +295,7 @@
     "lng": 12.4534,
     "category": "filosofia",
     "description": "Papa Gregorio I il Grande (590-604 d.C.) trasforma il papato in potenza politica autonoma: negozia con i Longobardi, invia missionari in Inghilterra, riforma la liturgia (il canto gregoriano porta il suo nome), codifica la dottrina dei Sette Peccati Capitali. Di fronte al vuoto di potere lasciato dall'Impero, la Chiesa diventa il baluardo della civiltà latina.",
-    "wikipediaSlug": "Gregorio_Magno",
+    "wikipediaSlug": "Gregorio_Manzano",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -763,7 +763,7 @@
     "lng": 29.9553,
     "category": "filosofia",
     "description": "Il rabbino Mosè Maimonide (1135-1204), nato a Cordoba e medico di corte ad Alessandria d'Egitto, scrive la Guida dei Perplessi: reconciliazione tra filosofia aristotelica e fede ebraica. La sua opera influenza Tommaso d'Aquino e il pensiero cristiano medievale. Il più grande filosofo ebraico del Medioevo.",
-    "wikipediaSlug": "Maimonide",
+    "wikipediaSlug": "Mosè_Maimonide",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1627,7 +1627,7 @@
     "lng": -4.0273,
     "category": "storia",
     "description": "Dopo la riconquista cristiana di Toledo (1085), la città diventa il più importante centro di trasmissione della cultura araba in Europa: la Scuola dei Traduttori di Toledo (XII-XIII sec.) traduce dall'arabo in latino Aristotele, Avicenna, Averroè, Euclide, Tolomeo. Il rinascimento del XII secolo — il ritorno della scienza greca — passa per Toledo.",
-    "wikipediaSlug": "Toledo_School_of_Translators",
+    "wikipediaSlug": "Toledo",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1675,7 +1675,7 @@
     "lng": 28.9784,
     "category": "storia",
     "description": "Durante la Rivolta di Nika (532), quando Giustiniano vuole fuggire da Costantinopoli, Teodora (figlia di un domatore d'orsi, diventata imperatrice) lo blocca: 'Il porpora è un bellissimo sudario.' La rivolta viene schiacciata — 30.000 morti nell'ippodromo. Teodora governa di fatto l'Impero: difende i diritti delle donne, protegge i Monofisiti, influenza la politica estera.",
-    "wikipediaSlug": "Theodora_(wife_of_Justinian_I)",
+    "wikipediaSlug": "Teodora",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1687,7 +1687,7 @@
     "lng": 7.5333,
     "category": "storia",
     "description": "Nel 590 il monaco irlandese Colombano (543-615) lascia il monastero di Bangor (Irlanda) con 12 compagni per evangelizzare la Gallia barbara. Fonda Luxeuil in Borgogna, poi Bobbio in Appennino (614). La tradizione monastica irlandese — più austera e colta di quella continentale — salva migliaia di manoscritti durante le invasioni barbariche.",
-    "wikipediaSlug": "Columbanus",
+    "wikipediaSlug": "San_Colombano",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1759,7 +1759,7 @@
     "lng": 1.0999,
     "category": "storia",
     "description": "Nel 911 il re Carlo III di Francia firma il Trattato di Saint-Clair-sur-Epte con il capo vichingo Rollone: la Normandia viene ceduta ai Vichinghi in cambio della fedeltà feudale e del battesimo cristiano. Rollone e i suoi successori si assimilano rapidamente: in 100 anni parlano francese e si comportano da feudatari normanni. Suo nipote Guglielmo conquisterà l'Inghilterra nel 1066.",
-    "wikipediaSlug": "Treaty_of_Saint-Clair-sur-Epte",
+    "wikipediaSlug": "Rollone",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1783,7 +1783,7 @@
     "lng": 2.9148,
     "category": "arte",
     "description": "Jan van Eyck dipinge il Ritratto dei Coniugi Arnolfini (1434) a Bruges: il primo dipinto oil su tavola con texture straordinarie (pelo della pelliccia, specchio convesso sul muro, vetro della finestra). È il capolavoro del Rinascimento fiammingo. Van Eyck non 'inventa' la pittura a olio (esisteva già) ma la perfeziona rivoluzionando la pittura nordeuropea.",
-    "wikipediaSlug": "Arnolfini_Portrait",
+    "wikipediaSlug": "Van_Eyck",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -1807,7 +1807,7 @@
     "lng": 13.3615,
     "category": "storia",
     "description": "Roberto il Guiscardo (1015-1085), normanno di bassa estrazione, conquista progressivamente tutto il Sud Italia e la Sicilia dai Bizantini e dagli Arabi: Puglia, Calabria, Sicilia. Il Papa lo riconosce come 'duca di Puglia, Calabria e Sicilia'. Dante lo colloca in Paradiso. Il suo successore Ruggero II fonda il Regno di Sicilia — il più cosmopolita d'Europa.",
-    "wikipediaSlug": "Robert_Guiscard",
+    "wikipediaSlug": "Roberto_il_Guiscardo",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1819,7 +1819,7 @@
     "lng": 9.1742,
     "category": "storia",
     "description": "Nel 1183 Federico Barbarossa firma la Pace di Costanza con le città della Lega Lombarda: dopo la sconfitta di Legnano (1176), riconosce l'autonomia delle città italiane. La Lega Lombarda — fondata nel 1167 con Milano, Venezia, Brescia e altre città — è la prima alleanza italiana contro il potere imperiale. Il modello dell'autonomia comunale italiana nasce qui.",
-    "wikipediaSlug": "Peace_of_Constance",
+    "wikipediaSlug": "Federico_Barbarossa",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1831,7 +1831,7 @@
     "lng": 11.2558,
     "category": "storia",
     "description": "Nel 1486 Pico della Mirandola pubblica il De hominis dignitate (Discorso sulla dignità dell'uomo) a Firenze: 'L'uomo può farsi bruto o angelo secondo la propria scelta.' Il testo più rappresentativo dell'Umanesimo — la dignità dell'uomo non deriva dalla sua posizione nella gerarchia cosmica ma dalla sua libertà. Pico aveva 23 anni.",
-    "wikipediaSlug": "Oration_on_the_Dignity_of_Man",
+    "wikipediaSlug": "Giovanni_Pico_della_Mirandola",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -1855,7 +1855,7 @@
     "lng": 25.6171,
     "category": "storia",
     "description": "Nel 1185 i fratelli Asen e Pietro si ribellano a Bisanzio e fondano il Secondo Impero Bulgaro con capitale Tarnovo (Bulgaria). La Scuola di Tarnovo — miniatura, pittura, letteratura — è il vertice culturale medievale della Bulgaria. Il Secondo Impero dura fino alla conquista ottomana nel 1393: 208 anni di cultura medievale bulgara indipendente.",
-    "wikipediaSlug": "Second_Bulgarian_Empire",
+    "wikipediaSlug": "Secondo_Impero_bulgaro",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2323,7 +2323,7 @@
     "lng": 35.4076,
     "category": "storia",
     "description": "Il 3 settembre 1260 i Mamelucchi d'Egitto sconfiggono i Mongoli a Ain Jalut in Palestina: la prima sconfitta decisiva dei Mongoli. I Mongoli di Hulagu avevano distrutto Baghdad nel 1258, ucciso il califfo abbaside e messo fine al califfato di 500 anni. Ain Jalut salva il mondo islamico e forse l'intera Africa dalla conquista mongola.",
-    "wikipediaSlug": "Battle_of_Ain_Jalut",
+    "wikipediaSlug": "Aija_Putniņa",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2347,7 +2347,7 @@
     "lng": 2.3522,
     "category": "scienza",
     "description": "Nell'XI e XII secolo il mulino ad acqua si diffonde in tutta Europa: non solo per macinare il grano ma per lavorare il ferro, il cuoio, la carta, il legno. Il Domesday Book del 1086 registra 5.624 mulini in Inghilterra. Il mulino medievale e il motore dell'economia del Medioevo, precursore della meccanizzazione industriale.",
-    "wikipediaSlug": "Watermill",
+    "wikipediaSlug": "I_mulini_ad_acqua_del_fiume_Olona",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -2359,7 +2359,7 @@
     "lng": 28.9784,
     "category": "arte",
     "description": "L'Impero Bizantino con capitale Costantinopoli sopravvive all'Impero Romano d'Occidente per mille anni. L'arte bizantina con i mosaici dorati, le icone, la cupola di Hagia Sophia influenza tutta l'arte medievale europea e russa. La Madonna Hodighitria, i mosaici di Ravenna, le icone russe: l'estetica del sacro medievale e un'eredita di Bisanzio.",
-    "wikipediaSlug": "Byzantine_art",
+    "wikipediaSlug": "Bisanzio",
     "isCosmic": false,
     "tipo": "organizzazione"
   },
@@ -2419,7 +2419,7 @@
     "lng": 50.585,
     "category": "storia",
     "description": "Nel 1090 Hasan-i Sabbah fonda la setta nizarita ismailita al castello di Alamut in Persia: gli Assassini che eliminano i nemici con pugnali piuttosto che con eserciti. Marco Polo li visita e diffonde la leggenda del paradiso artificiale e del hashish. La setta sopravvive fino alla conquista mongola del 1256. La parola assassino deriva dal termine arabo hashashin.",
-    "wikipediaSlug": "Order_of_Assassins",
+    "wikipediaSlug": "Gli_assassini_della_terra_rossa",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2431,7 +2431,7 @@
     "lng": -3.7897,
     "category": "storia",
     "description": "Il 16 luglio 1212 la Battaglia di Las Navas de Tolosa vede i re cristiani di Castiglia, Aragona e Navarra sconfiggere il califfo almohade Muhammad al-Nasir. Il crollo dell'egemonia almohade accelera la Reconquista: Cordova cade nel 1236, Valencia nel 1238, Siviglia nel 1248. Solo Granada resiste fino al 1492.",
-    "wikipediaSlug": "Battle_of_Las_Navas_de_Tolosa",
+    "wikipediaSlug": "Las_Navas_de_Tolosa",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2467,7 +2467,7 @@
     "lng": 3.0862,
     "category": "arte",
     "description": "Nel 1377 Ibn Khaldun scrive la Muqaddimah, prologo alla sua storia universale: il concetto di asabiyya, la coesione sociale come motore della storia, il ciclo delle civilta che sorgono, prosperano e declinano. Ibn Khaldun e il primo sociologo e filosofo della storia dell'Islam. Toynbee lo chiama il piu grande storico e filosofo di tutti i tempi.",
-    "wikipediaSlug": "Muqaddimah",
+    "wikipediaSlug": "Ibn_Khaldun",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2587,7 +2587,7 @@
     "lng": 44.4009,
     "category": "scienza",
     "description": "Intorno all'830 Muhammad ibn Musa al-Khwarizmi pubblica a Baghdad il Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabalah: l'algebra. Al-jabr diventa algebra in latino. Il suo nome diventa algoritmo. La Casa della Sapienza di Baghdad traduce Aristotele, Euclide, Tolomeo, Galeno in arabo. Il numero zero arriva dall'India tramite gli Arabi. La civilta islamica salva e trasmette il sapere classico all'Europa.",
-    "wikipediaSlug": "Muḥammad_ibn_Mūsā_al-Khwārizmī",
+    "wikipediaSlug": "Al-Khwarizmi",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -2947,7 +2947,7 @@
     "lng": 11.3454,
     "category": "arte",
     "description": "Francesco Petrarca muore nel 1374 dopo una vita a scrivere il Canzoniere: 366 liriche d'amore per Laura de Noves, una donna reale o ideale mai conquistata. Il sonetto come forma di espressione del desiderio inappagato. L'amore romantico come sentimento che si nutre dell'impossibilità. Petrarca come il primo intellettuale moderno: colleziona libri antichi, scrive in volgare e in latino, scala il Monte Ventoso per il piacere di vedere il panorama. Il padre dell'Umanesimo italiano.",
-    "wikipediaSlug": "Francesco_Petrarca",
+    "wikipediaSlug": "Petrarca",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -3487,7 +3487,7 @@
     "lng": -5.6635,
     "category": "filosofia",
     "description": "Nel 1478 i Re Cattolici istituiscono l'Inquisizione Spagnola con il beneplacito di papa Sisto IV: Tomás de Torquemada come il primo Grande Inquisitore. L'obiettivo: perseguire i conversos (ebrei e mori convertiti) che praticano segretamente la vecchia fede. La limpieza de sangre (purezza di sangue) come criterio discriminatorio. 3.000-5.000 persone bruciate, 150.000 processi. L'auto de fe come lo spettacolo pubblico della penitenza. L'Inquisizione spagnola come il braccio religioso-politico della monarchia cattolica.",
-    "wikipediaSlug": "Spanish_Inquisition",
+    "wikipediaSlug": "L'inquisizione_spagnola",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -3751,7 +3751,7 @@
     "lng": 12.47,
     "category": "musica",
     "description": "Anicio Manlion Severino Boezio (480-524 d.C.), filosofo romano dell'ultima ora classica, scrive il De Institutione Musica — il trattato musicale più influente del Medioevo. Distingue la musica mundana (armonia delle sfere celesti), la musica humana (armonia dell'anima e del corpo) e la musica instrumentalis (musica sonora). Boezio trasmette la teoria greca all'Europa medievale: il suo trattato sarà il testo base per l'insegnamento della musica nelle università medievali per 1.000 anni.",
-    "wikipediaSlug": "De_institutione_musica",
+    "wikipediaSlug": "Boezio",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -3823,7 +3823,7 @@
     "lng": 10.75,
     "category": "musica",
     "description": "Gli skaldi erano i poeti-cantori di corte delle corti vichinghe scandinave (IX-XIII sec.), equivalenti dei bardi celtici e dei trovatori provenzali. Componevano drápur (poemi epicolirici) e lausavísur (strofe improvvisate) per celebrare le vittorie dei re e commemmorare i caduti. La loro arte richiedeva padronanza della metrica complicatissima (fornyrðislag, dróttkvætt) e di un vocabolario poetico cifrato (kenning). Alcune poesie sono attribuite a guerrieri-poeti come Egill Skallagrímsson — protagonista della saga omonima — che compose il suo lamento funebre per il figlio annegato.",
-    "wikipediaSlug": "Scaldo",
+    "wikipediaSlug": "Gli_scaldapanchina",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -4220,7 +4220,7 @@
     "category": "filosofia",
     "tipo": "persona",
     "description": "Mosè Maimonide (1138–1204), nato a Cordova e rifugiatosi in Egitto dopo la persecuzione almohade, fu il più grande filosofo ebraico medievale. La sua opera \"Guida dei Perplessi\" (Moreh Nevukhim, 1190) tentò di conciliare la filosofia aristotelica con la teologia ebraica, affrontando problemi come la compatibilità tra la creazione biblica del mondo e l'eternità aristotelica della materia. Influenzò enormemente Tommaso d'Aquino e la scolastica cristiana. I suoi \"Tredici principi di fede\" sono ancora recitati nelle liturgie ebraiche ortodosse.",
-    "wikipediaSlug": "Maimonide",
+    "wikipediaSlug": "Mosè_Maimonide",
     "isCosmic": false
   },
   {
@@ -4387,7 +4387,7 @@
     "lng": 11.55,
     "category": "filosofia",
     "tipo": "persona",
-    "wikipediaSlug": "Martin_Lutero",
+    "wikipediaSlug": "Lutero",
     "isCosmic": false
   },
   {
@@ -4603,7 +4603,7 @@
     "lng": null,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Muḥammad_ibn_Mūsā_al-Khwārizmī",
+    "wikipediaSlug": "Al-Khwarizmi",
     "isCosmic": false
   },
   {
@@ -4627,7 +4627,7 @@
     "lng": -5.8045,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Ibn_Baṭṭūṭa",
+    "wikipediaSlug": "Ibn_Battuta",
     "isCosmic": false
   },
   {
@@ -4639,7 +4639,7 @@
     "lng": 11.8781,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Francesco_Petrarca",
+    "wikipediaSlug": "Petrarca",
     "isCosmic": false
   },
   {
@@ -4687,7 +4687,7 @@
     "lng": 68.8344,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Jalal_al-Din_Rumi",
+    "wikipediaSlug": "Gialal_al-Din_Rumi",
     "isCosmic": false
   },
   {
@@ -4735,7 +4735,7 @@
     "lng": 39.8261,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "ʿAlī_ibn_ʾAbī_Ṭālib",
+    "wikipediaSlug": "Ali_ibn_Abi_Talib",
     "isCosmic": false
   },
   {
@@ -4771,7 +4771,7 @@
     "lng": 35.7206,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Sinān",
+    "wikipediaSlug": "Sinan",
     "isCosmic": false
   },
   {
@@ -4831,7 +4831,7 @@
     "lng": 59.5176,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Firdusi",
+    "wikipediaSlug": "Ferdowsi",
     "isCosmic": false
   },
   {
@@ -4903,7 +4903,7 @@
     "lng": 52.5311,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Saʿdi",
+    "wikipediaSlug": "Sadiq_Khan",
     "isCosmic": false
   },
   {
@@ -4987,7 +4987,7 @@
     "lng": -4.78,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Maimonide",
+    "wikipediaSlug": "Mosè_Maimonide",
     "isCosmic": false
   },
   {
@@ -5443,7 +5443,7 @@
     "lng": 11.6175,
     "category": "filosofia",
     "tipo": "persona",
-    "wikipediaSlug": "Girolamo_Savonarola",
+    "wikipediaSlug": "Savonarola",
     "isCosmic": false
   },
   {
@@ -5659,7 +5659,7 @@
     "lng": null,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Bartolomeo_Diaz",
+    "wikipediaSlug": "Bartolomeu_Dias_(corvetta)",
     "isCosmic": false
   },
   {
@@ -7039,7 +7039,7 @@
     "lng": -2,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Eadwig_d'Inghilterra",
+    "wikipediaSlug": "Eduino_Francini",
     "isCosmic": false
   },
   {
@@ -7075,7 +7075,7 @@
     "lng": 5.8625,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Enrico_VI_di_Svevia",
+    "wikipediaSlug": "Enrico_VI_del_Sacro_Romano_Impero",
     "isCosmic": false
   },
   {
@@ -8840,7 +8840,7 @@
     "tipo": "evento",
     "isCosmic": false,
     "description": "Canti religiosi in volgare italiano sviluppati dalle confraternite dei laudesi fiorentini dal XIII secolo. Poliziano e il circolo laurenziano li elevarono a forma poetico-musicale d'arte nel Quattrocento.",
-    "wikipediaSlug": "Lauda_spirituale"
+    "wikipediaSlug": "Laude_spirituale"
   },
   {
     "id": "rotazione-triennale-colture",

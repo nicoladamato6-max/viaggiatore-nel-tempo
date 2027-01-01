@@ -68,7 +68,7 @@
     "lng": -3.7038,
     "category": "arte",
     "description": "Dipinta direttamente sulle pareti della Quinta del Sordo, la casa di campagna di Goya vicino a Madrid, tra il 1820 e il 1823. È una delle 14 'Pinturas Negras': visioni oscure dell'umanità create da un artista sordo e amareggiato. Saturno divora ferocemente il proprio figlio per evitare di essere spodestato.",
-    "wikipediaSlug": "Goya",
+    "wikipediaSlug": "Francisco_Goya",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -80,7 +80,7 @@
     "lng": 16.3738,
     "category": "arte",
     "description": "Dipinto tra il 1907 e il 1908 durante il periodo aureo di Klimt, è l'icona dell'Art Nouveau. Una coppia avvolta in abiti dorati si abbraccia in ginocchio su un prato fiorito. L'oro, la spirale e la decorazione piatta richiamano i mosaici bizantini. Conservato al Belvedere di Vienna, è il dipinto più famoso d'Austria.",
-    "wikipediaSlug": "Klimt",
+    "wikipediaSlug": "Gustav_Klimt",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -92,7 +92,7 @@
     "lng": 2.3522,
     "category": "musica",
     "description": "Frédéric Chopin compose i suoi Notturni tra il 1827 e il 1846. I primi tre (Op.9) del 1832 stabiliscono il genere: melodie cantabili che imitano le voci umane, armonie cromatiche che anticipano il Romanticismo. Chopin, esiliato dalla Polonia a Parigi, trasforma il pianoforte in un medium di interiorità poetica assoluta.",
-    "wikipediaSlug": "Chopin",
+    "wikipediaSlug": "Fryderyk_Chopin",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -236,7 +236,7 @@
     "lng": -49.9469,
     "category": "storia",
     "description": "Il 15 aprile 1912 il transatlantico RMS Titanic affonda nel Nord Atlantico dopo aver colpito un iceberg durante il viaggio inaugurale: 1.517 morti su 2.224 passeggeri. Il disastro — costruito sull'illusione dell'inaffondabile — scuote la fiducia nella tecnologia moderna e nella classe dirigente. Le normative sulla sicurezza marittima vengono riscritte.",
-    "wikipediaSlug": "RMS_Titanic",
+    "wikipediaSlug": "Titanic",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -320,7 +320,7 @@
     "lng": -77.0428,
     "category": "scienza",
     "description": "Dal 1831 al 1836 il naturalista Charles Darwin circumnaviga il mondo sulla nave HMS Beagle, raccogliendo dati in Sud America, alle Galapagos, in Australia. Le osservazioni sulle finche delle Galapagos lo portano alla teoria dell'evoluzione per selezione naturale, pubblicata nel 1859 nell'Origine delle Specie — la rivoluzione intellettuale più grande della biologia.",
-    "wikipediaSlug": "Darwin",
+    "wikipediaSlug": "Charles_Darwin",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -392,7 +392,7 @@
     "lng": 2.3522,
     "category": "scienza",
     "description": "Antoine Lavoisier pubblica il Traité Élémentaire de Chimie nel 1789 a Parigi: la prima trattazione sistematica della chimica moderna. Dimostra la conservazione della massa, scopre l'ossigeno e l'idrogeno, spiega la combustione. Fonda la chimica come scienza quantitativa. Ghigliottinato nel 1794 durante il Terrore — 'La Repubblica non ha bisogno di scienziati.'",
-    "wikipediaSlug": "Lavoisier",
+    "wikipediaSlug": "Antoine-Laurent_de_Lavoisier",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -1100,7 +1100,7 @@
     "lng": 2.3522,
     "category": "musica",
     "description": "Dal 1838 al 1847 Chopin vive a Parigi con George Sand: i notturni, i polacchi, gli studi, la musica che distilla la nostalgia per la Polonia occupata dai russi. Frederic Chopin (1810-1849) è il compositore della malinconia romantica — tubercolosi, esilio, la patria perduta. Le sue mazurche e polacche portano la musica folk polacca al pianoforte da concerto. Muore a 39 anni a Parigi. Il cuore — per suo volere — viene sepolto a Varsavia.",
-    "wikipediaSlug": "Fryderyk_Chopin",
+    "wikipediaSlug": "Chopin",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -1196,7 +1196,7 @@
     "lng": 2.3522,
     "category": "arte",
     "description": "Nel 1863 il Salon des Refusés espone 'Le Déjeuner sur l'Herbe' di Édouard Manet: una donna nuda a picnic con uomini vestiti — scandalo immenso. La critica accademica fischla; il pubblico si scandalizza. Manet non è impressionista ma è il padre degli impressionisti: la pittura 'alla macchia', il colore piatto, il soggetto moderno. 'Olympia' (1865): un'altra nuda che guarda lo spettatore — riceve ancora fischi. Manet trasforma la pittura senza capirlo.",
-    "wikipediaSlug": "Le_déjeuner_sur_l'herbe",
+    "wikipediaSlug": "Le_Déjeuner_sur_l'herbe",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -1244,7 +1244,7 @@
     "lng": 8.6821,
     "category": "arte",
     "description": "Nel 1808 Johann Wolfgang von Goethe pubblica la prima parte del 'Faust' — il dramma del dottore che vende l'anima al diavolo per la conoscenza e l'amore. 'Due anime abitano in me.' Goethe è il genio universale tedesco: poeta, romanziere ('I dolori del giovane Werther' 1774), scienziato, filosofo naturale, ministro di Weimar. La seconda parte del Faust è pubblicata nel 1832 subito dopo la sua morte a 82 anni. Il Faust è l'opera centrale della letteratura tedesca.",
-    "wikipediaSlug": "Faust_(Goethe)",
+    "wikipediaSlug": "Goethe",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -1304,7 +1304,7 @@
     "lng": 37.8667,
     "category": "storia",
     "description": "Intorno al 1880 Lev Tolstoj vive una crisi spirituale profonda: il grande scrittore, conte, proprietario di 335 servi liberati, rifiuta la sua aristocratica vita precedente. Diventa cristiano radicale: vangelo come norma di vita, nonviolenza (che ispira Gandhi), rifiuto dello stato, rifiuto della proprietà (vuole cedere le sue terre). La moglie Sonya si oppone — conflitto drammatico. A 82 anni fugge di casa e muore alla stazione di Astapovo (1910).",
-    "wikipediaSlug": "Lev_Tolstoj",
+    "wikipediaSlug": "Tolstoj",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1868,7 +1868,7 @@
     "lng": 30.3351,
     "category": "scienza",
     "description": "Nel marzo 1869 Dmitri Mendeleev presenta alla Societa Chimica Russa la Tavola Periodica degli Elementi: ordina 63 elementi per peso atomico e lascia spazi vuoti per elementi ancora da scoprire. Predice le proprieta del gallio e del germanio prima della loro scoperta. La Tavola Periodica e uno degli atti creativi piu audaci della scienza: ordinare l'intera materia.",
-    "wikipediaSlug": "Dmitri_Mendeleev",
+    "wikipediaSlug": "Mendeleev",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -3044,7 +3044,7 @@
     "lng": -90.9656,
     "category": "scienza",
     "description": "Dal 27 dicembre 1831 al 2 ottobre 1836 Charles Darwin viaggia sul Beagle: geologo di bordo volontario per un viaggio di circumnavigazione. Le Galapagos nel settembre 1835: fringuelli con becchi diversi in ogni isola. Le tartarughe giganti. I fossili sudamericani. Darwin non capisce subito: la teoria della selezione naturale gli viene in mente nel 1838 leggendo Malthus. 20 anni di ricerca prima di pubblicare nel 1859. Il viaggio del Beagle come la fonte materiale della più rivoluzionaria idea scientifica.",
-    "wikipediaSlug": "Darwin",
+    "wikipediaSlug": "Charles_Darwin",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -3200,7 +3200,7 @@
     "lng": 30.3609,
     "category": "scienza",
     "description": "Nel 1869 Dmitri Mendeleev presenta la tavola periodica degli elementi alla Società Chimica Russa: 63 elementi ordinati per peso atomico con proprietà periodiche che si ripetono. Mendeleev lascia spazi vuoti per elementi non ancora scoperti e ne predice le proprietà. Il gallio scoperto nel 1875, il germanio nel 1886, lo scandio nel 1879: tutti corrispondono alle previsioni. La tavola periodica come la più bella struttura di organizzazione della conoscenza scientifica mai creata.",
-    "wikipediaSlug": "Dmitri_Mendeleev",
+    "wikipediaSlug": "Mendeleev",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -3896,7 +3896,7 @@
     "lng": -49.95,
     "category": "storia",
     "description": "Il transatlantico britannico Titanic, il più grande e lussuoso del mondo, affonda nel suo viaggio inaugurale dopo aver colpito un iceberg. Muoiono oltre 1500 persone, incluse molte di terza classe che non avevano accesso alle scialuppe di salvataggio. Il disastro scuote l'arroganza tecnologica dell'Edwardian era e porta a nuove norme sulla sicurezza navale.",
-    "wikipediaSlug": "RMS_Titanic",
+    "wikipediaSlug": "Titanic",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -4461,7 +4461,7 @@
     "category": "musica",
     "tipo": "persona",
     "description": "Fryderyk Franciszek Chopin nasce il 1° marzo 1810 a Żelazowa Wola, in Polonia. Massimo esponente del pianoforte romantico, compose quasi esclusivamente per questo strumento, elevandolo a una capacità espressiva fino ad allora sconosciuta. I suoi notturni, polacche, mazurche, preludi, studi e ballate definiscono un linguaggio armonico originalissimo che anticipa il modernismo. Costretto a lasciare la Polonia durante la rivolta del 1830, trascorre gran parte della vita a Parigi, dove muore nel 1849 a soli 39 anni, lasciando un'eredità musicale di valore inestimabile.",
-    "wikipediaSlug": "Fryderyk_Chopin",
+    "wikipediaSlug": "Chopin",
     "isCosmic": false
   },
   {
@@ -5159,7 +5159,7 @@
     "lng": 37.5264,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Lev_Tolstoj",
+    "wikipediaSlug": "Tolstoj",
     "isCosmic": false
   },
   {
@@ -5507,7 +5507,7 @@
     "lng": 20.3167,
     "category": "musica",
     "tipo": "persona",
-    "wikipediaSlug": "Fryderyk_Chopin",
+    "wikipediaSlug": "Chopin",
     "isCosmic": false
   },
   {
@@ -8183,7 +8183,7 @@
     "lng": -1.306,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "David_Herbert_Lawrence",
+    "wikipediaSlug": "D._H._Lawrence",
     "isCosmic": false
   },
   {
@@ -8531,7 +8531,7 @@
     "lng": 30.3167,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Aleksandr_Aleksandrovich_Blok",
+    "wikipediaSlug": "Aleksandr_Aleksandrovič_Blok",
     "isCosmic": false
   },
   {
@@ -10427,7 +10427,7 @@
     "lng": 5.7833,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "M._C._Escher",
+    "wikipediaSlug": "Maurits_Cornelis_Escher",
     "isCosmic": false
   },
   {
@@ -10475,7 +10475,7 @@
     "lng": -118.1028,
     "category": "sport",
     "tipo": "persona",
-    "wikipediaSlug": "George_Patton_(disambiguation)",
+    "wikipediaSlug": "George_Smith_Patton",
     "isCosmic": false
   },
   {
@@ -10487,7 +10487,7 @@
     "lng": 139.7374,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Hideki_Tojo",
+    "wikipediaSlug": "Hideki_Tōjō",
     "isCosmic": false
   },
   {
@@ -12947,7 +12947,7 @@
     "lng": 38.4305,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Kliment_Efremovič_Vorošilov",
+    "wikipediaSlug": "Kliment_Efremovich_Voroshilov",
     "isCosmic": false
   },
   {
@@ -13031,7 +13031,7 @@
     "lng": 2.3522,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Charles_Robert_Richet",
+    "wikipediaSlug": "Charles_Richet",
     "isCosmic": false
   },
   {
@@ -14315,7 +14315,7 @@
     "lng": -3.1892,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "William_Rankine",
+    "wikipediaSlug": "William_John_Macquorn_Rankine",
     "isCosmic": false
   },
   {
@@ -14723,7 +14723,7 @@
     "lng": -82.3856,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "John_Watson_(psicologo)",
+    "wikipediaSlug": "John_Watson",
     "isCosmic": false
   },
   {
@@ -14783,7 +14783,7 @@
     "lng": -75.3767,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "George_Eastman_(imprenditore)",
+    "wikipediaSlug": "George_Eastman",
     "isCosmic": false
   },
   {
@@ -21035,7 +21035,7 @@
     "lng": -71.0578,
     "category": "sport",
     "tipo": "persona",
-    "wikipediaSlug": "James_Connolly_(atleta)",
+    "wikipediaSlug": "James_Connolly",
     "isCosmic": false
   },
   {
@@ -21047,7 +21047,7 @@
     "lng": -71.0578,
     "category": "sport",
     "tipo": "persona",
-    "wikipediaSlug": "Tom_Burke",
+    "wikipediaSlug": "Thomas_Burke",
     "isCosmic": false
   },
   {
@@ -21179,7 +21179,7 @@
     "lng": -0.1275,
     "category": "sport",
     "tipo": "persona",
-    "wikipediaSlug": "Teddy_Flack",
+    "wikipediaSlug": "Edwin_Flack",
     "isCosmic": false
   },
   {
@@ -21215,7 +21215,7 @@
     "lng": -76.6,
     "category": "sport",
     "tipo": "persona",
-    "wikipediaSlug": "Bob_Garrett",
+    "wikipediaSlug": "Robert_Garrett",
     "isCosmic": false
   },
   {
@@ -21587,7 +21587,7 @@
     "category": "storia",
     "tipo": "luogo",
     "description": "Missolungi (Mesolongi) e la citta greca dove Lord Byron mori nel 1824 combattendo per l'indipendenza greca dall'Impero Ottomano. La sua morte rese Byron un martire del romanticismo europeo. Nel 1826 la citta resistette all'assedio ottomano, commuovendo l'Europa e accelerando il riconoscimento dell'indipendenza greca.",
-    "wikipediaSlug": "Missolonghi",
+    "wikipediaSlug": "Missolungi",
     "isCosmic": false
   },
   {
@@ -21900,7 +21900,7 @@
     "tipo": "evento",
     "isCosmic": false,
     "description": "Movimento religioso riformato inglese del XVII sec. che condannava i giochi festivi domenicali come peccato. I predicatori puritani chiusero teatri e arene, creando un conflitto morale attorno allo sport e al tempo libero.",
-    "wikipediaSlug": "Puritanesimo"
+    "wikipediaSlug": "Puritani"
   },
   {
     "id": "cerro-rico-potosi-miniere",
@@ -21912,7 +21912,7 @@
     "tipo": "luogo",
     "isCosmic": false,
     "description": "Il monte boliviano che fu il cuore dell'impero d'argento spagnolo dal 1545. Il Cerro Rico produsse oltre la metà dell'argento mondiale per due secoli, estratto con il lavoro forzato (mita) di indigeni e schiavi africani.",
-    "wikipediaSlug": "Cerro_Rico"
+    "wikipediaSlug": "Potosi"
   },
   {
     "id": "cavo-telegrafico-torino-milano",

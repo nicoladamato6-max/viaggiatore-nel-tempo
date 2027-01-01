@@ -624,7 +624,7 @@
     "lng": 6.1319,
     "category": "storia",
     "description": "Il 18 aprile 1951 Francia, Germania Ovest, Italia, Belgio, Olanda e Lussemburgo firmano il Trattato di Parigi creando la CECA (Comunità Europea del Carbone e dell'Acciaio). L'idea di Robert Schuman e Jean Monnet: mettere il carbone e l'acciaio — le materie prime della guerra — sotto controllo comune. La CECA è il seme dell'Unione Europea — costruire la pace europea attraverso l'integrazione economica.",
-    "wikipediaSlug": "European_Coal_and_Steel_Community",
+    "wikipediaSlug": "La_Certosa_di_Parma",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -660,7 +660,7 @@
     "lng": -77.0502,
     "category": "storia",
     "description": "Il 28 agosto 1963 Martin Luther King Jr. pronuncia il discorso 'I Have a Dream' davanti a 250.000 persone alla Marcia su Washington: 'Ho il sogno che i miei quattro bambini vivranno in una nazione dove non saranno giudicati per il colore della pelle ma per il contenuto del loro carattere.' Il discorso più famoso del XX secolo segna il culmine del Movimento per i Diritti Civili americano. King riceve il Nobel per la Pace nel 1964.",
-    "wikipediaSlug": "I_Have_a_Dream",
+    "wikipediaSlug": "I_have_a_dream",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -720,7 +720,7 @@
     "lng": -74.2832,
     "category": "musica",
     "description": "Dal 15 al 18 agosto 1969 a Bethel (New York) si svolge il Festival di Woodstock: 400.000 persone, 32 artisti tra cui Jimi Hendrix, Janis Joplin, The Who, Jefferson Airplane, Crosby Stills Nash & Young. Tre giorni di musica, fango, droghe e utopia hippie. Woodstock è il simbolo della controcultura anni '60 — la promessa di un mondo alternativo. Due mesi dopo, Altamont chiuderà quella stagione.",
-    "wikipediaSlug": "Woodstock",
+    "wikipediaSlug": "Festival_di_Woodstock",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -864,7 +864,7 @@
     "lng": -74.0027,
     "category": "storia",
     "description": "Nella notte del 27-28 giugno 1969 i frequentatori del Stonewall Inn (un bar gay di Greenwich Village, New York) si ribellano a una retata della polizia: tre notti di scontri. L'evento scatena il movimento per i diritti LGBTQ+: nascono il Gay Liberation Front, le manifestazioni Pride, le rivendicazioni politiche. Un anno dopo il primo Gay Pride a New York. In 50 anni il mondo cambia radicalmente — matrimoni omosessuali in 30+ paesi.",
-    "wikipediaSlug": "Stonewall_riots",
+    "wikipediaSlug": "Stonewall",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -960,7 +960,7 @@
     "lng": 6.7762,
     "category": "scienza",
     "description": "Tra il 1957 e il 1962 la talidomide — farmaco contro la nausea mattutina delle donne in gravidanza — provoca 10.000-20.000 bambini nati con gravi malformazioni agli arti (focomelia). Il disastro porta a rigorose norme sulla sperimentazione dei farmaci: l'approvazione della FDA americana (che aveva bloccato la talidomide negli USA, grazie a Frances Kelsey) diventa il modello mondiale per la sicurezza farmaceutica.",
-    "wikipediaSlug": "Thalidomide",
+    "wikipediaSlug": "Lenalidomide",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -1008,7 +1008,7 @@
     "lng": -81.3416,
     "category": "storia",
     "description": "Il 4 maggio 1970 la Guardia Nazionale dell'Ohio apre il fuoco sugli studenti dell'Università Kent State che protestano contro l'invasione della Cambogia: 4 morti, 9 feriti. La foto di Mary Ann Vecchio inginocchiata sul corpo di Jeffrey Miller fa il giro del mondo. Lo scioperegenerale studentesco segue in 450 università. Kent State simboleggia la frattura tra governo e giovani americani durante il Vietnam.",
-    "wikipediaSlug": "Kent_State_shootings",
+    "wikipediaSlug": "Kent_State",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1020,7 +1020,7 @@
     "lng": 27.8923,
     "category": "storia",
     "description": "Il 21 marzo 1960 la polizia sudafricana apre il fuoco sulla folla di manifestanti neri a Sharpeville (Transvaal) che protestano contro le leggi sul passaporto interno: 69 morti, 180 feriti (la maggior parte colpiti alla schiena — stavano fuggendo). Il massacro di Sharpeville scatena la condanna internazionale dell'apartheid e porta l'ONU a chiedere sanzioni. L'ANC è messo fuori legge; Mandela passa alla lotta armata.",
-    "wikipediaSlug": "Sharpeville_massacre",
+    "wikipediaSlug": "Sharpeville",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1164,7 +1164,7 @@
     "lng": -77.0364,
     "category": "storia",
     "description": "Il 9 agosto 1974 Richard Nixon si dimette da presidente degli USA — unico presidente americano a dimettersi. Lo scandalo Watergate: l'effrazione al quartier generale democratico al Watergate Hotel (1972), la registrazione delle conversazioni alla Casa Bianca, la copertura. 'I am not a crook.' — Nixon mente in diretta TV. Bob Woodward e Carl Bernstein del Washington Post scoprono tutto. La Deep Throat è un alto funzionario dell'FBI.",
-    "wikipediaSlug": "Watergate",
+    "wikipediaSlug": "Watergate_scandal",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1200,7 +1200,7 @@
     "lng": 18.6466,
     "category": "storia",
     "description": "L'agosto 1980 nei cantieri navali di Danzica (Gdansk) Lech Walesa guida lo sciopero che crea Solidarnosc — il primo sindacato libero nel blocco comunista, con 10 milioni di iscritti. Il regime polacco dichiara la legge marziale nel 1981 (generale Jaruzelski), Walesa in carcere. Ma Solidarnosc sopravvive nella clandestinità. Nel 1989 le elezioni libere portano Solidarnosc al potere — inizio del crollo del comunismo.",
-    "wikipediaSlug": "Solidarnosc",
+    "wikipediaSlug": "Solidarity_(Polish_trade_union)",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -1236,7 +1236,7 @@
     "lng": -122.4194,
     "category": "scienza",
     "description": "Nel giugno 1981 il CDC americano segnala i primi casi di un'immunodeficienza misteriosa in uomini gay a San Francisco e New York — sarà chiamata AIDS (1982). Il virus HIV (scoperto da Montagnier e Gallo, 1983-84) si diffonde globalmente: 36 milioni di morti in 40 anni. La risposta lenta dei governi (AIDS = malattia gay) e i tagli ai fondi sanitari di Reagan ritardano la ricerca. Il cocktail antiretrovirale arriverà nel 1996.",
-    "wikipediaSlug": "AIDS",
+    "wikipediaSlug": "HIV/AIDS",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -1248,7 +1248,7 @@
     "lng": 37.6173,
     "category": "storia",
     "description": "Nel marzo 1985 Mikhail Gorbaciov diventa leader dell'URSS e lancia la perestrojka (riforma economica) e la glasnost (trasparenza). L'obiettivo: riformare il comunismo, non abbatterlo. Il risultato: le forze liberaletroppo a lungo represse esplodono — Polonia, Ungheria, Germania Est, Cecoslovacchia, Bulgaria escono dall'orbita sovietica nel 1989. L'URSS si scioglie il 25 dicembre 1991. Gorbaciov voleva riparare il sistema — ha sfasciato l'impero.",
-    "wikipediaSlug": "Gorbaciov",
+    "wikipediaSlug": "Michail_Gorbačëv",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -1356,7 +1356,7 @@
     "lng": 43.1503,
     "category": "storia",
     "description": "Il 29 giugno 2014 l'ISIS (Islamic State of Iraq and Syria) proclama il 'Califfato' con Abu Bakr al-Baghdadi come califfo — uno stato terroristico che controlla un'area grande come il Regno Unito. Esecuzioni filmate e diffuse su internet, yazidi ridotti in schiavitù, patrimoni UNESCO distrutti. Gli attentati in Europa (Parigi 2015, Bruxelles 2016, Nizza 2016, Manchester 2017). L'ISIS viene sconfitto militarmente nel 2019, ma l'ideologia persiste.",
-    "wikipediaSlug": "ISIS",
+    "wikipediaSlug": "Islamic_State",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1476,7 +1476,7 @@
     "lng": -73.9442,
     "category": "musica",
     "description": "Il 16 settembre 1979 la Sugarhill Gang pubblica 'Rapper's Delight' — primo disco hip hop a successo commerciale. L'hip hop nasce nei block party del Bronx degli anni '70 (DJ Kool Herc, Grandmaster Flash). Negli anni '80 diventa linguaggio della protesta urbana nera: Public Enemy, N.W.A. ('Fuck tha Police'). Tupac, Biggie, Jay-Z, Eminem negli anni '90. Oggi l'hip hop è il genere più streamato del mondo.",
-    "wikipediaSlug": "Hip_hop",
+    "wikipediaSlug": "L'hippopotamours",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -1524,7 +1524,7 @@
     "lng": 12.4964,
     "category": "arte",
     "description": "Il 5 febbraio 1960 'La Dolce Vita' di Federico Fellini esce nelle sale italiane — la critica ai jet set romani, Anita Ekberg nella Fontana di Trevi, Mastroianni come il giornalista cinico. Il film provoca scandali (la chiesa protesta), vince la Palma d'Oro a Cannes, batte tutti i record d'incasso. Fellini, insieme a Antonioni, Visconti, Pasolini, porta il cinema italiano all'apice mondiale degli anni '60.",
-    "wikipediaSlug": "La_dolce_vita",
+    "wikipediaSlug": "La_Dolce_Vita",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2004,7 +2004,7 @@
     "lng": -73.9496,
     "category": "musica",
     "description": "Nel 1979 la Sugar Hill Gang pubblica Rapper's Delight, il primo singolo hip hop a successo commerciale. L'hip hop nasce nel Bronx anni Settanta: DJ Kool Herc, Afrika Bambaataa, Grandmaster Flash. Rap, break dance, graffiti, DJing. Negli anni Novanta il gangsta rap di Tupac e Biggie. Oggi l'hip hop e il genere musicale piu ascoltato al mondo.",
-    "wikipediaSlug": "Hip_hop",
+    "wikipediaSlug": "L'hippopotamours",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2556,7 +2556,7 @@
     "lng": -4.2518,
     "category": "storia",
     "description": "Nel novembre 2021 la COP26 a Glasgow riunisce 197 paesi: l'obiettivo di limitare il riscaldamento a 1,5 gradi sembra fuori portata. Il 2023 e il piu caldo della storia. L'Inflation Reduction Act USA investe 500 miliardi nel clima. Il Fondo perdite e danni per i paesi vulnerabili viene creato alla COP27. La crisi climatica e la sfida definitoria dell'umanita del XXI secolo.",
-    "wikipediaSlug": "COP26",
+    "wikipediaSlug": "XXVI_Conferenza_delle_Parti_dell'UNFCCC",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2784,7 +2784,7 @@
     "lng": -73.8648,
     "category": "musica",
     "description": "L'11 agosto 1973 DJ Kool Herc a una festa al 1520 di Sedgwick Avenue nel Bronx inventa il breakbeat: isola il break strumentale dei dischi allungandolo con due piatti. Nasce l'hip hop: rap, DJing, breakdancing, graffiti. Grandmaster Flash, Afrika Bambaataa, Run-DMC, Public Enemy, Tupac, Biggie. Nel 2023 il hip hop compie 50 anni: e il genere musicale piu ascoltato al mondo.",
-    "wikipediaSlug": "Hip_hop",
+    "wikipediaSlug": "L'hippopotamours",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -3912,7 +3912,7 @@
     "lng": -73.9442,
     "category": "musica",
     "description": "L'11 agosto 1973 DJ Kool Herc organizza una festa nel Bronx a New York: il breakbeating, mescolare i dischi per estendere il break, nasce l'hip hop. Grandmaster Flash, Afrika Bambaataa, Run-DMC. La Sugarhill Gang nel 1979: Rapper's Delight il primo singolo hip hop commerciale. NWA e il gangsta rap, Tupac, Biggie. Jay-Z come imprenditore. Il rap in italiano, francese, arabo, hindi, giapponese. Nel 2023 l'hip hop è il genere musicale più ascoltato al mondo: 50 anni dal Bronx.",
-    "wikipediaSlug": "Hip_hop",
+    "wikipediaSlug": "L'hippopotamours",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -4248,7 +4248,7 @@
     "lng": -77.0364,
     "category": "storia",
     "description": "Il 17 giugno 1972 cinque uomini vengono arrestati nel Watergate durante l'irruzione negli uffici del Partito Democratico: l'inizio della crisi che porta alle dimissioni di Nixon il 9 agosto 1974. Bob Woodward e Carl Bernstein del Washington Post seguono i soldi con l'aiuto di Gola Profonda (Mark Felt, vicedirettore FBI). Il ruolo del giornalismo investigativo come quarto potere. Deep Throat come simbolo della protezione delle fonti. La post-Watergate America con la libertà di stampa rafforzata.",
-    "wikipediaSlug": "Watergate",
+    "wikipediaSlug": "Watergate_scandal",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -4860,7 +4860,7 @@
     "lng": -73.8648,
     "category": "musica",
     "description": "L'11 agosto 1973 DJ Kool Herc organizza una festa nel Bronx: il birthday party di sua sorella come la data di nascita convenzionale dell'hip-hop. I breakbeat loops: isolare la parte percussiva del disco e ripeterla. Grandmaster Flash, Afrika Bambaataa. Il rap come voce del ghetto nero e latino. NWA e la West Coast dal 1988. Tupac e Biggie Smalls. Jay-Z come il primo rappeur miliardario. Kendrick Lamar come il primo rappeur a vincere il Premio Pulitzer (2018). L'hip-hop come la musica più ascoltata del mondo nel XXI secolo.",
-    "wikipediaSlug": "Hip_hop",
+    "wikipediaSlug": "L'hippopotamours",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -6564,7 +6564,7 @@
     "lng": -118.24,
     "category": "arte",
     "description": "James Cameron dirige Titanic con Leonardo DiCaprio e Kate Winslet, il film che per undici anni detiene il record di incassi mondiali. My Heart Will Go On di Céline Dion diventa la canzone più venduta degli anni '90. Titanic introduce il 3D digitale e segna l'apice del blockbuster romantico hollywoodiano.",
-    "wikipediaSlug": "RMS_Titanic",
+    "wikipediaSlug": "Titanic",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -6840,7 +6840,7 @@
     "lng": 127,
     "category": "musica",
     "description": "Gangnam Style di PSY diventa il primo video a superare un miliardo di visualizzazioni su YouTube, rivelando al mondo la portata della Korean Wave. BTS porta il K-pop a Billboard e ai Grammy, diventando la prima band coreana a dominare le classifiche americane. La Corea del Sud esporta musica, cinema, serie TV e gastronomia in tutto il mondo.",
-    "wikipediaSlug": "Hallyu",
+    "wikipediaSlug": "Korean_Wave",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -12928,7 +12928,7 @@
     "lng": 69.1333,
     "category": "storia",
     "tipo": "evento",
-    "wikipediaSlug": "Guerra_in_Afghanistan_(1979-1989)",
+    "wikipediaSlug": "Guerra_in_Afghanistan",
     "isCosmic": false
   },
   {
@@ -14224,7 +14224,7 @@
     "lng": 30.3167,
     "category": "musica",
     "tipo": "persona",
-    "wikipediaSlug": "Viktor_Tsoi",
+    "wikipediaSlug": "Viktor_Coj",
     "isCosmic": false
   },
   {
@@ -14620,7 +14620,7 @@
     "lng": 135.5097,
     "category": "sport",
     "tipo": "persona",
-    "wikipediaSlug": "Naomi_Ōsaka",
+    "wikipediaSlug": "Naomi_Osaka",
     "isCosmic": false
   },
   {
@@ -16360,7 +16360,7 @@
     "lng": 47.7,
     "category": "storia",
     "tipo": "evento",
-    "wikipediaSlug": "Seconda_guerra_del_Nagorno_Karabakh",
+    "wikipediaSlug": "Guerra_del_Nagorno_Karabakh_del_2020",
     "isCosmic": false
   },
   {
@@ -18304,7 +18304,7 @@
     "lng": -3.7639,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Ibrahim_Traoré_(militare)",
+    "wikipediaSlug": "Ibrahim_Traore",
     "isCosmic": false
   },
   {
@@ -18328,7 +18328,7 @@
     "lng": 36,
     "category": "storia",
     "tipo": "evento",
-    "wikipediaSlug": "Guerra_in_Palestina_del_1947-1949",
+    "wikipediaSlug": "Guerra_in_Palestina_del_1948",
     "isCosmic": false
   },
   {
@@ -19864,7 +19864,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "Tool_(gruppo_musicale)",
+    "wikipediaSlug": "Tool",
     "isCosmic": false
   },
   {
@@ -20008,7 +20008,7 @@
     "lng": -121.8825,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "William_Moerner",
+    "wikipediaSlug": "A_Westerner's_Way",
     "isCosmic": false
   },
   {
@@ -20092,7 +20092,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "Placebo_(gruppo_musicale)",
+    "wikipediaSlug": "Placebo",
     "isCosmic": false
   },
   {
@@ -20500,7 +20500,7 @@
     "lng": 28.5667,
     "category": "sport",
     "tipo": "persona",
-    "wikipediaSlug": "Charlene_Wittstock",
+    "wikipediaSlug": "Charlène_Wittstock",
     "isCosmic": false
   },
   {
@@ -22024,7 +22024,7 @@
     "lng": -1.55,
     "category": "musica",
     "tipo": "persona",
-    "wikipediaSlug": "Birdy_(cantante)",
+    "wikipediaSlug": "Birdy",
     "isCosmic": false
   },
   {
@@ -22084,7 +22084,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "Rush_(gruppo_musicale)",
+    "wikipediaSlug": "Rush",
     "isCosmic": false
   },
   {
@@ -24796,7 +24796,7 @@
     "lng": -95.3831,
     "category": "musica",
     "tipo": "persona",
-    "wikipediaSlug": "Machine_Gun_Kelly_(rapper)",
+    "wikipediaSlug": "Machine_Gun_Kelly",
     "isCosmic": false
   },
   {
@@ -24832,7 +24832,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "Rainbow_(gruppo_musicale)",
+    "wikipediaSlug": "Rainbow",
     "isCosmic": false
   },
   {
@@ -24928,7 +24928,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "Behemoth_(gruppo_musicale)",
+    "wikipediaSlug": "Behemoth",
     "isCosmic": false
   },
   {
@@ -25084,7 +25084,7 @@
     "lng": -7.9922,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Assimi_Goïta",
+    "wikipediaSlug": "Assimi_Goita",
     "isCosmic": false
   },
   {
@@ -26260,7 +26260,7 @@
     "lng": -157.965,
     "category": "musica",
     "tipo": "persona",
-    "wikipediaSlug": "Jack_Johnson_(musicista)",
+    "wikipediaSlug": "Jack_Johnson",
     "isCosmic": false
   },
   {
@@ -26272,7 +26272,7 @@
     "lng": -71.1633,
     "category": "musica",
     "tipo": "persona",
-    "wikipediaSlug": "Joe_Perry_(musicista)",
+    "wikipediaSlug": "Joe_Perry",
     "isCosmic": false
   },
   {
@@ -26344,7 +26344,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "Boston_(gruppo_musicale)",
+    "wikipediaSlug": "Boston",
     "isCosmic": false
   },
   {
@@ -26428,7 +26428,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "OutKast",
+    "wikipediaSlug": "Outkast",
     "isCosmic": false
   },
   {
@@ -26464,7 +26464,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "Creed_(gruppo_musicale)",
+    "wikipediaSlug": "Creed",
     "isCosmic": false
   },
   {
@@ -26500,7 +26500,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "Interpol_(gruppo_musicale)",
+    "wikipediaSlug": "Interpol",
     "isCosmic": false
   },
   {
@@ -26512,7 +26512,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "Alejandro_(singolo)",
+    "wikipediaSlug": "Alejandro",
     "isCosmic": false
   },
   {
@@ -30688,7 +30688,7 @@
     "lng": 37.6175,
     "category": "sport",
     "tipo": "persona",
-    "wikipediaSlug": "Karen_Chačanov",
+    "wikipediaSlug": "Karen_Khachanov",
     "isCosmic": false
   },
   {
@@ -33160,7 +33160,7 @@
     "lng": 120.982,
     "category": "geologia",
     "tipo": "evento",
-    "wikipediaSlug": "Terremoto_di_Jiji_del_1999",
+    "wikipediaSlug": "Terremoto_di_Chichi",
     "isCosmic": false
   },
   {
@@ -33208,7 +33208,7 @@
     "lng": 171.83,
     "category": "geologia",
     "tipo": "evento",
-    "wikipediaSlug": "Terremoto_di_Christchurch_del_2010",
+    "wikipediaSlug": "Terremoto_della_Nuova_Zelanda_del_2010",
     "isCosmic": false
   },
   {

@@ -435,7 +435,7 @@
     "lng": -3.7038,
     "category": "arte",
     "description": "Dipinta direttamente sulle pareti della Quinta del Sordo, la casa di campagna di Goya vicino a Madrid, tra il 1820 e il 1823. È una delle 14 'Pinturas Negras': visioni oscure dell'umanità create da un artista sordo e amareggiato. Saturno divora ferocemente il proprio figlio per evitare di essere spodestato.",
-    "wikipediaSlug": "Goya",
+    "wikipediaSlug": "Francisco_Goya",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -447,7 +447,7 @@
     "lng": 16.3738,
     "category": "arte",
     "description": "Dipinto tra il 1907 e il 1908 durante il periodo aureo di Klimt, è l'icona dell'Art Nouveau. Una coppia avvolta in abiti dorati si abbraccia in ginocchio su un prato fiorito. L'oro, la spirale e la decorazione piatta richiamano i mosaici bizantini. Conservato al Belvedere di Vienna, è il dipinto più famoso d'Austria.",
-    "wikipediaSlug": "Klimt",
+    "wikipediaSlug": "Gustav_Klimt",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -483,7 +483,7 @@
     "lng": 2.3522,
     "category": "musica",
     "description": "Frédéric Chopin compose i suoi Notturni tra il 1827 e il 1846. I primi tre (Op.9) del 1832 stabiliscono il genere: melodie cantabili che imitano le voci umane, armonie cromatiche che anticipano il Romanticismo. Chopin, esiliato dalla Polonia a Parigi, trasforma il pianoforte in un medium di interiorità poetica assoluta.",
-    "wikipediaSlug": "Chopin",
+    "wikipediaSlug": "Fryderyk_Chopin",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2043,7 +2043,7 @@
     "lng": 12.6483,
     "category": "storia",
     "description": "Il 31 ottobre 1517 il frate agostiniano Martin Lutero affigge al portone della chiesa del castello di Wittenberg le sue 95 tesi contro le indulgenze papali. Grazie alla stampa di Gutenberg, le tesi si diffondono in tutta Europa in poche settimane. Nasce la Riforma Protestante che spezza l'unità religiosa dell'Occidente cristiano, causando un secolo di guerre di religione.",
-    "wikipediaSlug": "Martin_Lutero",
+    "wikipediaSlug": "Lutero",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2235,7 +2235,7 @@
     "lng": -49.9469,
     "category": "storia",
     "description": "Il 15 aprile 1912 il transatlantico RMS Titanic affonda nel Nord Atlantico dopo aver colpito un iceberg durante il viaggio inaugurale: 1.517 morti su 2.224 passeggeri. Il disastro — costruito sull'illusione dell'inaffondabile — scuote la fiducia nella tecnologia moderna e nella classe dirigente. Le normative sulla sicurezza marittima vengono riscritte.",
-    "wikipediaSlug": "RMS_Titanic",
+    "wikipediaSlug": "Titanic",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2511,7 +2511,7 @@
     "lng": 12.4534,
     "category": "filosofia",
     "description": "Papa Gregorio I il Grande (590-604 d.C.) trasforma il papato in potenza politica autonoma: negozia con i Longobardi, invia missionari in Inghilterra, riforma la liturgia (il canto gregoriano porta il suo nome), codifica la dottrina dei Sette Peccati Capitali. Di fronte al vuoto di potere lasciato dall'Impero, la Chiesa diventa il baluardo della civiltà latina.",
-    "wikipediaSlug": "Gregorio_Magno",
+    "wikipediaSlug": "Gregorio_Manzano",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2919,7 +2919,7 @@
     "lng": -77.0428,
     "category": "scienza",
     "description": "Dal 1831 al 1836 il naturalista Charles Darwin circumnaviga il mondo sulla nave HMS Beagle, raccogliendo dati in Sud America, alle Galapagos, in Australia. Le osservazioni sulle finche delle Galapagos lo portano alla teoria dell'evoluzione per selezione naturale, pubblicata nel 1859 nell'Origine delle Specie — la rivoluzione intellettuale più grande della biologia.",
-    "wikipediaSlug": "Darwin",
+    "wikipediaSlug": "Charles_Darwin",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -3111,7 +3111,7 @@
     "lng": 23.7348,
     "category": "arte",
     "description": "Lisippo (390-300 a.C.) è lo scultore ufficiale di Alessandro Magno. Inventa un nuovo canone di proporzioni — testa più piccola, corpo più allungato, movimento dinamico — che rompe la staticità delle statue di Prassitele. Il suo stile ellenistico influenza tutta la scultura romana e, attraverso il Rinascimento, la scultura moderna.",
-    "wikipediaSlug": "Lisippo",
+    "wikipediaSlug": "Lisinopril",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -3591,7 +3591,7 @@
     "lng": 29.9553,
     "category": "filosofia",
     "description": "Il rabbino Mosè Maimonide (1135-1204), nato a Cordoba e medico di corte ad Alessandria d'Egitto, scrive la Guida dei Perplessi: reconciliazione tra filosofia aristotelica e fede ebraica. La sua opera influenza Tommaso d'Aquino e il pensiero cristiano medievale. Il più grande filosofo ebraico del Medioevo.",
-    "wikipediaSlug": "Maimonide",
+    "wikipediaSlug": "Mosè_Maimonide",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -3795,7 +3795,7 @@
     "lng": 2.3522,
     "category": "scienza",
     "description": "Antoine Lavoisier pubblica il Traité Élémentaire de Chimie nel 1789 a Parigi: la prima trattazione sistematica della chimica moderna. Dimostra la conservazione della massa, scopre l'ossigeno e l'idrogeno, spiega la combustione. Fonda la chimica come scienza quantitativa. Ghigliottinato nel 1794 durante il Terrore — 'La Repubblica non ha bisogno di scienziati.'",
-    "wikipediaSlug": "Lavoisier",
+    "wikipediaSlug": "Antoine-Laurent_de_Lavoisier",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -5559,7 +5559,7 @@
     "lng": 13.405,
     "category": "scienza",
     "description": "Gottfried Wilhelm Leibniz sviluppa il calcolo infinitesimale indipendentemente da Newton tra il 1675-1676. La sua notazione — dx, ∫, dy/dx — è quella universalmente usata oggi (Newton usava i puntini). Fonda anche la logica simbolica e il calcolo binario. Presidente della Accademia delle Scienze di Berlino. La controversia con Newton sulla priorità è la più famosa nella storia della scienza.",
-    "wikipediaSlug": "Gottfried_Wilhelm_von_Leibniz",
+    "wikipediaSlug": "Leibniz",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -5895,7 +5895,7 @@
     "lng": -4.0273,
     "category": "storia",
     "description": "Dopo la riconquista cristiana di Toledo (1085), la città diventa il più importante centro di trasmissione della cultura araba in Europa: la Scuola dei Traduttori di Toledo (XII-XIII sec.) traduce dall'arabo in latino Aristotele, Avicenna, Averroè, Euclide, Tolomeo. Il rinascimento del XII secolo — il ritorno della scienza greca — passa per Toledo.",
-    "wikipediaSlug": "Toledo_School_of_Translators",
+    "wikipediaSlug": "Toledo",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -6015,7 +6015,7 @@
     "lng": 28.9784,
     "category": "storia",
     "description": "Durante la Rivolta di Nika (532), quando Giustiniano vuole fuggire da Costantinopoli, Teodora (figlia di un domatore d'orsi, diventata imperatrice) lo blocca: 'Il porpora è un bellissimo sudario.' La rivolta viene schiacciata — 30.000 morti nell'ippodromo. Teodora governa di fatto l'Impero: difende i diritti delle donne, protegge i Monofisiti, influenza la politica estera.",
-    "wikipediaSlug": "Theodora_(wife_of_Justinian_I)",
+    "wikipediaSlug": "Teodora",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -6027,7 +6027,7 @@
     "lng": 7.5333,
     "category": "storia",
     "description": "Nel 590 il monaco irlandese Colombano (543-615) lascia il monastero di Bangor (Irlanda) con 12 compagni per evangelizzare la Gallia barbara. Fonda Luxeuil in Borgogna, poi Bobbio in Appennino (614). La tradizione monastica irlandese — più austera e colta di quella continentale — salva migliaia di manoscritti durante le invasioni barbariche.",
-    "wikipediaSlug": "Columbanus",
+    "wikipediaSlug": "San_Colombano",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -6099,7 +6099,7 @@
     "lng": 1.0999,
     "category": "storia",
     "description": "Nel 911 il re Carlo III di Francia firma il Trattato di Saint-Clair-sur-Epte con il capo vichingo Rollone: la Normandia viene ceduta ai Vichinghi in cambio della fedeltà feudale e del battesimo cristiano. Rollone e i suoi successori si assimilano rapidamente: in 100 anni parlano francese e si comportano da feudatari normanni. Suo nipote Guglielmo conquisterà l'Inghilterra nel 1066.",
-    "wikipediaSlug": "Treaty_of_Saint-Clair-sur-Epte",
+    "wikipediaSlug": "Rollone",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -6123,7 +6123,7 @@
     "lng": 9.1705,
     "category": "scienza",
     "description": "Il Codice Leicester (1506-1510, Milano) è il più scientifico dei quaderni di Leonardo da Vinci: 72 pagine sulla geologia, l'idraulica, l'astronomia, i fossili marini sulle montagne (prova dell'antico mare che copriva i continenti). Bill Gates lo acquista nel 1994 per 30 milioni di dollari. Leonardo anticipa la geologia moderna di 300 anni.",
-    "wikipediaSlug": "Codex_Leicester",
+    "wikipediaSlug": "Leonardo_da_Vinci",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -6135,7 +6135,7 @@
     "lng": 2.9148,
     "category": "arte",
     "description": "Jan van Eyck dipinge il Ritratto dei Coniugi Arnolfini (1434) a Bruges: il primo dipinto oil su tavola con texture straordinarie (pelo della pelliccia, specchio convesso sul muro, vetro della finestra). È il capolavoro del Rinascimento fiammingo. Van Eyck non 'inventa' la pittura a olio (esisteva già) ma la perfeziona rivoluzionando la pittura nordeuropea.",
-    "wikipediaSlug": "Arnolfini_Portrait",
+    "wikipediaSlug": "Van_Eyck",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -6147,7 +6147,7 @@
     "lng": 16.3738,
     "category": "storia",
     "description": "Nel 1519 Carlo V eredita l'impero più vasto della storia d'Europa: Spagna, Americhe, Paesi Bassi, Austria, Napoli, Sardegna, Sicilia. 'Un impero dove non tramonta mai il sole' — il sole splende sempre su qualche sua terra. Combatte Protestanti, Ottomani e il Re di Francia tutta la vita. Nel 1555 abdica stanco e si ritira nel monastero di Yuste.",
-    "wikipediaSlug": "Charles_V,_Holy_Roman_Emperor",
+    "wikipediaSlug": "Carlo_V_d'Asburgo",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -6171,7 +6171,7 @@
     "lng": 51.668,
     "category": "arte",
     "description": "Shah Abbas I il Grande (1588-1629) trasforma Isfahan (Iran) nella sua capitale: la Piazza Naqsh-e Jahan con la Moschea Reale (1612-1630), il Palazzo Ali Qapu, il Bazar imperiale. 'Isfahan è metà del mondo' dice il proverbio persiano. La moschea con il suo minareto turchese riflesso in una vasca d'acqua è il vertice dell'architettura persiana islamica.",
-    "wikipediaSlug": "Shah_Abbas",
+    "wikipediaSlug": "Shah_Abbas_I",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -6183,7 +6183,7 @@
     "lng": -0.1278,
     "category": "scienza",
     "description": "John Locke pubblica Alcuni Pensieri sull'Educazione (1693) e il Saggio sull'Intelletto Umano (1690): la mente alla nascita è una tabula rasa — tutta la conoscenza viene dall'esperienza sensoriale. Niente idee innate (contro Cartesio). L'empirismo di Locke fonda la psicologia moderna e ribalta la pedagogia: si educa l'esperienza, non si infonde la dottrina.",
-    "wikipediaSlug": "An_Essay_Concerning_Human_Understanding",
+    "wikipediaSlug": "John_Locke",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -6207,7 +6207,7 @@
     "lng": 13.8125,
     "category": "storia",
     "description": "Dal gennaio al maggio 1944, quattro battaglie successive attorno all'abbazia di Montecassino (Italia centrale) costano agli Alleati 54.000 morti. La linea Gustav tedesca tiene per 5 mesi. Il controverso bombardamento dell'abbazia (15 febbraio 1944) la distrugge ma crea paradossalmente un'ottima posizione difensiva per i tedeschi. La Campagna d'Italia è 'la campagna dimenticata'.",
-    "wikipediaSlug": "Battle_of_Monte_Cassino",
+    "wikipediaSlug": "Battaglia_di_Montecassino",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -6255,7 +6255,7 @@
     "lng": 13.3615,
     "category": "storia",
     "description": "Roberto il Guiscardo (1015-1085), normanno di bassa estrazione, conquista progressivamente tutto il Sud Italia e la Sicilia dai Bizantini e dagli Arabi: Puglia, Calabria, Sicilia. Il Papa lo riconosce come 'duca di Puglia, Calabria e Sicilia'. Dante lo colloca in Paradiso. Il suo successore Ruggero II fonda il Regno di Sicilia — il più cosmopolita d'Europa.",
-    "wikipediaSlug": "Robert_Guiscard",
+    "wikipediaSlug": "Roberto_il_Guiscardo",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -6267,7 +6267,7 @@
     "lng": 9.1742,
     "category": "storia",
     "description": "Nel 1183 Federico Barbarossa firma la Pace di Costanza con le città della Lega Lombarda: dopo la sconfitta di Legnano (1176), riconosce l'autonomia delle città italiane. La Lega Lombarda — fondata nel 1167 con Milano, Venezia, Brescia e altre città — è la prima alleanza italiana contro il potere imperiale. Il modello dell'autonomia comunale italiana nasce qui.",
-    "wikipediaSlug": "Peace_of_Constance",
+    "wikipediaSlug": "Federico_Barbarossa",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -6279,7 +6279,7 @@
     "lng": 11.2558,
     "category": "storia",
     "description": "Nel 1486 Pico della Mirandola pubblica il De hominis dignitate (Discorso sulla dignità dell'uomo) a Firenze: 'L'uomo può farsi bruto o angelo secondo la propria scelta.' Il testo più rappresentativo dell'Umanesimo — la dignità dell'uomo non deriva dalla sua posizione nella gerarchia cosmica ma dalla sua libertà. Pico aveva 23 anni.",
-    "wikipediaSlug": "Oration_on_the_Dignity_of_Man",
+    "wikipediaSlug": "Giovanni_Pico_della_Mirandola",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -6303,7 +6303,7 @@
     "lng": 14.25,
     "category": "arte",
     "description": "Carlo di Borbone (futuro Carlo III di Spagna) fonda nel 1738 la Real Fabbrica della Porcellana di Capodimonte a Napoli — la più importante manifattura di porcellana italiana. La sua collezione di dipinti fiamminghi e italiani diventa il nucleo del Museo di Capodimonte. Napoli con Carlo di Borbone è una delle capitali culturali d'Europa.",
-    "wikipediaSlug": "Capodimonte_porcelain",
+    "wikipediaSlug": "Carlo_di_Borbone",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -6375,7 +6375,7 @@
     "lng": 25.6171,
     "category": "storia",
     "description": "Nel 1185 i fratelli Asen e Pietro si ribellano a Bisanzio e fondano il Secondo Impero Bulgaro con capitale Tarnovo (Bulgaria). La Scuola di Tarnovo — miniatura, pittura, letteratura — è il vertice culturale medievale della Bulgaria. Il Secondo Impero dura fino alla conquista ottomana nel 1393: 208 anni di cultura medievale bulgara indipendente.",
-    "wikipediaSlug": "Second_Bulgarian_Empire",
+    "wikipediaSlug": "Secondo_Impero_bulgaro",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -7251,7 +7251,7 @@
     "lng": 10.848,
     "category": "geologia",
     "description": "Nel 1991 sulla Alpi italo-austriache (Similaun, Alto Adige) viene trovato Ötzi — il Similaunmann: un uomo di 45 anni vissuto 5.300 anni fa, perfettamente mummificato dal ghiaccio. Equipaggiamento completo: ascia di rame, arco, frecce, vestiti in pelle. È stato assassinato — freccia nell'arteria succlavia. Il suo DNA rivela un contadino neolitico anatolico con pochi parenti viventi oggi in Sardegna.",
-    "wikipediaSlug": "Ötzi",
+    "wikipediaSlug": "Mummia_del_Similaun",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -8391,7 +8391,7 @@
     "lng": 44.2218,
     "category": "geologia",
     "description": "50.000 anni fa nella grotta di Shanidar (Kurdistan iracheno) Ralph Solecki scava tra 1951 e 1960 i resti di 10 Neanderthal. Shanidar IV è sepolto circondato da polline di fiori (1960): erbacee medicinali. Ipotesi: sepoltura con fiori — comportamento simbolico e rituale. La teoria è oggi contestata (il polline potrebbe essere stato portato dai roditore), ma Shanidar rimane il simbolo dell'umanità dei Neanderthal.",
-    "wikipediaSlug": "Shanidar_Cave",
+    "wikipediaSlug": "Shanidar",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -8523,7 +8523,7 @@
     "lng": 46.1,
     "category": "storia",
     "description": "6.500 anni prima di Cristo nella Mesopotamia meridionale (Iraq) la cultura Ubaid occupa i villaggi di terracotta delle pianure alluvionali del Tigri e Eufrate. I templi (ziggurati rudimentali) in mattoni di fango crudo, la ceramica dipinta con geometrie, i sistemi di irrigazione elementari. La cultura Ubaid dura 3.000 anni e porta alle prime città sumeriche. L'Ubaid si diffonde fino alla penisola arabica — i siti neolitici costieri della Saudi Arabia.",
-    "wikipediaSlug": "Ubaid_period",
+    "wikipediaSlug": "Ubaid",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -8619,7 +8619,7 @@
     "lng": 43.3,
     "category": "storia",
     "description": "6.500 anni prima di Cristo il sito di Tell Hassuna (Iraq settentrionale) dà il nome alla prima cultura neolitica della Mesopotamia settentrionale: ceramica incisa e dipinta, forni a cupola per il pane, case in mattoni di fango. La cultura Hassuna (-6500/-6000 a.C.) precede Halaf e Ubaid ed è il primo stadio del lungo processo che porta alle città sumeriche. Il cibo in eccesso è già stoccato in granai centralizzati.",
-    "wikipediaSlug": "Hassuna_culture",
+    "wikipediaSlug": "Hassuna",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -11631,7 +11631,7 @@
     "lng": 6.1319,
     "category": "storia",
     "description": "Il 18 aprile 1951 Francia, Germania Ovest, Italia, Belgio, Olanda e Lussemburgo firmano il Trattato di Parigi creando la CECA (Comunità Europea del Carbone e dell'Acciaio). L'idea di Robert Schuman e Jean Monnet: mettere il carbone e l'acciaio — le materie prime della guerra — sotto controllo comune. La CECA è il seme dell'Unione Europea — costruire la pace europea attraverso l'integrazione economica.",
-    "wikipediaSlug": "European_Coal_and_Steel_Community",
+    "wikipediaSlug": "La_Certosa_di_Parma",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -11763,7 +11763,7 @@
     "lng": -77.0502,
     "category": "storia",
     "description": "Il 28 agosto 1963 Martin Luther King Jr. pronuncia il discorso 'I Have a Dream' davanti a 250.000 persone alla Marcia su Washington: 'Ho il sogno che i miei quattro bambini vivranno in una nazione dove non saranno giudicati per il colore della pelle ma per il contenuto del loro carattere.' Il discorso più famoso del XX secolo segna il culmine del Movimento per i Diritti Civili americano. King riceve il Nobel per la Pace nel 1964.",
-    "wikipediaSlug": "I_Have_a_Dream",
+    "wikipediaSlug": "I_have_a_dream",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -11823,7 +11823,7 @@
     "lng": -74.2832,
     "category": "musica",
     "description": "Dal 15 al 18 agosto 1969 a Bethel (New York) si svolge il Festival di Woodstock: 400.000 persone, 32 artisti tra cui Jimi Hendrix, Janis Joplin, The Who, Jefferson Airplane, Crosby Stills Nash & Young. Tre giorni di musica, fango, droghe e utopia hippie. Woodstock è il simbolo della controcultura anni '60 — la promessa di un mondo alternativo. Due mesi dopo, Altamont chiuderà quella stagione.",
-    "wikipediaSlug": "Woodstock",
+    "wikipediaSlug": "Festival_di_Woodstock",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -11967,7 +11967,7 @@
     "lng": -74.0027,
     "category": "storia",
     "description": "Nella notte del 27-28 giugno 1969 i frequentatori del Stonewall Inn (un bar gay di Greenwich Village, New York) si ribellano a una retata della polizia: tre notti di scontri. L'evento scatena il movimento per i diritti LGBTQ+: nascono il Gay Liberation Front, le manifestazioni Pride, le rivendicazioni politiche. Un anno dopo il primo Gay Pride a New York. In 50 anni il mondo cambia radicalmente — matrimoni omosessuali in 30+ paesi.",
-    "wikipediaSlug": "Stonewall_riots",
+    "wikipediaSlug": "Stonewall",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -12063,7 +12063,7 @@
     "lng": 6.7762,
     "category": "scienza",
     "description": "Tra il 1957 e il 1962 la talidomide — farmaco contro la nausea mattutina delle donne in gravidanza — provoca 10.000-20.000 bambini nati con gravi malformazioni agli arti (focomelia). Il disastro porta a rigorose norme sulla sperimentazione dei farmaci: l'approvazione della FDA americana (che aveva bloccato la talidomide negli USA, grazie a Frances Kelsey) diventa il modello mondiale per la sicurezza farmaceutica.",
-    "wikipediaSlug": "Thalidomide",
+    "wikipediaSlug": "Lenalidomide",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -12111,7 +12111,7 @@
     "lng": -81.3416,
     "category": "storia",
     "description": "Il 4 maggio 1970 la Guardia Nazionale dell'Ohio apre il fuoco sugli studenti dell'Università Kent State che protestano contro l'invasione della Cambogia: 4 morti, 9 feriti. La foto di Mary Ann Vecchio inginocchiata sul corpo di Jeffrey Miller fa il giro del mondo. Lo scioperegenerale studentesco segue in 450 università. Kent State simboleggia la frattura tra governo e giovani americani durante il Vietnam.",
-    "wikipediaSlug": "Kent_State_shootings",
+    "wikipediaSlug": "Kent_State",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -12123,7 +12123,7 @@
     "lng": 27.8923,
     "category": "storia",
     "description": "Il 21 marzo 1960 la polizia sudafricana apre il fuoco sulla folla di manifestanti neri a Sharpeville (Transvaal) che protestano contro le leggi sul passaporto interno: 69 morti, 180 feriti (la maggior parte colpiti alla schiena — stavano fuggendo). Il massacro di Sharpeville scatena la condanna internazionale dell'apartheid e porta l'ONU a chiedere sanzioni. L'ANC è messo fuori legge; Mandela passa alla lotta armata.",
-    "wikipediaSlug": "Sharpeville_massacre",
+    "wikipediaSlug": "Sharpeville",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -12267,7 +12267,7 @@
     "lng": -77.0364,
     "category": "storia",
     "description": "Il 9 agosto 1974 Richard Nixon si dimette da presidente degli USA — unico presidente americano a dimettersi. Lo scandalo Watergate: l'effrazione al quartier generale democratico al Watergate Hotel (1972), la registrazione delle conversazioni alla Casa Bianca, la copertura. 'I am not a crook.' — Nixon mente in diretta TV. Bob Woodward e Carl Bernstein del Washington Post scoprono tutto. La Deep Throat è un alto funzionario dell'FBI.",
-    "wikipediaSlug": "Watergate",
+    "wikipediaSlug": "Watergate_scandal",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -12303,7 +12303,7 @@
     "lng": 18.6466,
     "category": "storia",
     "description": "L'agosto 1980 nei cantieri navali di Danzica (Gdansk) Lech Walesa guida lo sciopero che crea Solidarnosc — il primo sindacato libero nel blocco comunista, con 10 milioni di iscritti. Il regime polacco dichiara la legge marziale nel 1981 (generale Jaruzelski), Walesa in carcere. Ma Solidarnosc sopravvive nella clandestinità. Nel 1989 le elezioni libere portano Solidarnosc al potere — inizio del crollo del comunismo.",
-    "wikipediaSlug": "Solidarnosc",
+    "wikipediaSlug": "Solidarity_(Polish_trade_union)",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -12339,7 +12339,7 @@
     "lng": -122.4194,
     "category": "scienza",
     "description": "Nel giugno 1981 il CDC americano segnala i primi casi di un'immunodeficienza misteriosa in uomini gay a San Francisco e New York — sarà chiamata AIDS (1982). Il virus HIV (scoperto da Montagnier e Gallo, 1983-84) si diffonde globalmente: 36 milioni di morti in 40 anni. La risposta lenta dei governi (AIDS = malattia gay) e i tagli ai fondi sanitari di Reagan ritardano la ricerca. Il cocktail antiretrovirale arriverà nel 1996.",
-    "wikipediaSlug": "AIDS",
+    "wikipediaSlug": "HIV/AIDS",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -12351,7 +12351,7 @@
     "lng": 37.6173,
     "category": "storia",
     "description": "Nel marzo 1985 Mikhail Gorbaciov diventa leader dell'URSS e lancia la perestrojka (riforma economica) e la glasnost (trasparenza). L'obiettivo: riformare il comunismo, non abbatterlo. Il risultato: le forze liberaletroppo a lungo represse esplodono — Polonia, Ungheria, Germania Est, Cecoslovacchia, Bulgaria escono dall'orbita sovietica nel 1989. L'URSS si scioglie il 25 dicembre 1991. Gorbaciov voleva riparare il sistema — ha sfasciato l'impero.",
-    "wikipediaSlug": "Gorbaciov",
+    "wikipediaSlug": "Michail_Gorbačëv",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -12459,7 +12459,7 @@
     "lng": 43.1503,
     "category": "storia",
     "description": "Il 29 giugno 2014 l'ISIS (Islamic State of Iraq and Syria) proclama il 'Califfato' con Abu Bakr al-Baghdadi come califfo — uno stato terroristico che controlla un'area grande come il Regno Unito. Esecuzioni filmate e diffuse su internet, yazidi ridotti in schiavitù, patrimoni UNESCO distrutti. Gli attentati in Europa (Parigi 2015, Bruxelles 2016, Nizza 2016, Manchester 2017). L'ISIS viene sconfitto militarmente nel 2019, ma l'ideologia persiste.",
-    "wikipediaSlug": "ISIS",
+    "wikipediaSlug": "Islamic_State",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -12579,7 +12579,7 @@
     "lng": -73.9442,
     "category": "musica",
     "description": "Il 16 settembre 1979 la Sugarhill Gang pubblica 'Rapper's Delight' — primo disco hip hop a successo commerciale. L'hip hop nasce nei block party del Bronx degli anni '70 (DJ Kool Herc, Grandmaster Flash). Negli anni '80 diventa linguaggio della protesta urbana nera: Public Enemy, N.W.A. ('Fuck tha Police'). Tupac, Biggie, Jay-Z, Eminem negli anni '90. Oggi l'hip hop è il genere più streamato del mondo.",
-    "wikipediaSlug": "Hip_hop",
+    "wikipediaSlug": "L'hippopotamours",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -12627,7 +12627,7 @@
     "lng": 12.4964,
     "category": "arte",
     "description": "Il 5 febbraio 1960 'La Dolce Vita' di Federico Fellini esce nelle sale italiane — la critica ai jet set romani, Anita Ekberg nella Fontana di Trevi, Mastroianni come il giornalista cinico. Il film provoca scandali (la chiesa protesta), vince la Palma d'Oro a Cannes, batte tutti i record d'incasso. Fellini, insieme a Antonioni, Visconti, Pasolini, porta il cinema italiano all'apice mondiale degli anni '60.",
-    "wikipediaSlug": "La_dolce_vita",
+    "wikipediaSlug": "La_Dolce_Vita",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -13239,7 +13239,7 @@
     "lng": 12.373,
     "category": "musica",
     "description": "Nel 1722 Johann Sebastian Bach compone 'Il Clavicembalo ben Temperato' (Libro I) — 48 preludi e fughe che esplorano tutte le 24 tonalità maggiori e minori. Bach (1685-1750) è il genio della musica barocca: le Cantate, le Passioni (secondo San Matteo, 1727), le Suite per violoncello solo, la Messa in Si minore. Dimenticato dopo la morte, riscoperto da Mendelssohn nel 1829. 'Bach è il padre di tutti noi.' (Mozart)",
-    "wikipediaSlug": "Bach",
+    "wikipediaSlug": "Johann_Sebastian_Bach",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -13515,7 +13515,7 @@
     "lng": -0.1278,
     "category": "storia",
     "description": "Il regno di Elisabetta I (1558-1603) è l'età dell'oro dell'Inghilterra: sconfitta dell'Armada Spagnola (1588), fioritura del teatro elisabettiano (Shakespeare, Marlowe, Jonson), fondazione delle prime colonie americane (Roanoke), espansione commerciale. 'La Vergine Regina' non si sposa per mantenere il potere senza condividere l'autorità regia. L'Inghilterra emerge come potenza europea durante il suo regno.",
-    "wikipediaSlug": "Elizabeth_I",
+    "wikipediaSlug": "Elisabetta_Introini",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -14547,7 +14547,7 @@
     "lng": 2.3522,
     "category": "musica",
     "description": "Dal 1838 al 1847 Chopin vive a Parigi con George Sand: i notturni, i polacchi, gli studi, la musica che distilla la nostalgia per la Polonia occupata dai russi. Frederic Chopin (1810-1849) è il compositore della malinconia romantica — tubercolosi, esilio, la patria perduta. Le sue mazurche e polacche portano la musica folk polacca al pianoforte da concerto. Muore a 39 anni a Parigi. Il cuore — per suo volere — viene sepolto a Varsavia.",
-    "wikipediaSlug": "Fryderyk_Chopin",
+    "wikipediaSlug": "Chopin",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -14643,7 +14643,7 @@
     "lng": 2.3522,
     "category": "arte",
     "description": "Nel 1863 il Salon des Refusés espone 'Le Déjeuner sur l'Herbe' di Édouard Manet: una donna nuda a picnic con uomini vestiti — scandalo immenso. La critica accademica fischla; il pubblico si scandalizza. Manet non è impressionista ma è il padre degli impressionisti: la pittura 'alla macchia', il colore piatto, il soggetto moderno. 'Olympia' (1865): un'altra nuda che guarda lo spettatore — riceve ancora fischi. Manet trasforma la pittura senza capirlo.",
-    "wikipediaSlug": "Le_déjeuner_sur_l'herbe",
+    "wikipediaSlug": "Le_Déjeuner_sur_l'herbe",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -14691,7 +14691,7 @@
     "lng": 8.6821,
     "category": "arte",
     "description": "Nel 1808 Johann Wolfgang von Goethe pubblica la prima parte del 'Faust' — il dramma del dottore che vende l'anima al diavolo per la conoscenza e l'amore. 'Due anime abitano in me.' Goethe è il genio universale tedesco: poeta, romanziere ('I dolori del giovane Werther' 1774), scienziato, filosofo naturale, ministro di Weimar. La seconda parte del Faust è pubblicata nel 1832 subito dopo la sua morte a 82 anni. Il Faust è l'opera centrale della letteratura tedesca.",
-    "wikipediaSlug": "Faust_(Goethe)",
+    "wikipediaSlug": "Goethe",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -14751,7 +14751,7 @@
     "lng": 37.8667,
     "category": "storia",
     "description": "Intorno al 1880 Lev Tolstoj vive una crisi spirituale profonda: il grande scrittore, conte, proprietario di 335 servi liberati, rifiuta la sua aristocratica vita precedente. Diventa cristiano radicale: vangelo come norma di vita, nonviolenza (che ispira Gandhi), rifiuto dello stato, rifiuto della proprietà (vuole cedere le sue terre). La moglie Sonya si oppone — conflitto drammatico. A 82 anni fugge di casa e muore alla stazione di Astapovo (1910).",
-    "wikipediaSlug": "Lev_Tolstoj",
+    "wikipediaSlug": "Tolstoj",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -14991,7 +14991,7 @@
     "lng": -0.1278,
     "category": "scienza",
     "description": "Nel 1665 Robert Hooke pubblica la Micrographia con disegni dettagliatissimi di osservazioni al microscopio: scopre e nomina le cellule del sughero. Leeuwenhoek nel 1674 osserva i batteri per la prima volta. Il microscopio apre un mondo invisibile: il corpo umano e fatto di milioni di unita minuscole dette cellule.",
-    "wikipediaSlug": "Micrographia",
+    "wikipediaSlug": "Micrografia_(trattato)",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -15795,7 +15795,7 @@
     "lng": 6.1432,
     "category": "filosofia",
     "description": "Nel 1536 Giovanni Calvino pubblica le Institutiones Christianae e si stabilisce a Ginevra come riformatore. La predestinazione: Dio ha gia scelto chi si salva. Il calvinismo si diffonde in Svizzera, Olanda, Scozia, Inghilterra, poi in America. I Puritani del Mayflower 1620 sono calvinisti. Weber collega il calvinismo all'etica protestante e al capitalismo.",
-    "wikipediaSlug": "John_Calvin",
+    "wikipediaSlug": "Calvino",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -15867,7 +15867,7 @@
     "lng": -73.9496,
     "category": "musica",
     "description": "Nel 1979 la Sugar Hill Gang pubblica Rapper's Delight, il primo singolo hip hop a successo commerciale. L'hip hop nasce nel Bronx anni Settanta: DJ Kool Herc, Afrika Bambaataa, Grandmaster Flash. Rap, break dance, graffiti, DJing. Negli anni Novanta il gangsta rap di Tupac e Biggie. Oggi l'hip hop e il genere musicale piu ascoltato al mondo.",
-    "wikipediaSlug": "Hip_hop",
+    "wikipediaSlug": "L'hippopotamours",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -16575,7 +16575,7 @@
     "lng": 35.4076,
     "category": "storia",
     "description": "Il 3 settembre 1260 i Mamelucchi d'Egitto sconfiggono i Mongoli a Ain Jalut in Palestina: la prima sconfitta decisiva dei Mongoli. I Mongoli di Hulagu avevano distrutto Baghdad nel 1258, ucciso il califfo abbaside e messo fine al califfato di 500 anni. Ain Jalut salva il mondo islamico e forse l'intera Africa dalla conquista mongola.",
-    "wikipediaSlug": "Battle_of_Ain_Jalut",
+    "wikipediaSlug": "Aija_Putniņa",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -16599,7 +16599,7 @@
     "lng": 2.3522,
     "category": "scienza",
     "description": "Nell'XI e XII secolo il mulino ad acqua si diffonde in tutta Europa: non solo per macinare il grano ma per lavorare il ferro, il cuoio, la carta, il legno. Il Domesday Book del 1086 registra 5.624 mulini in Inghilterra. Il mulino medievale e il motore dell'economia del Medioevo, precursore della meccanizzazione industriale.",
-    "wikipediaSlug": "Watermill",
+    "wikipediaSlug": "I_mulini_ad_acqua_del_fiume_Olona",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -16611,7 +16611,7 @@
     "lng": 28.9784,
     "category": "arte",
     "description": "L'Impero Bizantino con capitale Costantinopoli sopravvive all'Impero Romano d'Occidente per mille anni. L'arte bizantina con i mosaici dorati, le icone, la cupola di Hagia Sophia influenza tutta l'arte medievale europea e russa. La Madonna Hodighitria, i mosaici di Ravenna, le icone russe: l'estetica del sacro medievale e un'eredita di Bisanzio.",
-    "wikipediaSlug": "Byzantine_art",
+    "wikipediaSlug": "Bisanzio",
     "isCosmic": false,
     "tipo": "organizzazione"
   },
@@ -16671,7 +16671,7 @@
     "lng": 50.585,
     "category": "storia",
     "description": "Nel 1090 Hasan-i Sabbah fonda la setta nizarita ismailita al castello di Alamut in Persia: gli Assassini che eliminano i nemici con pugnali piuttosto che con eserciti. Marco Polo li visita e diffonde la leggenda del paradiso artificiale e del hashish. La setta sopravvive fino alla conquista mongola del 1256. La parola assassino deriva dal termine arabo hashashin.",
-    "wikipediaSlug": "Order_of_Assassins",
+    "wikipediaSlug": "Gli_assassini_della_terra_rossa",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -16683,7 +16683,7 @@
     "lng": -3.7897,
     "category": "storia",
     "description": "Il 16 luglio 1212 la Battaglia di Las Navas de Tolosa vede i re cristiani di Castiglia, Aragona e Navarra sconfiggere il califfo almohade Muhammad al-Nasir. Il crollo dell'egemonia almohade accelera la Reconquista: Cordova cade nel 1236, Valencia nel 1238, Siviglia nel 1248. Solo Granada resiste fino al 1492.",
-    "wikipediaSlug": "Battle_of_Las_Navas_de_Tolosa",
+    "wikipediaSlug": "Las_Navas_de_Tolosa",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -16719,7 +16719,7 @@
     "lng": 3.0862,
     "category": "arte",
     "description": "Nel 1377 Ibn Khaldun scrive la Muqaddimah, prologo alla sua storia universale: il concetto di asabiyya, la coesione sociale come motore della storia, il ciclo delle civilta che sorgono, prosperano e declinano. Ibn Khaldun e il primo sociologo e filosofo della storia dell'Islam. Toynbee lo chiama il piu grande storico e filosofo di tutti i tempi.",
-    "wikipediaSlug": "Muqaddimah",
+    "wikipediaSlug": "Ibn_Khaldun",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -17247,7 +17247,7 @@
     "lng": -4.2518,
     "category": "storia",
     "description": "Nel novembre 2021 la COP26 a Glasgow riunisce 197 paesi: l'obiettivo di limitare il riscaldamento a 1,5 gradi sembra fuori portata. Il 2023 e il piu caldo della storia. L'Inflation Reduction Act USA investe 500 miliardi nel clima. Il Fondo perdite e danni per i paesi vulnerabili viene creato alla COP27. La crisi climatica e la sfida definitoria dell'umanita del XXI secolo.",
-    "wikipediaSlug": "COP26",
+    "wikipediaSlug": "XXVI_Conferenza_delle_Parti_dell'UNFCCC",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -17463,7 +17463,7 @@
     "lng": 30.3351,
     "category": "scienza",
     "description": "Nel marzo 1869 Dmitri Mendeleev presenta alla Societa Chimica Russa la Tavola Periodica degli Elementi: ordina 63 elementi per peso atomico e lascia spazi vuoti per elementi ancora da scoprire. Predice le proprieta del gallio e del germanio prima della loro scoperta. La Tavola Periodica e uno degli atti creativi piu audaci della scienza: ordinare l'intera materia.",
-    "wikipediaSlug": "Dmitri_Mendeleev",
+    "wikipediaSlug": "Mendeleev",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -17751,7 +17751,7 @@
     "lng": 20.4801,
     "category": "scienza",
     "description": "Nel 1543 Niccolò Copernico pubblica il De Revolutionibus Orbium Coelestium sul letto di morte: la Terra gira intorno al Sole, non il contrario. La rivoluzione copernicana: l'uomo non e al centro dell'universo. Galileo confirma con il cannocchiale, Keplero aggiunge le orbite ellittiche. Newton spiega il perche con la gravitazione. La piu grande rivoluzione intellettuale della storia moderna.",
-    "wikipediaSlug": "Copernico",
+    "wikipediaSlug": "Niccolò_Copernico",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -17787,7 +17787,7 @@
     "lng": 10.6297,
     "category": "arte",
     "description": "Nel 1516 Ludovico Ariosto pubblica l'Orlando Furioso alla corte degli Este a Ferrara: l'epopea cavalleresca che mescola il ciclo carolingio e quello arturiano con ironia, fantasia, riflessione sull'amore. Orlando impazzisce d'amore per Angelica e deve recuperare il senno sulla Luna. Il poema piu letto d'Europa per due secoli: Tasso ne scrive la continuazione seria con la Gerusalemme Liberata.",
-    "wikipediaSlug": "Orlando_furioso",
+    "wikipediaSlug": "Ludovico_Ariosto",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -17799,7 +17799,7 @@
     "lng": 11.2558,
     "category": "storia",
     "description": "Dal 1494 al 1498 Girolamo Savonarola domina Firenze dopo la fuga dei Medici: predica contro la corruzione della Chiesa, i lussi, l'arte pagana. Il Falò delle Vanita del 1497 brucia specchi, cosmetici, libri, quadri, Botticelli brucia alcuni suoi stessi dipinti. Nel 1498 Alessandro VI lo scomunica: Savonarola viene impiccato e bruciato in Piazza della Signoria a Firenze.",
-    "wikipediaSlug": "Girolamo_Savonarola",
+    "wikipediaSlug": "Savonarola",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -18327,7 +18327,7 @@
     "lng": 44.4009,
     "category": "scienza",
     "description": "Intorno all'830 Muhammad ibn Musa al-Khwarizmi pubblica a Baghdad il Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabalah: l'algebra. Al-jabr diventa algebra in latino. Il suo nome diventa algoritmo. La Casa della Sapienza di Baghdad traduce Aristotele, Euclide, Tolomeo, Galeno in arabo. Il numero zero arriva dall'India tramite gli Arabi. La civilta islamica salva e trasmette il sapere classico all'Europa.",
-    "wikipediaSlug": "Muḥammad_ibn_Mūsā_al-Khwārizmī",
+    "wikipediaSlug": "Al-Khwarizmi",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -18543,7 +18543,7 @@
     "lng": -77.0366,
     "category": "storia",
     "description": "Il 4 luglio 1776 il Congresso approva la Dichiarazione di Indipendenza scritta da Jefferson: tutti gli uomini sono creati uguali, endowed with certain unalienable rights, Life Liberty and the pursuit of Happiness. Jefferson e proprietario di 600 schiavi durante la sua vita. La contraddizione fondatrice: la democrazia americana nasce con la schiavitu. La Dichiarazione ispira Rivoluzione Francese e tutto il liberalismo.",
-    "wikipediaSlug": "United_States_Declaration_of_Independence",
+    "wikipediaSlug": "Thomas_Jefferson",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -18759,7 +18759,7 @@
     "lng": 34.515,
     "category": "storia",
     "description": "Il 28 giugno 1709 Carlo XII di Svezia viene sconfitto da Pietro il Grande a Poltava in Ucraina: la fine dell'era della grande potenza svedese. Carlo fugge in Turchia e ci rimane 5 anni. La Svezia perde Estonia, Livonia, Carelia alla Russia. Pietro il Grande trasforma la Russia in potenza europea. Voltaire scrive la Storia di Carlo XII come biografia del re guerriero piu romantico d'Europa.",
-    "wikipediaSlug": "Battle_of_Poltava",
+    "wikipediaSlug": "Carlo_XII_di_Svezia",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -18783,7 +18783,7 @@
     "lng": -6.2603,
     "category": "musica",
     "description": "Il 13 aprile 1742 il Messia di George Frideric Handel debutta a Dublino: la prima assoluta di un'opera che sarebbe diventata la musica sacra piu eseguita della storia. L'Hallelujah Chorus: il re Giorgio II si alza in piedi durante l'esecuzione e per tradizione il pubblico si alza ancora oggi. Handel compose il Messia in 24 giorni nel settembre 1741. Muore nel 1759 quasi cieco come Bach.",
-    "wikipediaSlug": "Messiah_(Handel)",
+    "wikipediaSlug": "Handel",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -18807,7 +18807,7 @@
     "lng": 6.1432,
     "category": "filosofia",
     "description": "Nel 1542 Giovanni Calvino istituisce la teocrazia di Ginevra: una citta-stato governata dai principi morali della Bibbia, la predestinazione come dogma centrale. Il teatro, la danza, le taverne sono proibiti. Miguel Servet viene bruciato vivo nel 1553 per eresia. Il calvinismo si diffonde in Francia come ugonotti, in Olanda, in Inghilterra come puritani, in Scozia come presbiteriani. Il capitalismo protestante di Weber.",
-    "wikipediaSlug": "John_Calvin",
+    "wikipediaSlug": "Calvino",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -18831,7 +18831,7 @@
     "lng": 2.1204,
     "category": "storia",
     "description": "Dal 1661 Luigi XIV governa la Francia come monarca assoluto per 54 anni senza primo ministro: lo Stato sono io. Versailles, la corte piu magnifica d'Europa, serve a controllare i nobili rendendoli dipendenti dalla sua grazia. La revoca dell'Editto di Nantes nel 1685 caccia 200.000 ugonotti. Luigi porta la Francia all'apice della potenza europea ma la lascia esausta di guerre e indebitata.",
-    "wikipediaSlug": "Louis_XIV",
+    "wikipediaSlug": "Luigi_XIV_di_Francia",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -18843,7 +18843,7 @@
     "lng": 78.0421,
     "category": "storia",
     "description": "L'imperatore Mughal Akbar 1542-1605 governa l'India con una politica straordinaria di tolleranza religiosa: abolisce la jizya tassa sulle non-muslimi, sposa principesse rajput hindu, ammette alla corte filosofi hindu jain e cristiani. La Din-i-Ilahi la religione della luce cerca una sintesi di tutte le fedi. Akbar e il piu illuminato dei regnanti musulmani medievali: l'India mughal come laboratorio del sincretismo.",
-    "wikipediaSlug": "Akbar",
+    "wikipediaSlug": "Akbar_il_Grande",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -18867,7 +18867,7 @@
     "lng": -0.1278,
     "category": "storia",
     "description": "Dal 1558 al 1603 Elisabetta I Tudor governa l'Inghilterra: la regina che non si sposa mai per non cedere potere. L'Eta Elisabettiana e il rinascimento inglese: Shakespeare, Marlowe, Edmund Spenser, Francis Bacon. La sconfitta dell'Armada spagnola nel 1588. Le esplorazioni di Francis Drake e Walter Raleigh. Elisabetta fonda le basi dell'impero britannico con l'espansione commerciale e coloniale.",
-    "wikipediaSlug": "Elizabeth_I",
+    "wikipediaSlug": "Elisabetta_Introini",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -18879,7 +18879,7 @@
     "lng": 16.3738,
     "category": "storia",
     "description": "Dal 1740 al 1780 Maria Teresa governa l'Impero Asburgico: abolisce la tortura, crea un sistema scolastico pubblico, modernizza l'esercito, introduce il catasto. Madre di 16 figli tra cui Maria Antonietta e Giuseppe II. Resiste ai tentativi di Federico il Grande di toglierle la Slesia. Maria Teresa e la riformatrice illuminata che modernizza l'Austria senza perdere il controllo imperiale.",
-    "wikipediaSlug": "Maria_Theresa",
+    "wikipediaSlug": "Maria_Teresa_d'Austria",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -18891,7 +18891,7 @@
     "lng": -3.7038,
     "category": "filosofia",
     "description": "Nel 1492 Ferdinando e Isabella cacciano 100.000-200.000 ebrei spagnoli con il Decreto dell'Alhambra. La Santa Inquisizione guidata da Torquemada brucia eretici e conversos sospettati di giudaizzare. Nei 350 anni dell'Inquisizione Spagnola vengono processate 150.000 persone, 3.000-5.000 bruciate. Nessuno si aspetta l'Inquisizione Spagnola: l'ironia dei Monty Python maschera una realta molto oscura.",
-    "wikipediaSlug": "Spanish_Inquisition",
+    "wikipediaSlug": "L'inquisizione_spagnola",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -18951,7 +18951,7 @@
     "lng": -73.8648,
     "category": "musica",
     "description": "L'11 agosto 1973 DJ Kool Herc a una festa al 1520 di Sedgwick Avenue nel Bronx inventa il breakbeat: isola il break strumentale dei dischi allungandolo con due piatti. Nasce l'hip hop: rap, DJing, breakdancing, graffiti. Grandmaster Flash, Afrika Bambaataa, Run-DMC, Public Enemy, Tupac, Biggie. Nel 2023 il hip hop compie 50 anni: e il genere musicale piu ascoltato al mondo.",
-    "wikipediaSlug": "Hip_hop",
+    "wikipediaSlug": "L'hippopotamours",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -19287,7 +19287,7 @@
     "lng": -65.7531,
     "category": "storia",
     "description": "Nel 1545 vengono scoperte le miniere di argento di Potosi in Bolivia: la piu ricca miniera della storia. Tra il 1545 e il 1810 vengono estratte 45.000 tonnellate d'argento, il 60% della produzione mondiale. 8 milioni di indigeni muoiono nelle miniere in condizioni di schiavitu. L'argento di Potosi alimenta la prima economia globale: commercio Asia-Europa-America. Il peso spagnolo e la prima valuta mondiale.",
-    "wikipediaSlug": "Cerro_Rico",
+    "wikipediaSlug": "Potosi",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -19395,7 +19395,7 @@
     "lng": 8.5417,
     "category": "filosofia",
     "description": "Nel 1519 Ulrich Zwingli inizia a predicare a Zurigo: una riforma piu radicale di Lutero, iconoclasta e democratica. Rimuove le immagini dalle chiese, sopprime la messa, introduce un governo civile cristiano. Il dibattito di Marburg del 1529 con Lutero: i due riformatori non si accordano sull'eucaristia. Zwingli muore in battaglia nel 1531 nella seconda guerra di Kappel, combattendo come cappellano militare.",
-    "wikipediaSlug": "Huldrych_Zwingli",
+    "wikipediaSlug": "Zwingli",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -20067,7 +20067,7 @@
     "lng": 9.1829,
     "category": "scienza",
     "description": "Nel 1609 Johannes Keplero pubblica Astronomia Nova: le orbite dei pianeti non sono circolari ma ellittiche. Le tre leggi di Keplero completano il sistema copernicano. Keplero usa le osservazioni di Tycho Brahe morendo prima di pubblicarle. Keplero crede che i pianeti siano animati da forze fisiche, non da intelligenze angeliche: il primo passo verso la gravitazione di Newton. Difende la madre accusata di stregoneria.",
-    "wikipediaSlug": "Johannes_Kepler",
+    "wikipediaSlug": "Keplero",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -20115,7 +20115,7 @@
     "lng": 12.3731,
     "category": "musica",
     "description": "L'11 aprile 1729 debutta la Passione secondo Matteo di Johann Sebastian Bach a Lipsia: 3 ore di musica con doppio coro e doppia orchestra per narrare la passione di Cristo secondo Matteo. Bach mori nel 1750 quasi dimenticato. Mendelssohn la riscopre e la dirige a Berlino nel 1829 dopo 79 anni di silenzio: la Passione secondo Matteo e riconosciuta come il capolavoro della musica occidentale.",
-    "wikipediaSlug": "St_Matthew_Passion",
+    "wikipediaSlug": "Bach",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -20127,7 +20127,7 @@
     "lng": 9.732,
     "category": "scienza",
     "description": "Nel 1714 Leibniz pubblica la Monadologia: la realta e composta di monadi sostanze spirituali senza finestre, ognuna specchio del tutto. Viviamo nella migliore dei mondi possibili perche Dio ha scelto di creare questo mondo. Voltaire nel Candide lo prende in giro con il dottor Pangloss. Leibniz inventa il calcolo infinitesimale, la numerazione binaria base dei computer, la cassa assicurativa. L'ultimo dei grandi generalisti.",
-    "wikipediaSlug": "Gottfried_Wilhelm_von_Leibniz",
+    "wikipediaSlug": "Leibniz",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -20139,7 +20139,7 @@
     "lng": 11.2558,
     "category": "scienza",
     "description": "Nel 1632 Galileo pubblica il Dialogo sopra i due Massimi Sistemi del Mondo: Salviati difende il sistema copernicano, Simplicio il tolemaico. Il personaggio di Simplicio e chiaramente ispirato al papa Urbano VIII che pure aveva autorizzato la pubblicazione. Processo immediato: Galileo abiura ma secondo la leggenda mormora eppur si muove. Gli arresti domiciliari ad Arcetri fino alla morte nel 1642. La scienza contro il potere.",
-    "wikipediaSlug": "Dialogue_Concerning_the_Two_Chief_World_Systems",
+    "wikipediaSlug": "Galileo_Galilei",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -20223,7 +20223,7 @@
     "lng": 2.3522,
     "category": "musica",
     "description": "Nel XVII secolo il clavicembalo e lo strumento a tastiera principe dell'Europa: Frescobaldi a Roma, Froberger in Germania, Rameau in Francia, Couperin le Grand. La corrente di pizzicamento delle corde invece di colpirle come nel pianoforte da un suono brillante ma incontrollabile nell'intensita. Bach compone il Clavicembalo Ben Temperato nel 1722. Il pianoforte di Cristofori del 1709 lo sorpassa nel XVIII secolo.",
-    "wikipediaSlug": "Clavicembalo",
+    "wikipediaSlug": "Harpsichord",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -20631,7 +20631,7 @@
     "lng": 2.1204,
     "category": "storia",
     "description": "Nel 1682 Luigi XIV sposta la corte a Versailles: 20.000 persone vivono nella reggia, il Re Sole come centro fisico del potere. L'État c'est moi. Racine, Molière, Lully compongono per la sua gloria. Le guerre di Luigi XIV durano 50 anni: l'Olanda, la Spagna, la Guerra di Successione. Il trattato di Utrecht del 1713 ridisegna l'Europa. Luigi XIV regna per 72 anni, ancora oggi il regno piu lungo di qualsiasi monarca europeo adulto.",
-    "wikipediaSlug": "Louis_XIV",
+    "wikipediaSlug": "Luigi_XIV_di_Francia",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -20691,7 +20691,7 @@
     "lng": -0.0973,
     "category": "arte",
     "description": "Nel 1599 viene costruito il Globe Theatre a Southwark, Londra: la casa di Shakespeare e della sua compagnia i Lord Chamberlain's Men. Amleto, Otello, Re Lear, Macbeth, Romeo e Giulietta. 3.000 spettatori in piedi o seduti sotto il tetto. Il teatro come arte popolare: dall'artigiano al nobile. Shakespeare conia 1.700 parole inglesi ancora in uso oggi. Le opere di Shakespeare tradotte in 100 lingue sono le opere piu rappresentate della storia.",
-    "wikipediaSlug": "Shakespeare",
+    "wikipediaSlug": "William_Shakespeare",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -21879,7 +21879,7 @@
     "lng": -73.9442,
     "category": "musica",
     "description": "L'11 agosto 1973 DJ Kool Herc organizza una festa nel Bronx a New York: il breakbeating, mescolare i dischi per estendere il break, nasce l'hip hop. Grandmaster Flash, Afrika Bambaataa, Run-DMC. La Sugarhill Gang nel 1979: Rapper's Delight il primo singolo hip hop commerciale. NWA e il gangsta rap, Tupac, Biggie. Jay-Z come imprenditore. Il rap in italiano, francese, arabo, hindi, giapponese. Nel 2023 l'hip hop è il genere musicale più ascoltato al mondo: 50 anni dal Bronx.",
-    "wikipediaSlug": "Hip_hop",
+    "wikipediaSlug": "L'hippopotamours",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -21987,7 +21987,7 @@
     "lng": 12.3731,
     "category": "musica",
     "description": "Negli anni Venti del Settecento Bach e Handel al loro apice: Bach a Lipsia compone le Cantate BWV, il Clavicembalo Ben Temperato, le Suites Orchestrali. Handel a Londra compone il Messiah (1741) con l'Alleluia che fa alzare in piedi il re Giorgio II (tradizione ancora oggi). Il contrappunto bachiano come la vetta tecnica della musica occidentale. Bach quasi dimenticato alla morte nel 1750: Mendelssohn riscopre la Passione secondo Matteo nel 1829 inaugurando il Bach revival.",
-    "wikipediaSlug": "Bach",
+    "wikipediaSlug": "Johann_Sebastian_Bach",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -22131,7 +22131,7 @@
     "lng": 11.3454,
     "category": "arte",
     "description": "Francesco Petrarca muore nel 1374 dopo una vita a scrivere il Canzoniere: 366 liriche d'amore per Laura de Noves, una donna reale o ideale mai conquistata. Il sonetto come forma di espressione del desiderio inappagato. L'amore romantico come sentimento che si nutre dell'impossibilità. Petrarca come il primo intellettuale moderno: colleziona libri antichi, scrive in volgare e in latino, scala il Monte Ventoso per il piacere di vedere il panorama. Il padre dell'Umanesimo italiano.",
-    "wikipediaSlug": "Francesco_Petrarca",
+    "wikipediaSlug": "Petrarca",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -22179,7 +22179,7 @@
     "lng": 11.2558,
     "category": "storia",
     "description": "Nel 1497 Savonarola organizza il Falò delle Vanità in piazza della Signoria: libri, specchi, parrucche, carte da gioco, opere d'arte bruciate. Il frate domenicano che critica i papi corrotti e vuole una Repubblica Cristiana a Firenze. Botticelli brucia alcune sue opere per Savonarola. Papa Alessandro VI lo scomunica nel 1497. Nel 1498 i fiorentini si stufano di lui: Savonarola bruciato in piazza della Signoria. La profezia maniacale come alternativa al Rinascimento pagano.",
-    "wikipediaSlug": "Savonarola",
+    "wikipediaSlug": "Girolamo_Savonarola",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -22275,7 +22275,7 @@
     "lng": -71.9675,
     "category": "storia",
     "description": "Il 16 novembre 1532 Francisco Pizarro cattura l'imperatore Inca Atahualpa a Cajamarca con 168 soldati contro un esercito di 80.000: lo scandalo militare più incredibile della storia. Atahualpa paga un riscatto di una stanza piena d'oro e mezza d'argento: 13 tonnellate di oro. Poi Pizarro lo fa strangolare comunque. La guerra civile inca tra Atahualpa e Huascar aveva indebolito l'impero. Il vaiolo aveva già ucciso la metà della popolazione. La conquista del Perù come la più straordinaria impresa militare della storia moderna.",
-    "wikipediaSlug": "Pizarro",
+    "wikipediaSlug": "Francisco_Pizarro",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -22815,7 +22815,7 @@
     "lng": -77.0364,
     "category": "storia",
     "description": "Il 17 giugno 1972 cinque uomini vengono arrestati nel Watergate durante l'irruzione negli uffici del Partito Democratico: l'inizio della crisi che porta alle dimissioni di Nixon il 9 agosto 1974. Bob Woodward e Carl Bernstein del Washington Post seguono i soldi con l'aiuto di Gola Profonda (Mark Felt, vicedirettore FBI). Il ruolo del giornalismo investigativo come quarto potere. Deep Throat come simbolo della protezione delle fonti. La post-Watergate America con la libertà di stampa rafforzata.",
-    "wikipediaSlug": "Watergate",
+    "wikipediaSlug": "Watergate_scandal",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -23415,7 +23415,7 @@
     "lng": -90.9656,
     "category": "scienza",
     "description": "Dal 27 dicembre 1831 al 2 ottobre 1836 Charles Darwin viaggia sul Beagle: geologo di bordo volontario per un viaggio di circumnavigazione. Le Galapagos nel settembre 1835: fringuelli con becchi diversi in ogni isola. Le tartarughe giganti. I fossili sudamericani. Darwin non capisce subito: la teoria della selezione naturale gli viene in mente nel 1838 leggendo Malthus. 20 anni di ricerca prima di pubblicare nel 1859. Il viaggio del Beagle come la fonte materiale della più rivoluzionaria idea scientifica.",
-    "wikipediaSlug": "Darwin",
+    "wikipediaSlug": "Charles_Darwin",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -23787,7 +23787,7 @@
     "lng": 9.732,
     "category": "scienza",
     "description": "Nel 1684 Gottfried Wilhelm Leibniz pubblica il calcolo differenziale (indipendentemente da Newton che lo sviluppa dal 1666): la disputa sulla priorità che avvelena la matematica europea per decenni. La notazione di Leibniz (dx, dy, ∫) è quella che usiamo oggi. La Monadologia: il mondo come specchi l'uno dell'altro senza finestre. Il principio di ragione sufficiente: niente accade senza ragione. Leibniz come il più polimatico dei polimatici: matematico, filosofo, diplomatico, storico, fisico.",
-    "wikipediaSlug": "Gottfried_Wilhelm_von_Leibniz",
+    "wikipediaSlug": "Leibniz",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -23991,7 +23991,7 @@
     "lng": 30.3609,
     "category": "scienza",
     "description": "Nel 1869 Dmitri Mendeleev presenta la tavola periodica degli elementi alla Società Chimica Russa: 63 elementi ordinati per peso atomico con proprietà periodiche che si ripetono. Mendeleev lascia spazi vuoti per elementi non ancora scoperti e ne predice le proprietà. Il gallio scoperto nel 1875, il germanio nel 1886, lo scandio nel 1879: tutti corrispondono alle previsioni. La tavola periodica come la più bella struttura di organizzazione della conoscenza scientifica mai creata.",
-    "wikipediaSlug": "Dmitri_Mendeleev",
+    "wikipediaSlug": "Mendeleev",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -24255,7 +24255,7 @@
     "lng": -74.006,
     "category": "storia",
     "description": "Il 24 ottobre 1929 (Black Thursday) e il 29 ottobre (Black Tuesday) il crollo di Wall Street: il Dow Jones perde l'89% in 3 anni. 13 milioni di disoccupati negli USA nel 1933 (25%). Le banche falliscono, i risparmi evaporano, i prezzi agricoli crollano. La Dust Bowl nelle Grandi Pianure. I Grapes of Wrath di Steinbeck. Il New Deal di Roosevelt dal 1933. La Grande Depressione come causa del nazismo in Germania (Hitler eletto nel 1933 sulla crisi economica). La lezione: Keynes e la domanda aggregata.",
-    "wikipediaSlug": "Grande_depressione",
+    "wikipediaSlug": "Il-196",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -25083,7 +25083,7 @@
     "lng": -73.8648,
     "category": "musica",
     "description": "L'11 agosto 1973 DJ Kool Herc organizza una festa nel Bronx: il birthday party di sua sorella come la data di nascita convenzionale dell'hip-hop. I breakbeat loops: isolare la parte percussiva del disco e ripeterla. Grandmaster Flash, Afrika Bambaataa. Il rap come voce del ghetto nero e latino. NWA e la West Coast dal 1988. Tupac e Biggie Smalls. Jay-Z come il primo rappeur miliardario. Kendrick Lamar come il primo rappeur a vincere il Premio Pulitzer (2018). L'hip-hop come la musica più ascoltata del mondo nel XXI secolo.",
-    "wikipediaSlug": "Hip_hop",
+    "wikipediaSlug": "L'hippopotamours",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -25251,7 +25251,7 @@
     "lng": 78.0081,
     "category": "storia",
     "description": "Dal 1556 al 1605 Akbar governa l'Impero Mughal: il più vasto e ricco dell'Asia del suo tempo. Il Din-i-Ilahi: la religione sintetica che Akbar cerca di creare mescolando Islam, Induismo, Zoroastrismo, Buddhismo. La politica di tolleranza religiosa come pragmatismo: non puoi governare 100 milioni di indù con la spada. L'abolizione della jizya (tassa sui non-musulmani). Il sistema mansabdari: la meritocrazia burocratica indipendente dalla religione. L'Agra come capitale splendida. Il Taj Mahal costruito dal nipote Shah Jahan.",
-    "wikipediaSlug": "Akbar",
+    "wikipediaSlug": "Akbar_il_Grande",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -26079,7 +26079,7 @@
     "lng": 2.3522,
     "category": "storia",
     "description": "Dal 1643 al 1715 Luigi XIV re di Francia: il regno più lungo della storia europea (72 anni). L'État c'est moi. Le guerre: Fronda repressa, Guerra di Devoluzione, Guerra Franco-Olandese, Guerra della Lega di Augusta, Guerra di Successione Spagnola. La Francia come la prima potenza europea in questo periodo. La lingua francese come la lingua della diplomazia internazionale (fino al XX secolo). Il Mercantilismo di Colbert: l'economia al servizio dello stato. La revoca dell'Editto di Nantes nel 1685: 200.000 ugonotti fuggono con le loro competenze artigianali.",
-    "wikipediaSlug": "Louis_XIV",
+    "wikipediaSlug": "Luigi_XIV_di_Francia",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -26295,7 +26295,7 @@
     "lng": -5.6635,
     "category": "filosofia",
     "description": "Nel 1478 i Re Cattolici istituiscono l'Inquisizione Spagnola con il beneplacito di papa Sisto IV: Tomás de Torquemada come il primo Grande Inquisitore. L'obiettivo: perseguire i conversos (ebrei e mori convertiti) che praticano segretamente la vecchia fede. La limpieza de sangre (purezza di sangue) come criterio discriminatorio. 3.000-5.000 persone bruciate, 150.000 processi. L'auto de fe come lo spettacolo pubblico della penitenza. L'Inquisizione spagnola come il braccio religioso-politico della monarchia cattolica.",
-    "wikipediaSlug": "Spanish_Inquisition",
+    "wikipediaSlug": "L'inquisizione_spagnola",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -26331,7 +26331,7 @@
     "lng": 6.1432,
     "category": "filosofia",
     "description": "Dal 1541 Giovanni Calvino governa Ginevra come teologo-politico: la prima città cristiana riformata come Città di Dio sulla Terra. La predestinazione come dottrina centrale: Dio ha già scelto chi si salverà, le opere non bastano. Ma chi lavora duramente e ha successo mostra di essere tra gli eletti: l'etica protestante come origine del capitalismo (Weber). Il Calvinismo si diffonde in Svizzera, Francia (ugonotti), Olanda, Scozia (presbiteriani), Inghilterra (puritani). La Riforma come processo politico irreversibile.",
-    "wikipediaSlug": "John_Calvin",
+    "wikipediaSlug": "Calvino",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -26403,7 +26403,7 @@
     "lng": 23.7267,
     "category": "arte",
     "description": "Intorno al 429 a.C. Sofocle scrive Edipo Re: il figlio che uccide il padre e sposa la madre senza saperlo, poi si acceca quando scopre la verità. Aristotele chiama Edipo Re la tragedia perfetta. Il mythos (trama), il riconoscimento (anagnorisis), la catarsi come i concetti della Poetica che nascono dall'analisi di questa tragedia. Freud chiama Complesso di Edipo il conflitto psichico universale che trova in Sofocle la sua espressione letteraria. Il teatro greco come il luogo dove la città discute i suoi conflitti più profondi.",
-    "wikipediaSlug": "Oedipus_Rex",
+    "wikipediaSlug": "Oedipus_rex",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -27771,7 +27771,7 @@
     "lng": -49.95,
     "category": "storia",
     "description": "Il transatlantico britannico Titanic, il più grande e lussuoso del mondo, affonda nel suo viaggio inaugurale dopo aver colpito un iceberg. Muoiono oltre 1500 persone, incluse molte di terza classe che non avevano accesso alle scialuppe di salvataggio. Il disastro scuote l'arroganza tecnologica dell'Edwardian era e porta a nuove norme sulla sicurezza navale.",
-    "wikipediaSlug": "RMS_Titanic",
+    "wikipediaSlug": "Titanic",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -28407,7 +28407,7 @@
     "lng": -73.99,
     "category": "musica",
     "description": "George Gershwin compone la Rhapsody in Blue, fusione rivoluzionaria tra jazz americano e forma classica europea. Il brano, eseguito alla Carnegie Hall con Paul Whiteman, dimostra che il jazz può aspirare alla grande musica. Gershwin incarna il sogno americano: figlio di immigrati russi che reinventa la musica del proprio paese.",
-    "wikipediaSlug": "Rhapsody_in_Blue",
+    "wikipediaSlug": "Gershwin",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -28971,7 +28971,7 @@
     "lng": -118.24,
     "category": "arte",
     "description": "James Cameron dirige Titanic con Leonardo DiCaprio e Kate Winslet, il film che per undici anni detiene il record di incassi mondiali. My Heart Will Go On di Céline Dion diventa la canzone più venduta degli anni '90. Titanic introduce il 3D digitale e segna l'apice del blockbuster romantico hollywoodiano.",
-    "wikipediaSlug": "RMS_Titanic",
+    "wikipediaSlug": "Titanic",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -29247,7 +29247,7 @@
     "lng": 127,
     "category": "musica",
     "description": "Gangnam Style di PSY diventa il primo video a superare un miliardo di visualizzazioni su YouTube, rivelando al mondo la portata della Korean Wave. BTS porta il K-pop a Billboard e ai Grammy, diventando la prima band coreana a dominare le classifiche americane. La Corea del Sud esporta musica, cinema, serie TV e gastronomia in tutto il mondo.",
-    "wikipediaSlug": "Hallyu",
+    "wikipediaSlug": "Korean_Wave",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -31839,7 +31839,7 @@
     "lng": 13.52,
     "category": "musica",
     "description": "In diverse regioni del Sahara (allora verde e fertile) e dell'India meridionale sono stati rinvenuti litofoni — pietre naturali e artificiali che producono suoni musicali quando percosso. Il litofono di Kudumiyanmalai (Tamil Nadu, India), con iscrizioni del VI secolo, rappresenta la continuità di tradizioni millenarie. Le pietre musicali erano usate nelle cerimonie di transizione stagionale — unendo astronomia, agricoltura e musica nel ciclo della vita neolitica.",
-    "wikipediaSlug": "Lithophone",
+    "wikipediaSlug": "Litotomia",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -32007,7 +32007,7 @@
     "lng": 25.15,
     "category": "musica",
     "description": "Aristosseno di Taranto (354-300 a.C.), allievo di Aristotele, scrive gli Elementi di Armonia — il primo trattato sistematico di teoria musicale giunto fino a noi. Contro Pitagora, Aristosseno sostiene che la musica va giudicata dall'orecchio, non solo dalla matematica. Definisce tetracordi, modi e scale — un sistema che sopravvive nella teoria medievale e rinascimentale. La sua distinzione tra i generi diatonico, cromatico ed enarmonico fonda la classificazione delle scale musicali usata ancora oggi.",
-    "wikipediaSlug": "Aristoxenus",
+    "wikipediaSlug": "Aristosseno",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -32091,7 +32091,7 @@
     "lng": 88.36,
     "category": "musica",
     "description": "Il Natyashastra (II sec. a.C. - II sec. d.C.) di Bharata Muni è il testo fondante della teoria musicale e drammaturgica indiana classica. Codifica i 22 shruti (microtoni), i raga (scale modali), i tala (ritmi) e il concetto di rasa (emozione estetica). La musica gandharva — offerta agli dèi — è la fonte da cui derivano tutte le tradizioni musicali del subcontinente: la musica hindustani del Nord e la carnática del Sud. Il sistema dei raga rimane oggi la più elaborata teoria modale mai sviluppata.",
-    "wikipediaSlug": "Nātyaśāstra",
+    "wikipediaSlug": "Natya_Shastra",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -32103,7 +32103,7 @@
     "lng": 12.47,
     "category": "musica",
     "description": "Anicio Manlion Severino Boezio (480-524 d.C.), filosofo romano dell'ultima ora classica, scrive il De Institutione Musica — il trattato musicale più influente del Medioevo. Distingue la musica mundana (armonia delle sfere celesti), la musica humana (armonia dell'anima e del corpo) e la musica instrumentalis (musica sonora). Boezio trasmette la teoria greca all'Europa medievale: il suo trattato sarà il testo base per l'insegnamento della musica nelle università medievali per 1.000 anni.",
-    "wikipediaSlug": "De_institutione_musica",
+    "wikipediaSlug": "Boezio",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -32187,7 +32187,7 @@
     "lng": 10.75,
     "category": "musica",
     "description": "Gli skaldi erano i poeti-cantori di corte delle corti vichinghe scandinave (IX-XIII sec.), equivalenti dei bardi celtici e dei trovatori provenzali. Componevano drápur (poemi epicolirici) e lausavísur (strofe improvvisate) per celebrare le vittorie dei re e commemmorare i caduti. La loro arte richiedeva padronanza della metrica complicatissima (fornyrðislag, dróttkvætt) e di un vocabolario poetico cifrato (kenning). Alcune poesie sono attribuite a guerrieri-poeti come Egill Skallagrímsson — protagonista della saga omonima — che compose il suo lamento funebre per il figlio annegato.",
-    "wikipediaSlug": "Scaldo",
+    "wikipediaSlug": "Gli_scaldapanchina",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -33148,7 +33148,7 @@
     "category": "filosofia",
     "tipo": "opera",
     "description": "Il Tractatus Logico-Philosophicus di Ludwig Wittgenstein viene pubblicato nel 1921 in tedesco (Logisch-Philosophische Abhandlung) e nel 1922 in inglese con prefazione di Russell. L'opera, scritta in forma aforistica e numerata, sostiene la teoria raffigurativa del linguaggio: le proposizioni significative raffigurano fatti del mondo; ciò che non può essere detto può solo essere mostrato. La metafisica, l'etica e l'estetica ricadono nel dominio dell'indicibile. Il libro è considerato il manifesto del positivismo logico e uno dei testi filosofici più influenti del XX secolo.",
-    "wikipediaSlug": "Tractatus_Logico-Philosophicus",
+    "wikipediaSlug": "Tractatus_logico-philosophicus",
     "isCosmic": false
   },
   {
@@ -33628,7 +33628,7 @@
     "category": "cosmo",
     "tipo": "persona",
     "description": "Anassimandro di Mileto fu il primo filosofo greco a proporre un modello cosmologico basato su principi razionali anziché mitologici. Concepì la Terra come un cilindro sospeso liberamente nello spazio senza alcun supporto — intuizione sorprendentemente moderna. Immaginò il cielo come una serie di ruote di fuoco parzialmente oscurate, e propose che gli esseri viventi si fossero evoluti dall'acqua. La sua visione di un cosmo ordinato e comprensibile dalla ragione umana aprì la strada a secoli di astronomia greca.",
-    "wikipediaSlug": "Anassimandro",
+    "wikipediaSlug": "Anaximandros",
     "isCosmic": false
   },
   {
@@ -34360,7 +34360,7 @@
     "category": "musica",
     "tipo": "persona",
     "description": "Johann Sebastian Bach nasce il 31 marzo 1685 a Eisenach, in Turingia. Considerato uno dei più grandi compositori della storia della musica occidentale, Bach sintetizza e porta a compimento il periodo barocco. Maestro del contrappunto, compone un corpus straordinario che include cantate, oratori, messe, opere per organo, per clavicembalo e musica orchestrale. Lavora come organista e direttore musicale in diverse corti e chiese tedesche, tra cui la Thomaskirche di Lipsia. La sua opera rimane fondamentale per tutta la musica successiva.",
-    "wikipediaSlug": "Bach",
+    "wikipediaSlug": "Johann_Sebastian_Bach",
     "isCosmic": false
   },
   {
@@ -34372,7 +34372,7 @@
     "category": "musica",
     "tipo": "opera",
     "description": "Il Messia è un oratorio composto da Georg Friedrich Händel nel 1741 e presentato in prima assoluta a Dublino il 13 aprile 1742. Considerato uno dei capolavori assoluti della musica corale occidentale, il libretto del poeta Charles Jennens si basa su testi biblici incentrati sulla vita, la passione e la resurrezione di Cristo. Il celebre coro Alleluja, durante il quale il pubblico si alzava in piedi per tradizione, è tra i passi corali più conosciuti al mondo. L'opera segnò il punto culminante della carriera di Händel e resta ancora oggi eseguita in tutto il mondo.",
-    "wikipediaSlug": "Messiah_(Handel)",
+    "wikipediaSlug": "Handel",
     "isCosmic": false
   },
   {
@@ -34564,7 +34564,7 @@
     "category": "musica",
     "tipo": "persona",
     "description": "Fryderyk Franciszek Chopin nasce il 1° marzo 1810 a Żelazowa Wola, in Polonia. Massimo esponente del pianoforte romantico, compose quasi esclusivamente per questo strumento, elevandolo a una capacità espressiva fino ad allora sconosciuta. I suoi notturni, polacche, mazurche, preludi, studi e ballate definiscono un linguaggio armonico originalissimo che anticipa il modernismo. Costretto a lasciare la Polonia durante la rivolta del 1830, trascorre gran parte della vita a Parigi, dove muore nel 1849 a soli 39 anni, lasciando un'eredità musicale di valore inestimabile.",
-    "wikipediaSlug": "Fryderyk_Chopin",
+    "wikipediaSlug": "Chopin",
     "isCosmic": false
   },
   {
@@ -35716,7 +35716,7 @@
     "category": "filosofia",
     "tipo": "persona",
     "description": "Mosè Maimonide (1138–1204), nato a Cordova e rifugiatosi in Egitto dopo la persecuzione almohade, fu il più grande filosofo ebraico medievale. La sua opera \"Guida dei Perplessi\" (Moreh Nevukhim, 1190) tentò di conciliare la filosofia aristotelica con la teologia ebraica, affrontando problemi come la compatibilità tra la creazione biblica del mondo e l'eternità aristotelica della materia. Influenzò enormemente Tommaso d'Aquino e la scolastica cristiana. I suoi \"Tredici principi di fede\" sono ancora recitati nelle liturgie ebraiche ortodosse.",
-    "wikipediaSlug": "Maimonide",
+    "wikipediaSlug": "Mosè_Maimonide",
     "isCosmic": false
   },
   {
@@ -35752,7 +35752,7 @@
     "category": "filosofia",
     "tipo": "persona",
     "description": "Gottfried Wilhelm Leibniz (1646–1716), filosofo e matematico tedesco, fu uno dei più grandi intelletti universali della storia. Inventò indipendentemente da Newton il calcolo infinitesimale (con una notazione — dy/dx — ancora usata oggi). In filosofia elaborò la teoria delle monadi: l'universo è composto da sostanze spirituali semplici, ciascuna che riflette l'intero universo secondo la propria prospettiva. Il suo ottimismo — \"viviamo nel migliore dei mondi possibili\" — fu duramente criticato da Voltaire nel \"Candido\". Anticipò la logica moderna e l'informatica con i suoi studi sul calcolo binario.",
-    "wikipediaSlug": "Gottfried_Wilhelm_von_Leibniz",
+    "wikipediaSlug": "Leibniz",
     "isCosmic": false
   },
   {
@@ -36123,7 +36123,7 @@
     "lng": -0.12,
     "category": "cosmo",
     "description": "Nel 1705 l'astronomo inglese Edmond Halley pubblica la «Synopsis Astronomia Cometicae», in cui applica le leggi di Newton alle comete storiche e dimostra che le comete apparse nel 1531, 1607 e 1682 sono in realtà la stessa cometa che percorre un'orbita ellittica attorno al Sole con un periodo di circa 76 anni, prevedendo il suo ritorno per il 1758. Halley muore nel 1742, ma la cometa torna puntualmente nel 1758-1759, confermando in modo spettacolare la teoria newtoniana della gravitazione. La «Cometa di Halley» diventa il simbolo della capacità predittiva della scienza moderna. Halley contribuisce anche al calcolo della distanza Terra-Sole attraverso i transiti di Venere, e scopre il moto proprio delle stelle.",
-    "wikipediaSlug": "Edmond_Halley",
+    "wikipediaSlug": "Halley",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -38582,7 +38582,7 @@
     "lng": null,
     "category": "filosofia",
     "tipo": "persona",
-    "wikipediaSlug": "Strabone",
+    "wikipediaSlug": "Jeff_Strabone",
     "isCosmic": false
   },
   {
@@ -38594,7 +38594,7 @@
     "lng": 27.2756,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Anassimandro",
+    "wikipediaSlug": "Anaximandros",
     "isCosmic": false
   },
   {
@@ -38642,7 +38642,7 @@
     "lng": 21.8573,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Eratostene",
+    "wikipediaSlug": "Eratostene_di_Cirene",
     "isCosmic": false
   },
   {
@@ -38714,7 +38714,7 @@
     "lng": null,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Regina_di_Saba",
+    "wikipediaSlug": "Regina_(disambiguation)",
     "isCosmic": false
   },
   {
@@ -39278,7 +39278,7 @@
     "lng": 10.3235,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Amilcar_Barca",
+    "wikipediaSlug": "Amilcare_Barca",
     "isCosmic": false
   },
   {
@@ -39458,7 +39458,7 @@
     "lng": 23.7281,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Prassitele",
+    "wikipediaSlug": "Praxiteles",
     "isCosmic": false
   },
   {
@@ -39662,7 +39662,7 @@
     "lng": 22.7111,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Lisippo",
+    "wikipediaSlug": "Lisinopril",
     "isCosmic": false
   },
   {
@@ -39866,7 +39866,7 @@
     "lng": 17.228,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Aristoxenus",
+    "wikipediaSlug": "Aristosseno",
     "isCosmic": false
   },
   {
@@ -42578,7 +42578,7 @@
     "lng": 37.5264,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Lev_Tolstoj",
+    "wikipediaSlug": "Tolstoj",
     "isCosmic": false
   },
   {
@@ -42734,7 +42734,7 @@
     "lng": 11.55,
     "category": "filosofia",
     "tipo": "persona",
-    "wikipediaSlug": "Martin_Lutero",
+    "wikipediaSlug": "Lutero",
     "isCosmic": false
   },
   {
@@ -43238,7 +43238,7 @@
     "lng": 12.3747,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Gottfried_Wilhelm_von_Leibniz",
+    "wikipediaSlug": "Leibniz",
     "isCosmic": false
   },
   {
@@ -43418,7 +43418,7 @@
     "lng": 20.3167,
     "category": "musica",
     "tipo": "persona",
-    "wikipediaSlug": "Fryderyk_Chopin",
+    "wikipediaSlug": "Chopin",
     "isCosmic": false
   },
   {
@@ -44390,7 +44390,7 @@
     "lng": 69.7339,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Akbar",
+    "wikipediaSlug": "Akbar_il_Grande",
     "isCosmic": false
   },
   {
@@ -44426,7 +44426,7 @@
     "lng": null,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Muḥammad_ibn_Mūsā_al-Khwārizmī",
+    "wikipediaSlug": "Al-Khwarizmi",
     "isCosmic": false
   },
   {
@@ -44474,7 +44474,7 @@
     "lng": -5.8045,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Ibn_Baṭṭūṭa",
+    "wikipediaSlug": "Ibn_Battuta",
     "isCosmic": false
   },
   {
@@ -44570,7 +44570,7 @@
     "lng": 11.8781,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Francesco_Petrarca",
+    "wikipediaSlug": "Petrarca",
     "isCosmic": false
   },
   {
@@ -44750,7 +44750,7 @@
     "lng": 68.8344,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Jalal_al-Din_Rumi",
+    "wikipediaSlug": "Gialal_al-Din_Rumi",
     "isCosmic": false
   },
   {
@@ -45182,7 +45182,7 @@
     "lng": 39.8261,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "ʿAlī_ibn_ʾAbī_Ṭālib",
+    "wikipediaSlug": "Ali_ibn_Abi_Talib",
     "isCosmic": false
   },
   {
@@ -45350,7 +45350,7 @@
     "lng": 2.3354,
     "category": "arte",
     "tipo": "opera",
-    "wikipediaSlug": "Gioconda",
+    "wikipediaSlug": "Mona_Lisa",
     "isCosmic": false
   },
   {
@@ -45926,7 +45926,7 @@
     "lng": 35.7206,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Sinān",
+    "wikipediaSlug": "Sinan",
     "isCosmic": false
   },
   {
@@ -46850,7 +46850,7 @@
     "lng": 59.5176,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Firdusi",
+    "wikipediaSlug": "Ferdowsi",
     "isCosmic": false
   },
   {
@@ -48182,7 +48182,7 @@
     "lng": 52.5311,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Saʿdi",
+    "wikipediaSlug": "Sadiq_Khan",
     "isCosmic": false
   },
   {
@@ -49586,7 +49586,7 @@
     "lng": -4.78,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Maimonide",
+    "wikipediaSlug": "Mosè_Maimonide",
     "isCosmic": false
   },
   {
@@ -50234,7 +50234,7 @@
     "lng": -1.306,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "David_Herbert_Lawrence",
+    "wikipediaSlug": "D._H._Lawrence",
     "isCosmic": false
   },
   {
@@ -51206,7 +51206,7 @@
     "lng": 30.3167,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Aleksandr_Aleksandrovich_Blok",
+    "wikipediaSlug": "Aleksandr_Aleksandrovič_Blok",
     "isCosmic": false
   },
   {
@@ -51806,7 +51806,7 @@
     "lng": 69.1333,
     "category": "storia",
     "tipo": "evento",
-    "wikipediaSlug": "Guerra_in_Afghanistan_(1979-1989)",
+    "wikipediaSlug": "Guerra_in_Afghanistan",
     "isCosmic": false
   },
   {
@@ -52022,7 +52022,7 @@
     "lng": -0.0766,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Edmond_Halley",
+    "wikipediaSlug": "Halley",
     "isCosmic": false
   },
   {
@@ -56162,7 +56162,7 @@
     "lng": -74.0061,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Rosalyn_Sussman_Yalow",
+    "wikipediaSlug": "Rosalyn_Yalow",
     "isCosmic": false
   },
   {
@@ -56330,7 +56330,7 @@
     "lng": 5.7833,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "M._C._Escher",
+    "wikipediaSlug": "Maurits_Cornelis_Escher",
     "isCosmic": false
   },
   {
@@ -56462,7 +56462,7 @@
     "lng": -118.1028,
     "category": "sport",
     "tipo": "persona",
-    "wikipediaSlug": "George_Patton_(disambiguation)",
+    "wikipediaSlug": "George_Smith_Patton",
     "isCosmic": false
   },
   {
@@ -56486,7 +56486,7 @@
     "lng": 139.7374,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Hideki_Tojo",
+    "wikipediaSlug": "Hideki_Tōjō",
     "isCosmic": false
   },
   {
@@ -56786,7 +56786,7 @@
     "lng": 11.6175,
     "category": "filosofia",
     "tipo": "persona",
-    "wikipediaSlug": "Girolamo_Savonarola",
+    "wikipediaSlug": "Savonarola",
     "isCosmic": false
   },
   {
@@ -57170,7 +57170,7 @@
     "lng": 30.3167,
     "category": "musica",
     "tipo": "persona",
-    "wikipediaSlug": "Viktor_Tsoi",
+    "wikipediaSlug": "Viktor_Coj",
     "isCosmic": false
   },
   {
@@ -58442,7 +58442,7 @@
     "lng": 30.1667,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Žores_Ivanovič_Alfërov",
+    "wikipediaSlug": "Zhores_Ivanovich_Alferov",
     "isCosmic": false
   },
   {
@@ -58778,7 +58778,7 @@
     "lng": 135.5097,
     "category": "sport",
     "tipo": "persona",
-    "wikipediaSlug": "Naomi_Ōsaka",
+    "wikipediaSlug": "Naomi_Osaka",
     "isCosmic": false
   },
   {
@@ -58886,7 +58886,7 @@
     "lng": null,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Bartolomeo_Diaz",
+    "wikipediaSlug": "Bartolomeu_Dias_(corvetta)",
     "isCosmic": false
   },
   {
@@ -65006,7 +65006,7 @@
     "lng": 38.4305,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Kliment_Efremovič_Vorošilov",
+    "wikipediaSlug": "Kliment_Efremovich_Voroshilov",
     "isCosmic": false
   },
   {
@@ -65042,7 +65042,7 @@
     "lng": 47.7,
     "category": "storia",
     "tipo": "evento",
-    "wikipediaSlug": "Seconda_guerra_del_Nagorno_Karabakh",
+    "wikipediaSlug": "Guerra_del_Nagorno_Karabakh_del_2020",
     "isCosmic": false
   },
   {
@@ -65246,7 +65246,7 @@
     "lng": 2.3522,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Charles_Robert_Richet",
+    "wikipediaSlug": "Charles_Richet",
     "isCosmic": false
   },
   {
@@ -65534,7 +65534,7 @@
     "lng": 4.3143,
     "category": "arte",
     "tipo": "opera",
-    "wikipediaSlug": "Ragazza_col_turbante",
+    "wikipediaSlug": "Ragazza_con_l'orecchino_di_perla",
     "isCosmic": false
   },
   {
@@ -68954,7 +68954,7 @@
     "lng": -2.1494,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Norman_Foster_(architetto)",
+    "wikipediaSlug": "Norman_Foster",
     "isCosmic": false
   },
   {
@@ -69278,7 +69278,7 @@
     "lng": -3.1892,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "William_Rankine",
+    "wikipediaSlug": "William_John_Macquorn_Rankine",
     "isCosmic": false
   },
   {
@@ -69398,7 +69398,7 @@
     "lng": 136.9064,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Makoto_Kobayashi_(fisico)",
+    "wikipediaSlug": "Makoto_Kobayashi",
     "isCosmic": false
   },
   {
@@ -70058,7 +70058,7 @@
     "lng": -76.2028,
     "category": "filosofia",
     "tipo": "persona",
-    "wikipediaSlug": "Gary_Becker",
+    "wikipediaSlug": "Gary_S._Becker",
     "isCosmic": false
   },
   {
@@ -70454,7 +70454,7 @@
     "lng": -77.0367,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Norman_Foster_Ramsey",
+    "wikipediaSlug": "Norman_Ramsey",
     "isCosmic": false
   },
   {
@@ -70682,7 +70682,7 @@
     "lng": -82.3856,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "John_Watson_(psicologo)",
+    "wikipediaSlug": "John_Watson",
     "isCosmic": false
   },
   {
@@ -70862,7 +70862,7 @@
     "lng": -75.3767,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "George_Eastman_(imprenditore)",
+    "wikipediaSlug": "George_Eastman",
     "isCosmic": false
   },
   {
@@ -71870,7 +71870,7 @@
     "lng": 32.6905,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Zenone_(imperatore)",
+    "wikipediaSlug": "Zenone_di_Bisanzio",
     "isCosmic": false
   },
   {
@@ -71954,7 +71954,7 @@
     "lng": 116.4075,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Qianlong",
+    "wikipediaSlug": "Qianlong_Emperor",
     "isCosmic": false
   },
   {
@@ -72014,7 +72014,7 @@
     "lng": -3.7639,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Ibrahim_Traoré_(militare)",
+    "wikipediaSlug": "Ibrahim_Traore",
     "isCosmic": false
   },
   {
@@ -72086,7 +72086,7 @@
     "lng": 36,
     "category": "storia",
     "tipo": "evento",
-    "wikipediaSlug": "Guerra_in_Palestina_del_1947-1949",
+    "wikipediaSlug": "Guerra_in_Palestina_del_1948",
     "isCosmic": false
   },
   {
@@ -72638,7 +72638,7 @@
     "lng": 51.3897,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Farah_Pahlavi",
+    "wikipediaSlug": "Farah_Diba",
     "isCosmic": false
   },
   {
@@ -73058,7 +73058,7 @@
     "lng": 28.0416,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Allan_MacLeod_Cormack",
+    "wikipediaSlug": "Allan_McLeod_Cormack",
     "isCosmic": false
   },
   {
@@ -73130,7 +73130,7 @@
     "lng": -73.6839,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "David_Lee_(physicist)",
+    "wikipediaSlug": "David_M._Lee",
     "isCosmic": false
   },
   {
@@ -73226,7 +73226,7 @@
     "lng": 12.5444,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Georg_Agricola",
+    "wikipediaSlug": "Giorgio_Agricola",
     "isCosmic": false
   },
   {
@@ -73262,7 +73262,7 @@
     "lng": 0.1603,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Harry_Kroto",
+    "wikipediaSlug": "Harold_Kroto",
     "isCosmic": false
   },
   {
@@ -77306,7 +77306,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "Tool_(gruppo_musicale)",
+    "wikipediaSlug": "Tool",
     "isCosmic": false
   },
   {
@@ -77930,7 +77930,7 @@
     "lng": -121.8825,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "William_Moerner",
+    "wikipediaSlug": "A_Westerner's_Way",
     "isCosmic": false
   },
   {
@@ -78326,7 +78326,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "Placebo_(gruppo_musicale)",
+    "wikipediaSlug": "Placebo",
     "isCosmic": false
   },
   {
@@ -78602,7 +78602,7 @@
     "lng": -2,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Eadwig_d'Inghilterra",
+    "wikipediaSlug": "Eduino_Francini",
     "isCosmic": false
   },
   {
@@ -78638,7 +78638,7 @@
     "lng": 5.8625,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Enrico_VI_di_Svevia",
+    "wikipediaSlug": "Enrico_VI_del_Sacro_Romano_Impero",
     "isCosmic": false
   },
   {
@@ -78722,7 +78722,7 @@
     "lng": -74.1297,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "George_Clinton_(politico)",
+    "wikipediaSlug": "George_Clinton",
     "isCosmic": false
   },
   {
@@ -79778,7 +79778,7 @@
     "lng": 28.5667,
     "category": "sport",
     "tipo": "persona",
-    "wikipediaSlug": "Charlene_Wittstock",
+    "wikipediaSlug": "Charlène_Wittstock",
     "isCosmic": false
   },
   {
@@ -85250,7 +85250,7 @@
     "lng": -1.55,
     "category": "musica",
     "tipo": "persona",
-    "wikipediaSlug": "Birdy_(cantante)",
+    "wikipediaSlug": "Birdy",
     "isCosmic": false
   },
   {
@@ -85310,7 +85310,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "Rush_(gruppo_musicale)",
+    "wikipediaSlug": "Rush",
     "isCosmic": false
   },
   {
@@ -85430,7 +85430,7 @@
     "lng": 123.45,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Shunzhi",
+    "wikipediaSlug": "Shunzhi_Emperor",
     "isCosmic": false
   },
   {
@@ -86114,7 +86114,7 @@
     "lng": 113.0346,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Faxian",
+    "wikipediaSlug": "Fǎxiǎn",
     "isCosmic": false
   },
   {
@@ -92630,7 +92630,7 @@
     "lng": -95.3831,
     "category": "musica",
     "tipo": "persona",
-    "wikipediaSlug": "Machine_Gun_Kelly_(rapper)",
+    "wikipediaSlug": "Machine_Gun_Kelly",
     "isCosmic": false
   },
   {
@@ -92678,7 +92678,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "Rainbow_(gruppo_musicale)",
+    "wikipediaSlug": "Rainbow",
     "isCosmic": false
   },
   {
@@ -92774,7 +92774,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "Behemoth_(gruppo_musicale)",
+    "wikipediaSlug": "Behemoth",
     "isCosmic": false
   },
   {
@@ -93038,7 +93038,7 @@
     "lng": -7.9922,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Assimi_Goïta",
+    "wikipediaSlug": "Assimi_Goita",
     "isCosmic": false
   },
   {
@@ -93098,7 +93098,7 @@
     "lng": 127,
     "category": "storia",
     "tipo": "evento",
-    "wikipediaSlug": "Invasioni_giapponesi_della_Corea_(1592-1598)",
+    "wikipediaSlug": "Invasione_giapponese_della_Corea",
     "isCosmic": false
   },
   {
@@ -93110,7 +93110,7 @@
     "lng": 31,
     "category": "storia",
     "tipo": "evento",
-    "wikipediaSlug": "Guerra_russo-turca_(1768-1774)",
+    "wikipediaSlug": "Guerra_russo-turca",
     "isCosmic": false
   },
   {
@@ -94862,7 +94862,7 @@
     "lng": -157.965,
     "category": "musica",
     "tipo": "persona",
-    "wikipediaSlug": "Jack_Johnson_(musicista)",
+    "wikipediaSlug": "Jack_Johnson",
     "isCosmic": false
   },
   {
@@ -94898,7 +94898,7 @@
     "lng": -71.1633,
     "category": "musica",
     "tipo": "persona",
-    "wikipediaSlug": "Joe_Perry_(musicista)",
+    "wikipediaSlug": "Joe_Perry",
     "isCosmic": false
   },
   {
@@ -94982,7 +94982,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "Boston_(gruppo_musicale)",
+    "wikipediaSlug": "Boston",
     "isCosmic": false
   },
   {
@@ -95066,7 +95066,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "OutKast",
+    "wikipediaSlug": "Outkast",
     "isCosmic": false
   },
   {
@@ -95102,7 +95102,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "Creed_(gruppo_musicale)",
+    "wikipediaSlug": "Creed",
     "isCosmic": false
   },
   {
@@ -95138,7 +95138,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "Interpol_(gruppo_musicale)",
+    "wikipediaSlug": "Interpol",
     "isCosmic": false
   },
   {
@@ -95150,7 +95150,7 @@
     "lng": null,
     "category": "musica",
     "tipo": "opera",
-    "wikipediaSlug": "Alejandro_(singolo)",
+    "wikipediaSlug": "Alejandro",
     "isCosmic": false
   },
   {
@@ -97622,7 +97622,7 @@
     "lng": -71.0578,
     "category": "sport",
     "tipo": "persona",
-    "wikipediaSlug": "James_Connolly_(atleta)",
+    "wikipediaSlug": "James_Connolly",
     "isCosmic": false
   },
   {
@@ -97646,7 +97646,7 @@
     "lng": -71.0578,
     "category": "sport",
     "tipo": "persona",
-    "wikipediaSlug": "Tom_Burke",
+    "wikipediaSlug": "Thomas_Burke",
     "isCosmic": false
   },
   {
@@ -99794,7 +99794,7 @@
     "lng": 37.6175,
     "category": "sport",
     "tipo": "persona",
-    "wikipediaSlug": "Karen_Chačanov",
+    "wikipediaSlug": "Karen_Khachanov",
     "isCosmic": false
   },
   {
@@ -100538,7 +100538,7 @@
     "lng": -0.1275,
     "category": "sport",
     "tipo": "persona",
-    "wikipediaSlug": "Teddy_Flack",
+    "wikipediaSlug": "Edwin_Flack",
     "isCosmic": false
   },
   {
@@ -100838,7 +100838,7 @@
     "lng": -76.6,
     "category": "sport",
     "tipo": "persona",
-    "wikipediaSlug": "Bob_Garrett",
+    "wikipediaSlug": "Robert_Garrett",
     "isCosmic": false
   },
   {
@@ -102614,7 +102614,7 @@
     "lng": 120.982,
     "category": "geologia",
     "tipo": "evento",
-    "wikipediaSlug": "Terremoto_di_Jiji_del_1999",
+    "wikipediaSlug": "Terremoto_di_Chichi",
     "isCosmic": false
   },
   {
@@ -102686,7 +102686,7 @@
     "lng": 171.83,
     "category": "geologia",
     "tipo": "evento",
-    "wikipediaSlug": "Terremoto_di_Christchurch_del_2010",
+    "wikipediaSlug": "Terremoto_della_Nuova_Zelanda_del_2010",
     "isCosmic": false
   },
   {
@@ -106394,7 +106394,7 @@
     "lng": null,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Odoacre",
+    "wikipediaSlug": "Odoacer",
     "isCosmic": false
   },
   {
@@ -106430,7 +106430,7 @@
     "lng": 43.1528,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Assurbanipal",
+    "wikipediaSlug": "Ashurbanipal",
     "isCosmic": false
   },
   {
@@ -106862,7 +106862,7 @@
     "lng": 11.5981,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Ötzi",
+    "wikipediaSlug": "Mummia_del_Similaun",
     "isCosmic": false
   },
   {
@@ -107462,7 +107462,7 @@
     "lng": null,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Giustino_I",
+    "wikipediaSlug": "Giustino,_Italy",
     "isCosmic": false
   },
   {
@@ -107474,7 +107474,7 @@
     "lng": 63.9,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Tomiri",
+    "wikipediaSlug": "Tomyris",
     "isCosmic": false
   },
   {
@@ -107558,7 +107558,7 @@
     "lng": 26,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Marciano_(imperatore)",
+    "wikipediaSlug": "Marciano",
     "isCosmic": false
   },
   {
@@ -107870,7 +107870,7 @@
     "lng": 28.976,
     "category": "filosofia",
     "tipo": "persona",
-    "wikipediaSlug": "Proclo",
+    "wikipediaSlug": "Proclus",
     "isCosmic": false
   },
   {
@@ -107882,7 +107882,7 @@
     "lng": 35.2102,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Amos_(profeta)",
+    "wikipediaSlug": "Amos",
     "isCosmic": false
   },
   {
@@ -107906,7 +107906,7 @@
     "lng": 32.2107,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Timoteo_(discepolo_di_Paolo)",
+    "wikipediaSlug": "Timoteo",
     "isCosmic": false
   },
   {
@@ -108110,7 +108110,7 @@
     "lng": 27.3408,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Erostratus",
+    "wikipediaSlug": "Herostratus",
     "isCosmic": false
   },
   {
@@ -112526,7 +112526,7 @@
     "lng": 29,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Djedkara_Isesi",
+    "wikipediaSlug": "Djedkare_Isesi",
     "isCosmic": false
   },
   {
@@ -112634,7 +112634,7 @@
     "lng": null,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Tanutamani",
+    "wikipediaSlug": "Tantamani",
     "isCosmic": false
   },
   {
@@ -112646,7 +112646,7 @@
     "lng": 35.195,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Acazia_(re_di_Israele)",
+    "wikipediaSlug": "Acazia",
     "isCosmic": false
   },
   {
@@ -112754,7 +112754,7 @@
     "lng": 12.48,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Giulia_maggiore_(figlia_di_Augusto)",
+    "wikipediaSlug": "Giulia",
     "isCosmic": false
   },
   {
@@ -112862,7 +112862,7 @@
     "lng": null,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Vologase_I",
+    "wikipediaSlug": "Vologase_I_di_Partia",
     "isCosmic": false
   },
   {
@@ -112982,7 +112982,7 @@
     "lng": 16.2188,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "San_Marino_(diacono)",
+    "wikipediaSlug": "Marino_diacono",
     "isCosmic": false
   },
   {

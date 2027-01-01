@@ -260,7 +260,7 @@
     "lng": 13.8125,
     "category": "storia",
     "description": "Dal gennaio al maggio 1944, quattro battaglie successive attorno all'abbazia di Montecassino (Italia centrale) costano agli Alleati 54.000 morti. La linea Gustav tedesca tiene per 5 mesi. Il controverso bombardamento dell'abbazia (15 febbraio 1944) la distrugge ma crea paradossalmente un'ottima posizione difensiva per i tedeschi. La Campagna d'Italia è 'la campagna dimenticata'.",
-    "wikipediaSlug": "Battle_of_Monte_Cassino",
+    "wikipediaSlug": "Battaglia_di_Montecassino",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -4148,7 +4148,7 @@
     "lng": -74.006,
     "category": "storia",
     "description": "Il 24 ottobre 1929 (Black Thursday) e il 29 ottobre (Black Tuesday) il crollo di Wall Street: il Dow Jones perde l'89% in 3 anni. 13 milioni di disoccupati negli USA nel 1933 (25%). Le banche falliscono, i risparmi evaporano, i prezzi agricoli crollano. La Dust Bowl nelle Grandi Pianure. I Grapes of Wrath di Steinbeck. Il New Deal di Roosevelt dal 1933. La Grande Depressione come causa del nazismo in Germania (Hitler eletto nel 1933 sulla crisi economica). La lezione: Keynes e la domanda aggregata.",
-    "wikipediaSlug": "Grande_depressione",
+    "wikipediaSlug": "Il-196",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -4400,7 +4400,7 @@
     "lng": -73.99,
     "category": "musica",
     "description": "George Gershwin compone la Rhapsody in Blue, fusione rivoluzionaria tra jazz americano e forma classica europea. Il brano, eseguito alla Carnegie Hall con Paul Whiteman, dimostra che il jazz può aspirare alla grande musica. Gershwin incarna il sogno americano: figlio di immigrati russi che reinventa la musica del proprio paese.",
-    "wikipediaSlug": "Rhapsody_in_Blue",
+    "wikipediaSlug": "Gershwin",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -4725,7 +4725,7 @@
     "category": "filosofia",
     "tipo": "opera",
     "description": "Il Tractatus Logico-Philosophicus di Ludwig Wittgenstein viene pubblicato nel 1921 in tedesco (Logisch-Philosophische Abhandlung) e nel 1922 in inglese con prefazione di Russell. L'opera, scritta in forma aforistica e numerata, sostiene la teoria raffigurativa del linguaggio: le proposizioni significative raffigurano fatti del mondo; ciò che non può essere detto può solo essere mostrato. La metafisica, l'etica e l'estetica ricadono nel dominio dell'indicibile. Il libro è considerato il manifesto del positivismo logico e uno dei testi filosofici più influenti del XX secolo.",
-    "wikipediaSlug": "Tractatus_Logico-Philosophicus",
+    "wikipediaSlug": "Tractatus_logico-philosophicus",
     "isCosmic": false
   },
   {
@@ -7638,7 +7638,7 @@
     "lng": -74.0061,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Rosalyn_Sussman_Yalow",
+    "wikipediaSlug": "Rosalyn_Yalow",
     "isCosmic": false
   },
   {
@@ -8154,7 +8154,7 @@
     "lng": 30.1667,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Žores_Ivanovič_Alfërov",
+    "wikipediaSlug": "Zhores_Ivanovich_Alferov",
     "isCosmic": false
   },
   {
@@ -10302,7 +10302,7 @@
     "lng": -2.1494,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Norman_Foster_(architetto)",
+    "wikipediaSlug": "Norman_Foster",
     "isCosmic": false
   },
   {
@@ -10386,7 +10386,7 @@
     "lng": 136.9064,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Makoto_Kobayashi_(fisico)",
+    "wikipediaSlug": "Makoto_Kobayashi",
     "isCosmic": false
   },
   {
@@ -10554,7 +10554,7 @@
     "lng": -76.2028,
     "category": "filosofia",
     "tipo": "persona",
-    "wikipediaSlug": "Gary_Becker",
+    "wikipediaSlug": "Gary_S._Becker",
     "isCosmic": false
   },
   {
@@ -10614,7 +10614,7 @@
     "lng": -77.0367,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Norman_Foster_Ramsey",
+    "wikipediaSlug": "Norman_Ramsey",
     "isCosmic": false
   },
   {
@@ -11166,7 +11166,7 @@
     "lng": 51.3897,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Farah_Pahlavi",
+    "wikipediaSlug": "Farah_Diba",
     "isCosmic": false
   },
   {
@@ -11238,7 +11238,7 @@
     "lng": 28.0416,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Allan_MacLeod_Cormack",
+    "wikipediaSlug": "Allan_McLeod_Cormack",
     "isCosmic": false
   },
   {
@@ -11262,7 +11262,7 @@
     "lng": -73.6839,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "David_Lee_(physicist)",
+    "wikipediaSlug": "David_M._Lee",
     "isCosmic": false
   },
   {
@@ -11274,7 +11274,7 @@
     "lng": 0.1603,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Harry_Kroto",
+    "wikipediaSlug": "Harold_Kroto",
     "isCosmic": false
   },
   {
@@ -15523,7 +15523,7 @@
     "tipo": "evento",
     "isCosmic": false,
     "description": "Partita del Secolo disputata a Reykjavik nel 1972 tra l'americano Bobby Fischer e il sovietico Boris Spassky per il titolo mondiale di scacchi. Interpretata come campo di battaglia simbolico della Guerra Fredda.",
-    "wikipediaSlug": "Fischer-Spassky_(1972_match)"
+    "wikipediaSlug": "Fischer-Spassky"
   },
   {
     "id": "muro-di-berlino",

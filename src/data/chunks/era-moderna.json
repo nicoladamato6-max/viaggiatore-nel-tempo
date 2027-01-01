@@ -118,7 +118,7 @@
     "lng": 12.6483,
     "category": "storia",
     "description": "Il 31 ottobre 1517 il frate agostiniano Martin Lutero affigge al portone della chiesa del castello di Wittenberg le sue 95 tesi contro le indulgenze papali. Grazie alla stampa di Gutenberg, le tesi si diffondono in tutta Europa in poche settimane. Nasce la Riforma Protestante che spezza l'unità religiosa dell'Occidente cristiano, causando un secolo di guerre di religione.",
-    "wikipediaSlug": "Martin_Lutero",
+    "wikipediaSlug": "Lutero",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -526,7 +526,7 @@
     "lng": 13.405,
     "category": "scienza",
     "description": "Gottfried Wilhelm Leibniz sviluppa il calcolo infinitesimale indipendentemente da Newton tra il 1675-1676. La sua notazione — dx, ∫, dy/dx — è quella universalmente usata oggi (Newton usava i puntini). Fonda anche la logica simbolica e il calcolo binario. Presidente della Accademia delle Scienze di Berlino. La controversia con Newton sulla priorità è la più famosa nella storia della scienza.",
-    "wikipediaSlug": "Gottfried_Wilhelm_von_Leibniz",
+    "wikipediaSlug": "Leibniz",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -610,7 +610,7 @@
     "lng": 9.1705,
     "category": "scienza",
     "description": "Il Codice Leicester (1506-1510, Milano) è il più scientifico dei quaderni di Leonardo da Vinci: 72 pagine sulla geologia, l'idraulica, l'astronomia, i fossili marini sulle montagne (prova dell'antico mare che copriva i continenti). Bill Gates lo acquista nel 1994 per 30 milioni di dollari. Leonardo anticipa la geologia moderna di 300 anni.",
-    "wikipediaSlug": "Codex_Leicester",
+    "wikipediaSlug": "Leonardo_da_Vinci",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -622,7 +622,7 @@
     "lng": 16.3738,
     "category": "storia",
     "description": "Nel 1519 Carlo V eredita l'impero più vasto della storia d'Europa: Spagna, Americhe, Paesi Bassi, Austria, Napoli, Sardegna, Sicilia. 'Un impero dove non tramonta mai il sole' — il sole splende sempre su qualche sua terra. Combatte Protestanti, Ottomani e il Re di Francia tutta la vita. Nel 1555 abdica stanco e si ritira nel monastero di Yuste.",
-    "wikipediaSlug": "Charles_V,_Holy_Roman_Emperor",
+    "wikipediaSlug": "Carlo_V_d'Asburgo",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -646,7 +646,7 @@
     "lng": 51.668,
     "category": "arte",
     "description": "Shah Abbas I il Grande (1588-1629) trasforma Isfahan (Iran) nella sua capitale: la Piazza Naqsh-e Jahan con la Moschea Reale (1612-1630), il Palazzo Ali Qapu, il Bazar imperiale. 'Isfahan è metà del mondo' dice il proverbio persiano. La moschea con il suo minareto turchese riflesso in una vasca d'acqua è il vertice dell'architettura persiana islamica.",
-    "wikipediaSlug": "Shah_Abbas",
+    "wikipediaSlug": "Shah_Abbas_I",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -658,7 +658,7 @@
     "lng": -0.1278,
     "category": "scienza",
     "description": "John Locke pubblica Alcuni Pensieri sull'Educazione (1693) e il Saggio sull'Intelletto Umano (1690): la mente alla nascita è una tabula rasa — tutta la conoscenza viene dall'esperienza sensoriale. Niente idee innate (contro Cartesio). L'empirismo di Locke fonda la psicologia moderna e ribalta la pedagogia: si educa l'esperienza, non si infonde la dottrina.",
-    "wikipediaSlug": "An_Essay_Concerning_Human_Understanding",
+    "wikipediaSlug": "John_Locke",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -694,7 +694,7 @@
     "lng": 14.25,
     "category": "arte",
     "description": "Carlo di Borbone (futuro Carlo III di Spagna) fonda nel 1738 la Real Fabbrica della Porcellana di Capodimonte a Napoli — la più importante manifattura di porcellana italiana. La sua collezione di dipinti fiamminghi e italiani diventa il nucleo del Museo di Capodimonte. Napoli con Carlo di Borbone è una delle capitali culturali d'Europa.",
-    "wikipediaSlug": "Capodimonte_porcelain",
+    "wikipediaSlug": "Carlo_di_Borbone",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -826,7 +826,7 @@
     "lng": 12.373,
     "category": "musica",
     "description": "Nel 1722 Johann Sebastian Bach compone 'Il Clavicembalo ben Temperato' (Libro I) — 48 preludi e fughe che esplorano tutte le 24 tonalità maggiori e minori. Bach (1685-1750) è il genio della musica barocca: le Cantate, le Passioni (secondo San Matteo, 1727), le Suite per violoncello solo, la Messa in Si minore. Dimenticato dopo la morte, riscoperto da Mendelssohn nel 1829. 'Bach è il padre di tutti noi.' (Mozart)",
-    "wikipediaSlug": "Bach",
+    "wikipediaSlug": "Johann_Sebastian_Bach",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -1054,7 +1054,7 @@
     "lng": -0.1278,
     "category": "storia",
     "description": "Il regno di Elisabetta I (1558-1603) è l'età dell'oro dell'Inghilterra: sconfitta dell'Armada Spagnola (1588), fioritura del teatro elisabettiano (Shakespeare, Marlowe, Jonson), fondazione delle prime colonie americane (Roanoke), espansione commerciale. 'La Vergine Regina' non si sposa per mantenere il potere senza condividere l'autorità regia. L'Inghilterra emerge come potenza europea durante il suo regno.",
-    "wikipediaSlug": "Elizabeth_I",
+    "wikipediaSlug": "Elisabetta_Introini",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -1270,7 +1270,7 @@
     "lng": -0.1278,
     "category": "scienza",
     "description": "Nel 1665 Robert Hooke pubblica la Micrographia con disegni dettagliatissimi di osservazioni al microscopio: scopre e nomina le cellule del sughero. Leeuwenhoek nel 1674 osserva i batteri per la prima volta. Il microscopio apre un mondo invisibile: il corpo umano e fatto di milioni di unita minuscole dette cellule.",
-    "wikipediaSlug": "Micrographia",
+    "wikipediaSlug": "Micrografia_(trattato)",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -1438,7 +1438,7 @@
     "lng": 6.1432,
     "category": "filosofia",
     "description": "Nel 1536 Giovanni Calvino pubblica le Institutiones Christianae e si stabilisce a Ginevra come riformatore. La predestinazione: Dio ha gia scelto chi si salva. Il calvinismo si diffonde in Svizzera, Olanda, Scozia, Inghilterra, poi in America. I Puritani del Mayflower 1620 sono calvinisti. Weber collega il calvinismo all'etica protestante e al capitalismo.",
-    "wikipediaSlug": "John_Calvin",
+    "wikipediaSlug": "Calvino",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -1966,7 +1966,7 @@
     "lng": 20.4801,
     "category": "scienza",
     "description": "Nel 1543 Niccolò Copernico pubblica il De Revolutionibus Orbium Coelestium sul letto di morte: la Terra gira intorno al Sole, non il contrario. La rivoluzione copernicana: l'uomo non e al centro dell'universo. Galileo confirma con il cannocchiale, Keplero aggiunge le orbite ellittiche. Newton spiega il perche con la gravitazione. La piu grande rivoluzione intellettuale della storia moderna.",
-    "wikipediaSlug": "Copernico",
+    "wikipediaSlug": "Niccolò_Copernico",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -1990,7 +1990,7 @@
     "lng": 10.6297,
     "category": "arte",
     "description": "Nel 1516 Ludovico Ariosto pubblica l'Orlando Furioso alla corte degli Este a Ferrara: l'epopea cavalleresca che mescola il ciclo carolingio e quello arturiano con ironia, fantasia, riflessione sull'amore. Orlando impazzisce d'amore per Angelica e deve recuperare il senno sulla Luna. Il poema piu letto d'Europa per due secoli: Tasso ne scrive la continuazione seria con la Gerusalemme Liberata.",
-    "wikipediaSlug": "Orlando_furioso",
+    "wikipediaSlug": "Ludovico_Ariosto",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2002,7 +2002,7 @@
     "lng": 11.2558,
     "category": "storia",
     "description": "Dal 1494 al 1498 Girolamo Savonarola domina Firenze dopo la fuga dei Medici: predica contro la corruzione della Chiesa, i lussi, l'arte pagana. Il Falò delle Vanita del 1497 brucia specchi, cosmetici, libri, quadri, Botticelli brucia alcuni suoi stessi dipinti. Nel 1498 Alessandro VI lo scomunica: Savonarola viene impiccato e bruciato in Piazza della Signoria a Firenze.",
-    "wikipediaSlug": "Girolamo_Savonarola",
+    "wikipediaSlug": "Savonarola",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2014,7 +2014,7 @@
     "lng": -77.0366,
     "category": "storia",
     "description": "Il 4 luglio 1776 il Congresso approva la Dichiarazione di Indipendenza scritta da Jefferson: tutti gli uomini sono creati uguali, endowed with certain unalienable rights, Life Liberty and the pursuit of Happiness. Jefferson e proprietario di 600 schiavi durante la sua vita. La contraddizione fondatrice: la democrazia americana nasce con la schiavitu. La Dichiarazione ispira Rivoluzione Francese e tutto il liberalismo.",
-    "wikipediaSlug": "United_States_Declaration_of_Independence",
+    "wikipediaSlug": "Thomas_Jefferson",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -2086,7 +2086,7 @@
     "lng": 34.515,
     "category": "storia",
     "description": "Il 28 giugno 1709 Carlo XII di Svezia viene sconfitto da Pietro il Grande a Poltava in Ucraina: la fine dell'era della grande potenza svedese. Carlo fugge in Turchia e ci rimane 5 anni. La Svezia perde Estonia, Livonia, Carelia alla Russia. Pietro il Grande trasforma la Russia in potenza europea. Voltaire scrive la Storia di Carlo XII come biografia del re guerriero piu romantico d'Europa.",
-    "wikipediaSlug": "Battle_of_Poltava",
+    "wikipediaSlug": "Carlo_XII_di_Svezia",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2110,7 +2110,7 @@
     "lng": -6.2603,
     "category": "musica",
     "description": "Il 13 aprile 1742 il Messia di George Frideric Handel debutta a Dublino: la prima assoluta di un'opera che sarebbe diventata la musica sacra piu eseguita della storia. L'Hallelujah Chorus: il re Giorgio II si alza in piedi durante l'esecuzione e per tradizione il pubblico si alza ancora oggi. Handel compose il Messia in 24 giorni nel settembre 1741. Muore nel 1759 quasi cieco come Bach.",
-    "wikipediaSlug": "Messiah_(Handel)",
+    "wikipediaSlug": "Handel",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2134,7 +2134,7 @@
     "lng": 6.1432,
     "category": "filosofia",
     "description": "Nel 1542 Giovanni Calvino istituisce la teocrazia di Ginevra: una citta-stato governata dai principi morali della Bibbia, la predestinazione come dogma centrale. Il teatro, la danza, le taverne sono proibiti. Miguel Servet viene bruciato vivo nel 1553 per eresia. Il calvinismo si diffonde in Francia come ugonotti, in Olanda, in Inghilterra come puritani, in Scozia come presbiteriani. Il capitalismo protestante di Weber.",
-    "wikipediaSlug": "John_Calvin",
+    "wikipediaSlug": "Calvino",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2158,7 +2158,7 @@
     "lng": 2.1204,
     "category": "storia",
     "description": "Dal 1661 Luigi XIV governa la Francia come monarca assoluto per 54 anni senza primo ministro: lo Stato sono io. Versailles, la corte piu magnifica d'Europa, serve a controllare i nobili rendendoli dipendenti dalla sua grazia. La revoca dell'Editto di Nantes nel 1685 caccia 200.000 ugonotti. Luigi porta la Francia all'apice della potenza europea ma la lascia esausta di guerre e indebitata.",
-    "wikipediaSlug": "Louis_XIV",
+    "wikipediaSlug": "Luigi_XIV_di_Francia",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2170,7 +2170,7 @@
     "lng": 78.0421,
     "category": "storia",
     "description": "L'imperatore Mughal Akbar 1542-1605 governa l'India con una politica straordinaria di tolleranza religiosa: abolisce la jizya tassa sulle non-muslimi, sposa principesse rajput hindu, ammette alla corte filosofi hindu jain e cristiani. La Din-i-Ilahi la religione della luce cerca una sintesi di tutte le fedi. Akbar e il piu illuminato dei regnanti musulmani medievali: l'India mughal come laboratorio del sincretismo.",
-    "wikipediaSlug": "Akbar",
+    "wikipediaSlug": "Akbar_il_Grande",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2194,7 +2194,7 @@
     "lng": -0.1278,
     "category": "storia",
     "description": "Dal 1558 al 1603 Elisabetta I Tudor governa l'Inghilterra: la regina che non si sposa mai per non cedere potere. L'Eta Elisabettiana e il rinascimento inglese: Shakespeare, Marlowe, Edmund Spenser, Francis Bacon. La sconfitta dell'Armada spagnola nel 1588. Le esplorazioni di Francis Drake e Walter Raleigh. Elisabetta fonda le basi dell'impero britannico con l'espansione commerciale e coloniale.",
-    "wikipediaSlug": "Elizabeth_I",
+    "wikipediaSlug": "Elisabetta_Introini",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2206,7 +2206,7 @@
     "lng": 16.3738,
     "category": "storia",
     "description": "Dal 1740 al 1780 Maria Teresa governa l'Impero Asburgico: abolisce la tortura, crea un sistema scolastico pubblico, modernizza l'esercito, introduce il catasto. Madre di 16 figli tra cui Maria Antonietta e Giuseppe II. Resiste ai tentativi di Federico il Grande di toglierle la Slesia. Maria Teresa e la riformatrice illuminata che modernizza l'Austria senza perdere il controllo imperiale.",
-    "wikipediaSlug": "Maria_Theresa",
+    "wikipediaSlug": "Maria_Teresa_d'Austria",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2218,7 +2218,7 @@
     "lng": -3.7038,
     "category": "filosofia",
     "description": "Nel 1492 Ferdinando e Isabella cacciano 100.000-200.000 ebrei spagnoli con il Decreto dell'Alhambra. La Santa Inquisizione guidata da Torquemada brucia eretici e conversos sospettati di giudaizzare. Nei 350 anni dell'Inquisizione Spagnola vengono processate 150.000 persone, 3.000-5.000 bruciate. Nessuno si aspetta l'Inquisizione Spagnola: l'ironia dei Monty Python maschera una realta molto oscura.",
-    "wikipediaSlug": "Spanish_Inquisition",
+    "wikipediaSlug": "L'inquisizione_spagnola",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2242,7 +2242,7 @@
     "lng": -65.7531,
     "category": "storia",
     "description": "Nel 1545 vengono scoperte le miniere di argento di Potosi in Bolivia: la piu ricca miniera della storia. Tra il 1545 e il 1810 vengono estratte 45.000 tonnellate d'argento, il 60% della produzione mondiale. 8 milioni di indigeni muoiono nelle miniere in condizioni di schiavitu. L'argento di Potosi alimenta la prima economia globale: commercio Asia-Europa-America. Il peso spagnolo e la prima valuta mondiale.",
-    "wikipediaSlug": "Cerro_Rico",
+    "wikipediaSlug": "Potosi",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2338,7 +2338,7 @@
     "lng": 8.5417,
     "category": "filosofia",
     "description": "Nel 1519 Ulrich Zwingli inizia a predicare a Zurigo: una riforma piu radicale di Lutero, iconoclasta e democratica. Rimuove le immagini dalle chiese, sopprime la messa, introduce un governo civile cristiano. Il dibattito di Marburg del 1529 con Lutero: i due riformatori non si accordano sull'eucaristia. Zwingli muore in battaglia nel 1531 nella seconda guerra di Kappel, combattendo come cappellano militare.",
-    "wikipediaSlug": "Huldrych_Zwingli",
+    "wikipediaSlug": "Zwingli",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -2398,7 +2398,7 @@
     "lng": 9.1829,
     "category": "scienza",
     "description": "Nel 1609 Johannes Keplero pubblica Astronomia Nova: le orbite dei pianeti non sono circolari ma ellittiche. Le tre leggi di Keplero completano il sistema copernicano. Keplero usa le osservazioni di Tycho Brahe morendo prima di pubblicarle. Keplero crede che i pianeti siano animati da forze fisiche, non da intelligenze angeliche: il primo passo verso la gravitazione di Newton. Difende la madre accusata di stregoneria.",
-    "wikipediaSlug": "Johannes_Kepler",
+    "wikipediaSlug": "Keplero",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -2446,7 +2446,7 @@
     "lng": 12.3731,
     "category": "musica",
     "description": "L'11 aprile 1729 debutta la Passione secondo Matteo di Johann Sebastian Bach a Lipsia: 3 ore di musica con doppio coro e doppia orchestra per narrare la passione di Cristo secondo Matteo. Bach mori nel 1750 quasi dimenticato. Mendelssohn la riscopre e la dirige a Berlino nel 1829 dopo 79 anni di silenzio: la Passione secondo Matteo e riconosciuta come il capolavoro della musica occidentale.",
-    "wikipediaSlug": "St_Matthew_Passion",
+    "wikipediaSlug": "Bach",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2458,7 +2458,7 @@
     "lng": 9.732,
     "category": "scienza",
     "description": "Nel 1714 Leibniz pubblica la Monadologia: la realta e composta di monadi sostanze spirituali senza finestre, ognuna specchio del tutto. Viviamo nella migliore dei mondi possibili perche Dio ha scelto di creare questo mondo. Voltaire nel Candide lo prende in giro con il dottor Pangloss. Leibniz inventa il calcolo infinitesimale, la numerazione binaria base dei computer, la cassa assicurativa. L'ultimo dei grandi generalisti.",
-    "wikipediaSlug": "Gottfried_Wilhelm_von_Leibniz",
+    "wikipediaSlug": "Leibniz",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -2470,7 +2470,7 @@
     "lng": 11.2558,
     "category": "scienza",
     "description": "Nel 1632 Galileo pubblica il Dialogo sopra i due Massimi Sistemi del Mondo: Salviati difende il sistema copernicano, Simplicio il tolemaico. Il personaggio di Simplicio e chiaramente ispirato al papa Urbano VIII che pure aveva autorizzato la pubblicazione. Processo immediato: Galileo abiura ma secondo la leggenda mormora eppur si muove. Gli arresti domiciliari ad Arcetri fino alla morte nel 1642. La scienza contro il potere.",
-    "wikipediaSlug": "Dialogue_Concerning_the_Two_Chief_World_Systems",
+    "wikipediaSlug": "Galileo_Galilei",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -2542,7 +2542,7 @@
     "lng": 2.3522,
     "category": "musica",
     "description": "Nel XVII secolo il clavicembalo e lo strumento a tastiera principe dell'Europa: Frescobaldi a Roma, Froberger in Germania, Rameau in Francia, Couperin le Grand. La corrente di pizzicamento delle corde invece di colpirle come nel pianoforte da un suono brillante ma incontrollabile nell'intensita. Bach compone il Clavicembalo Ben Temperato nel 1722. Il pianoforte di Cristofori del 1709 lo sorpassa nel XVIII secolo.",
-    "wikipediaSlug": "Clavicembalo",
+    "wikipediaSlug": "Harpsichord",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2590,7 +2590,7 @@
     "lng": 2.1204,
     "category": "storia",
     "description": "Nel 1682 Luigi XIV sposta la corte a Versailles: 20.000 persone vivono nella reggia, il Re Sole come centro fisico del potere. L'État c'est moi. Racine, Molière, Lully compongono per la sua gloria. Le guerre di Luigi XIV durano 50 anni: l'Olanda, la Spagna, la Guerra di Successione. Il trattato di Utrecht del 1713 ridisegna l'Europa. Luigi XIV regna per 72 anni, ancora oggi il regno piu lungo di qualsiasi monarca europeo adulto.",
-    "wikipediaSlug": "Louis_XIV",
+    "wikipediaSlug": "Luigi_XIV_di_Francia",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -2650,7 +2650,7 @@
     "lng": -0.0973,
     "category": "arte",
     "description": "Nel 1599 viene costruito il Globe Theatre a Southwark, Londra: la casa di Shakespeare e della sua compagnia i Lord Chamberlain's Men. Amleto, Otello, Re Lear, Macbeth, Romeo e Giulietta. 3.000 spettatori in piedi o seduti sotto il tetto. Il teatro come arte popolare: dall'artigiano al nobile. Shakespeare conia 1.700 parole inglesi ancora in uso oggi. Le opere di Shakespeare tradotte in 100 lingue sono le opere piu rappresentate della storia.",
-    "wikipediaSlug": "Shakespeare",
+    "wikipediaSlug": "William_Shakespeare",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -2878,7 +2878,7 @@
     "lng": 12.3731,
     "category": "musica",
     "description": "Negli anni Venti del Settecento Bach e Handel al loro apice: Bach a Lipsia compone le Cantate BWV, il Clavicembalo Ben Temperato, le Suites Orchestrali. Handel a Londra compone il Messiah (1741) con l'Alleluia che fa alzare in piedi il re Giorgio II (tradizione ancora oggi). Il contrappunto bachiano come la vetta tecnica della musica occidentale. Bach quasi dimenticato alla morte nel 1750: Mendelssohn riscopre la Passione secondo Matteo nel 1829 inaugurando il Bach revival.",
-    "wikipediaSlug": "Bach",
+    "wikipediaSlug": "Johann_Sebastian_Bach",
     "isCosmic": false,
     "tipo": "opera"
   },
@@ -3046,7 +3046,7 @@
     "lng": 11.2558,
     "category": "storia",
     "description": "Nel 1497 Savonarola organizza il Falò delle Vanità in piazza della Signoria: libri, specchi, parrucche, carte da gioco, opere d'arte bruciate. Il frate domenicano che critica i papi corrotti e vuole una Repubblica Cristiana a Firenze. Botticelli brucia alcune sue opere per Savonarola. Papa Alessandro VI lo scomunica nel 1497. Nel 1498 i fiorentini si stufano di lui: Savonarola bruciato in piazza della Signoria. La profezia maniacale come alternativa al Rinascimento pagano.",
-    "wikipediaSlug": "Savonarola",
+    "wikipediaSlug": "Girolamo_Savonarola",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -3070,7 +3070,7 @@
     "lng": -71.9675,
     "category": "storia",
     "description": "Il 16 novembre 1532 Francisco Pizarro cattura l'imperatore Inca Atahualpa a Cajamarca con 168 soldati contro un esercito di 80.000: lo scandalo militare più incredibile della storia. Atahualpa paga un riscatto di una stanza piena d'oro e mezza d'argento: 13 tonnellate di oro. Poi Pizarro lo fa strangolare comunque. La guerra civile inca tra Atahualpa e Huascar aveva indebolito l'impero. Il vaiolo aveva già ucciso la metà della popolazione. La conquista del Perù come la più straordinaria impresa militare della storia moderna.",
-    "wikipediaSlug": "Pizarro",
+    "wikipediaSlug": "Francisco_Pizarro",
     "isCosmic": false,
     "tipo": "evento"
   },
@@ -3178,7 +3178,7 @@
     "lng": 9.732,
     "category": "scienza",
     "description": "Nel 1684 Gottfried Wilhelm Leibniz pubblica il calcolo differenziale (indipendentemente da Newton che lo sviluppa dal 1666): la disputa sulla priorità che avvelena la matematica europea per decenni. La notazione di Leibniz (dx, dy, ∫) è quella che usiamo oggi. La Monadologia: il mondo come specchi l'uno dell'altro senza finestre. Il principio di ragione sufficiente: niente accade senza ragione. Leibniz come il più polimatico dei polimatici: matematico, filosofo, diplomatico, storico, fisico.",
-    "wikipediaSlug": "Gottfried_Wilhelm_von_Leibniz",
+    "wikipediaSlug": "Leibniz",
     "isCosmic": false,
     "tipo": "scoperta"
   },
@@ -3490,7 +3490,7 @@
     "lng": 78.0081,
     "category": "storia",
     "description": "Dal 1556 al 1605 Akbar governa l'Impero Mughal: il più vasto e ricco dell'Asia del suo tempo. Il Din-i-Ilahi: la religione sintetica che Akbar cerca di creare mescolando Islam, Induismo, Zoroastrismo, Buddhismo. La politica di tolleranza religiosa come pragmatismo: non puoi governare 100 milioni di indù con la spada. L'abolizione della jizya (tassa sui non-musulmani). Il sistema mansabdari: la meritocrazia burocratica indipendente dalla religione. L'Agra come capitale splendida. Il Taj Mahal costruito dal nipote Shah Jahan.",
-    "wikipediaSlug": "Akbar",
+    "wikipediaSlug": "Akbar_il_Grande",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -3670,7 +3670,7 @@
     "lng": 2.3522,
     "category": "storia",
     "description": "Dal 1643 al 1715 Luigi XIV re di Francia: il regno più lungo della storia europea (72 anni). L'État c'est moi. Le guerre: Fronda repressa, Guerra di Devoluzione, Guerra Franco-Olandese, Guerra della Lega di Augusta, Guerra di Successione Spagnola. La Francia come la prima potenza europea in questo periodo. La lingua francese come la lingua della diplomazia internazionale (fino al XX secolo). Il Mercantilismo di Colbert: l'economia al servizio dello stato. La revoca dell'Editto di Nantes nel 1685: 200.000 ugonotti fuggono con le loro competenze artigianali.",
-    "wikipediaSlug": "Louis_XIV",
+    "wikipediaSlug": "Luigi_XIV_di_Francia",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -3814,7 +3814,7 @@
     "lng": 6.1432,
     "category": "filosofia",
     "description": "Dal 1541 Giovanni Calvino governa Ginevra come teologo-politico: la prima città cristiana riformata come Città di Dio sulla Terra. La predestinazione come dottrina centrale: Dio ha già scelto chi si salverà, le opere non bastano. Ma chi lavora duramente e ha successo mostra di essere tra gli eletti: l'etica protestante come origine del capitalismo (Weber). Il Calvinismo si diffonde in Svizzera, Francia (ugonotti), Olanda, Scozia (presbiteriani), Inghilterra (puritani). La Riforma come processo politico irreversibile.",
-    "wikipediaSlug": "John_Calvin",
+    "wikipediaSlug": "Calvino",
     "isCosmic": false,
     "tipo": "movimento"
   },
@@ -4475,7 +4475,7 @@
     "category": "musica",
     "tipo": "persona",
     "description": "Johann Sebastian Bach nasce il 31 marzo 1685 a Eisenach, in Turingia. Considerato uno dei più grandi compositori della storia della musica occidentale, Bach sintetizza e porta a compimento il periodo barocco. Maestro del contrappunto, compone un corpus straordinario che include cantate, oratori, messe, opere per organo, per clavicembalo e musica orchestrale. Lavora come organista e direttore musicale in diverse corti e chiese tedesche, tra cui la Thomaskirche di Lipsia. La sua opera rimane fondamentale per tutta la musica successiva.",
-    "wikipediaSlug": "Bach",
+    "wikipediaSlug": "Johann_Sebastian_Bach",
     "isCosmic": false
   },
   {
@@ -4487,7 +4487,7 @@
     "category": "musica",
     "tipo": "opera",
     "description": "Il Messia è un oratorio composto da Georg Friedrich Händel nel 1741 e presentato in prima assoluta a Dublino il 13 aprile 1742. Considerato uno dei capolavori assoluti della musica corale occidentale, il libretto del poeta Charles Jennens si basa su testi biblici incentrati sulla vita, la passione e la resurrezione di Cristo. Il celebre coro Alleluja, durante il quale il pubblico si alzava in piedi per tradizione, è tra i passi corali più conosciuti al mondo. L'opera segnò il punto culminante della carriera di Händel e resta ancora oggi eseguita in tutto il mondo.",
-    "wikipediaSlug": "Messiah_(Handel)",
+    "wikipediaSlug": "Handel",
     "isCosmic": false
   },
   {
@@ -4835,7 +4835,7 @@
     "category": "filosofia",
     "tipo": "persona",
     "description": "Gottfried Wilhelm Leibniz (1646–1716), filosofo e matematico tedesco, fu uno dei più grandi intelletti universali della storia. Inventò indipendentemente da Newton il calcolo infinitesimale (con una notazione — dy/dx — ancora usata oggi). In filosofia elaborò la teoria delle monadi: l'universo è composto da sostanze spirituali semplici, ciascuna che riflette l'intero universo secondo la propria prospettiva. Il suo ottimismo — \"viviamo nel migliore dei mondi possibili\" — fu duramente criticato da Voltaire nel \"Candido\". Anticipò la logica moderna e l'informatica con i suoi studi sul calcolo binario.",
-    "wikipediaSlug": "Gottfried_Wilhelm_von_Leibniz",
+    "wikipediaSlug": "Leibniz",
     "isCosmic": false
   },
   {
@@ -4906,7 +4906,7 @@
     "lng": -0.12,
     "category": "cosmo",
     "description": "Nel 1705 l'astronomo inglese Edmond Halley pubblica la «Synopsis Astronomia Cometicae», in cui applica le leggi di Newton alle comete storiche e dimostra che le comete apparse nel 1531, 1607 e 1682 sono in realtà la stessa cometa che percorre un'orbita ellittica attorno al Sole con un periodo di circa 76 anni, prevedendo il suo ritorno per il 1758. Halley muore nel 1742, ma la cometa torna puntualmente nel 1758-1759, confermando in modo spettacolare la teoria newtoniana della gravitazione. La «Cometa di Halley» diventa il simbolo della capacità predittiva della scienza moderna. Halley contribuisce anche al calcolo della distanza Terra-Sole attraverso i transiti di Venere, e scopre il moto proprio delle stelle.",
-    "wikipediaSlug": "Edmond_Halley",
+    "wikipediaSlug": "Halley",
     "isCosmic": false,
     "tipo": "persona"
   },
@@ -5134,7 +5134,7 @@
     "lng": 12.3747,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Gottfried_Wilhelm_von_Leibniz",
+    "wikipediaSlug": "Leibniz",
     "isCosmic": false
   },
   {
@@ -5326,7 +5326,7 @@
     "lng": 69.7339,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Akbar",
+    "wikipediaSlug": "Akbar_il_Grande",
     "isCosmic": false
   },
   {
@@ -5446,7 +5446,7 @@
     "lng": 2.3354,
     "category": "arte",
     "tipo": "opera",
-    "wikipediaSlug": "Gioconda",
+    "wikipediaSlug": "Mona_Lisa",
     "isCosmic": false
   },
   {
@@ -6334,7 +6334,7 @@
     "lng": -0.0766,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Edmond_Halley",
+    "wikipediaSlug": "Halley",
     "isCosmic": false
   },
   {
@@ -7534,7 +7534,7 @@
     "lng": null,
     "category": "filosofia",
     "tipo": "opera",
-    "wikipediaSlug": "Martin_Lutero",
+    "wikipediaSlug": "Lutero",
     "isCosmic": false
   },
   {
@@ -7906,7 +7906,7 @@
     "lng": 4.3143,
     "category": "arte",
     "tipo": "opera",
-    "wikipediaSlug": "Ragazza_col_turbante",
+    "wikipediaSlug": "Ragazza_con_l'orecchino_di_perla",
     "isCosmic": false
   },
   {
@@ -8578,7 +8578,7 @@
     "lng": 116.4075,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "Qianlong",
+    "wikipediaSlug": "Qianlong_Emperor",
     "isCosmic": false
   },
   {
@@ -8722,7 +8722,7 @@
     "lng": 12.5444,
     "category": "scienza",
     "tipo": "persona",
-    "wikipediaSlug": "Georg_Agricola",
+    "wikipediaSlug": "Giorgio_Agricola",
     "isCosmic": false
   },
   {
@@ -9130,7 +9130,7 @@
     "lng": -74.1297,
     "category": "storia",
     "tipo": "persona",
-    "wikipediaSlug": "George_Clinton_(politico)",
+    "wikipediaSlug": "George_Clinton",
     "isCosmic": false
   },
   {
@@ -9982,7 +9982,7 @@
     "lng": 123.45,
     "category": "arte",
     "tipo": "persona",
-    "wikipediaSlug": "Shunzhi",
+    "wikipediaSlug": "Shunzhi_Emperor",
     "isCosmic": false
   },
   {
@@ -10714,7 +10714,7 @@
     "lng": 127,
     "category": "storia",
     "tipo": "evento",
-    "wikipediaSlug": "Invasioni_giapponesi_della_Corea_(1592-1598)",
+    "wikipediaSlug": "Invasione_giapponese_della_Corea",
     "isCosmic": false
   },
   {
@@ -10726,7 +10726,7 @@
     "lng": 31,
     "category": "storia",
     "tipo": "evento",
-    "wikipediaSlug": "Guerra_russo-turca_(1768-1774)",
+    "wikipediaSlug": "Guerra_russo-turca",
     "isCosmic": false
   },
   {
